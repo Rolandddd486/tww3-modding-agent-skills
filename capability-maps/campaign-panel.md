@@ -1,0 +1,32 @@
+# Capability map: campaign panel opened from a HUD entry
+
+> Routing only. This capability map contains no mechanism authority.
+
+Labels: `MIGRATED_OWNER`, `KNOWN_SOURCE_NOT_MIGRATED`, `UNKNOWN` (as in the hero map).
+
+| Capability | Coverage | Owner / note |
+|---|---|---|
+| HUD entry placement and mod identity (static, additive, inside an existing button group) | `MIGRATED_OWNER` | [static-hud-entry-to-persistent-panel-lifecycle](../knowledge/records/static-hud-entry-to-persistent-panel-lifecycle.md) |
+| Click/event delivery filtered to the exact mod component | `MIGRATED_OWNER` | Same record. |
+| Panel creation, parent, retention and reuse | `MIGRATED_OWNER` | Same record: create once beneath the HUD, retain, never destroy/recreate. |
+| Open/close lifecycle with a single visibility owner, reconciled from actual visibility | `MIGRATED_OWNER` | Same record. |
+| Optional modal branch: top-most plus one named escape callback | `MIGRATED_OWNER` | Same record, optional branch, verified on one target only. |
+| Panel content, pagination, internal controls, gameplay meaning | `UNKNOWN` | Target-specific; the verified targets' content does not transfer. |
+| HUD art, tooltip, text and layout outside the reused button shell | `UNKNOWN` | No owner. |
+| Hiding or filtering entries inside a **native** panel | `MIGRATED_OWNER` (adjacent) | [native-panel-card-hiding-by-exact-component-id](../knowledge/records/native-panel-card-hiding-by-exact-component-id.md) — a different capability (native panel contents), useful when the goal touches native panels. |
+| Cross-panel exclusion with a peer panel | `KNOWN_SOURCE_NOT_MIGRATED` (target-specific) | The source record has one observed, asymmetric exclusion for one target; it is not a generic mechanism. |
+| Formal engine panel registration and named open/close events | `UNKNOWN` | No owner; explicitly unresearched in the source. |
+| Dynamic HUD-entry creation, a different provider/parent/template, destroy-recreate, another ownership model | `UNKNOWN` | Material deltas from the migrated route; Discovery required. |
+| Save/load of panel state | `UNKNOWN` | Not tested in the source evidence. |
+
+## Coverage conclusion
+
+**One known route is covered; alternative panel architectures remain UNKNOWN.** The migrated owner
+describes a static, additive HUD entry whose panel is created once and retained beneath the campaign
+HUD, with one visibility owner. It depends on a whole-file override of the campaign HUD layout, which
+is patch-sensitive and can conflict with other mods touching that file.
+
+If a request matches that route, reuse the owner and run its acceptance test for the new target. If
+it needs a different provider, parent, template, entry ownership or registration model, that is a
+material delta: treat it as UNKNOWN and use Discovery. Do not present this route as the universal way
+to build campaign UI.
