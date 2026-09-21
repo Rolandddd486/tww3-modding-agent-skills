@@ -4,6 +4,7 @@
 - **Observable behaviour**: several known-good and new mod packs all failed to enter a campaign on one
   machine; after stopping an idle, long-running pack-tool server process, an unchanged pack entered
   the campaign normally.
+- **Authority state**: `retired_source`
 - **Primary value**: a troubleshooting sequence for "everything suddenly fails to load", not a
   mechanism.
 
@@ -88,11 +89,16 @@ Project runtime observation (human tester confirmation after the controlled chan
 inspection, project decision record. Migration details:
 [`../../provenance/MIGRATION_MANIFEST.md`](../../provenance/MIGRATION_MANIFEST.md).
 
-## Supersession
+## Authority lifecycle
 
-**Superseded as an active project requirement.** In the source project this record was retired: its
-operational guidance moved into that project's own governance (release the warm service once a
-research round closes), and the standalone record was deleted at canonical commit `b8df33f`. The
-observation above is migrated here as troubleshooting knowledge, with no active owner elsewhere in
-this repository. If a future record establishes the actual allocation mechanism, this record should
-point at it and stop being cited on its own.
+This record's authority state is `retired_source` (declared once, at the top).
+
+- **Successor**: none. No public record replaces this one.
+
+What ended is the **source lifecycle**, not the mechanism: the originating project deleted its own
+copy of this record and folded the operational habit (release the long-running service once a
+research round closes) into its internal governance. Nothing here was disproven, and nothing else in
+this repository took over the subject.
+
+The evidence status of component A is unchanged: `runtime_workaround`. If a future record ever
+establishes the actual allocation mechanism, this record should change to `superseded` and name it.

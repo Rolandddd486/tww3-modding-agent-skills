@@ -87,7 +87,8 @@ developed and had already advanced between Batch 1 and this batch; newer canonic
 adopted after the freeze. Two batch-relevant cases:
 
 - `tooling/rpfm_server_resource_pressure.md` no longer exists at the canonical baseline — the source
-  project retired it. Migrated from the **staging** baseline, and recorded as superseded.
+  project retired it. Migrated from the **staging** baseline, and recorded as `retired_source`
+  (see the schema-refinement note below).
 - `ui/custom_skill_technology_ability_presentation.md` is uncommitted in the canonical project, so it
   has no deterministic canonical snapshot. Migrated from the **staging** baseline.
 
@@ -100,11 +101,11 @@ adopted after the freeze. Two batch-relevant cases:
 | `skill-to-ancillary-direct-equip` | canonical `c4efcb7` | `docs/validated_paths/entities/personal_artifact_direct_equip.md` | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` **with an explicit confound** | no | character and item keys, migration manifest path, project batch narrative | none present | none present | junction-only behaviour never isolated from the script fallback | Substantive downgrade: the confound is now a status qualifier, not a footnote |
 | `frontend-campaign-select-faction-effects` | canonical `c4efcb7` | `docs/validated_paths/ui/campaign_select_faction_description_and_effects.md` | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT`, third-party-context bound | no | leader/bundle/subtype keys, pack hash | vanilla icon file names kept (causal); no rows or assets | third-party mod named as environment and as one comparable donor; no content reproduced | dependency believed environmental but **not isolated** — never tested without that mod | Third-party stress case |
 | `pre-contact-diplomatic-attitude-observability` | canonical `c4efcb7` | `docs/validated_paths/campaign_systems/precontact_diplomatic_attitude_observability.md` | `PORTABLE_NEGATIVE_KNOWLEDGE` | `PORTABLE_NEGATIVE_KNOWLEDGE` | no | target registry, local temp result-file paths, harness run ids | none present | none present | none identified | First migrated record whose producer is an automated harness |
-| `pack-tool-service-resource-pressure` | staging `dec3478` | `docs/validated_paths/tooling/rpfm_server_resource_pressure.md` | `NEEDS_MORE_EVIDENCE` | tooling knowledge, `runtime_workaround` | no | pack hashes, process id, port, tool command, project paths | none present | none present | mechanism unresolved by design | Exercises `runtime_workaround` **and** `superseded`; retired at the canonical baseline |
+| `pack-tool-service-resource-pressure` | staging `dec3478` | `docs/validated_paths/tooling/rpfm_server_resource_pressure.md` | `NEEDS_MORE_EVIDENCE` | tooling knowledge, `runtime_workaround` | no | pack hashes, process id, port, tool command, project paths | none present | none present | mechanism unresolved by design | Exercises `runtime_workaround` as evidence and `retired_source` as authority; retired at the canonical baseline |
 | `skill-and-technology-presentation-candidate` | staging `dec3478` | `docs/validated_paths/ui/custom_skill_technology_ability_presentation.md` | `PROJECT_ONLY` | `static_only` knowledge, published with no behaviour claim | no | character/ability keys, pack hash, deployment target, checkpoint id, project design policy | vanilla icon dimensions and one vanilla layout role kept (causal); no assets | none present | none identified | Usefulness upgrade, not an evidence upgrade |
 | `character-native-trait-grant` | canonical `c4efcb7` | `docs/validated_paths/entities/abaysha_native_trait_and_skill_tree.md` | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | **yes — split 1 of 3** | character name, faction key, project table paths | none present | none present | none identified | See split decision below |
 | `character-immortality-ui-and-authority-layers` | canonical `c4efcb7` | same source | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | **yes — split 2 of 3** | character name, node-set key | vanilla immortality skill key kept (causal) | none present | none identified | See split decision below |
-| `faction-scoped-skill-node-substitution` | canonical `c4efcb7` | same source | `PORTABLE_COMPONENT` (+ negative) | `PORTABLE_COMPONENT` (+ negative, + supersession) | **yes — split 3 of 3** | character/faction/node keys, generator and manifest names, checkpoint paths, pack hashes | vanilla subtype and precedent node keys kept (causal) | none present | none identified | Carries the batch's superseded contract |
+| `faction-scoped-skill-node-substitution` | canonical `c4efcb7` | same source | `PORTABLE_COMPONENT` (+ negative) | `PORTABLE_COMPONENT` (+ negative, + a superseded component) | **yes — split 3 of 3** | character/faction/node keys, generator and manifest names, checkpoint paths, pack hashes | vanilla subtype and precedent node keys kept (causal) | none present | none identified | Carries the batch's superseded contract, kept as a historical component with a named successor |
 
 ### Split decision for the multi-mechanism source
 
@@ -146,3 +147,22 @@ No Batch 2 record depends on an external third-party source for a published clai
 third-party mod as the **environment** its evidence came from, and one names another mod as a
 comparable donor that was inspected; neither reproduces content. `provenance/SOURCES.md` is therefore
 still not needed.
+
+## Schema refinement after Batch 2 (no new source material)
+
+This pass changed how the existing 18 records are expressed. It read no new source material,
+migrated no new record, and did not revisit the frozen baselines `dec3478` and `c4efcb7`; every
+source fact above stands.
+
+- Evidence status and authority state became two independent fields. `superseded` left the evidence
+  vocabulary and became an authority state, so the two lifecycle cases in the table above are now
+  distinguished: `pack-tool-service-resource-pressure` is `retired_source` with no successor, and
+  `faction-scoped-skill-node-substitution` keeps a `superseded` **component** whose successor is
+  named inside the record. Neither record's evidence changed.
+- Every record gained an explicit `Authority state`. Seventeen are `active`, one is `retired_source`,
+  and no whole record is `superseded`.
+- Component evidence entries gained an environment baseline. For records migrated in Batch 1 and
+  Batch 2 the baseline is `unknown`, because the frozen sources did not record a game version. No
+  baseline was inferred from a date, a tool version or a current install; the rule applies forward.
+- Five records gained a `Related records` navigation section, which asserts no dependency. The three
+  records split from one source are cross-linked this way.

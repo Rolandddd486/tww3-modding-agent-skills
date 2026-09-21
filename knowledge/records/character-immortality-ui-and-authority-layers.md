@@ -3,6 +3,7 @@
 - **id**: `character-immortality-ui-and-authority-layers`
 - **Observable behaviour**: a character is immortal in gameplay **and** the skill panel shows that
   immortality, without a dead duplicate node.
+- **Authority state**: `active`
 
 ## Components
 
@@ -69,3 +70,10 @@
 Project runtime observation (human tester), project script and data source. Split from a
 multi-mechanism source record; see
 [`../../provenance/MIGRATION_MANIFEST.md`](../../provenance/MIGRATION_MANIFEST.md).
+
+## Related records
+
+Navigation only — none of these is required by this mechanism (see *Mandatory companions* for what is).
+
+- [`character-native-trait-grant`](character-native-trait-grant.md) — same historical source: the same character's native trait route.
+- [`faction-scoped-skill-node-substitution`](faction-scoped-skill-node-substitution.md) — same historical source, and the hidden node used here lives in that node set.

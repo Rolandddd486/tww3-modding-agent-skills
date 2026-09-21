@@ -28,9 +28,20 @@ Read this before claiming that anything is known.
   tester, an automated harness, or another explicitly identified producer. Silence, a scope change,
   or a new request is never acceptance.
 
-## Status vocabulary
+## Two independent axes
 
-Exactly these six values are used, at component level, in knowledge records.
+Evidence and authority are different questions, and a record answers both:
+
+- **Evidence status** answers *"what has been observed or proven?"*
+- **Authority state** answers *"is this still an active owner?"*
+
+They vary independently. `runtime_verified + superseded` is a real combination (a proven route that a
+better owner replaced), and so is `runtime_rejected + active` (a negative-knowledge owner that is very
+much in force). Never encode one axis in the other.
+
+## Evidence status
+
+Exactly these five values are used, at component level, in knowledge records.
 
 | Status | Means | Does not mean |
 |---|---|---|
@@ -39,7 +50,6 @@ Exactly these six values are used, at component level, in knowledge records.
 | `runtime_pending` | The component is assembled or statically supported, but its named runtime acceptance has not happened. | Any behaviour claim. |
 | `static_only` | Evidence is limited to source, schema, readback, structural diagnostics, tooling or other static inspection. | Any behaviour claim. |
 | `runtime_rejected` | The attempted bounded route failed its named runtime behaviour. The record states what was attempted, what was observed, the bounded conclusion, and what is not disproven. | That every variant of the idea is impossible. |
-| `superseded` | Retained for historical or provenance value; another identified owner or finding replaced its active authority. | That the content was wrong; only that it is no longer the authority. |
 
 Rules:
 
@@ -47,6 +57,26 @@ Rules:
   component next to a `runtime_pending` or `runtime_rejected` one.
 - Never change a status to make a record tidier. If the source evidence cannot be expressed with this
   vocabulary, record the gap rather than rounding the evidence up.
-- A game/DLC/tool baseline is part of the evidence. When the original evidence did not establish one,
-  write `unknown — original evidence did not establish a game-version baseline`. Never infer a game
-  patch from a file date or from the current installation.
+- Lifecycle never appears here. A route that was replaced keeps the evidence status it earned.
+
+## Authority state
+
+One value per record, or per component when they genuinely differ.
+
+| Authority state | Means | Requires |
+|---|---|---|
+| `active` | Still an active knowledge owner inside its stated applicability boundary. | — |
+| `superseded` | Its active authority was replaced by an identified successor. The evidence it earned remains true and readable. | `superseded_by:` naming the successor record or component. |
+| `retired_source` | The originating project retired or removed the item, and **no** active public successor is asserted. | A note on what ended: the source lifecycle, not the mechanism. |
+
+`retired_source` means the source's lifecycle ended. It does **not** mean the mechanism was disproven
+(that is `runtime_rejected`) and it does **not** mean another owner took over (that is `superseded`).
+Do not use `superseded` just because a source file was deleted.
+
+## Environment baseline
+
+A game/DLC/tool baseline bounds evidence; it never proves behaviour. Record what was actually known
+at observation time (see the closure rules in
+[`knowledge-closure.md`](knowledge-closure.md)). When the original evidence did not establish one,
+write `unknown — original evidence did not establish a game-version baseline`. Never infer a game
+patch from a file date, a tool version or the current installation.

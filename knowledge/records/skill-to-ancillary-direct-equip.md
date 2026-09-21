@@ -3,6 +3,7 @@
 - **id**: `skill-to-ancillary-direct-equip`
 - **Observable behaviour**: allocating a character's item skill puts the matching ancillary into that
   character's equipment slot, rather than only into the faction pool.
+- **Authority state**: `active`
 
 ## Components
 

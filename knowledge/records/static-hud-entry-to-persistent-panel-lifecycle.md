@@ -4,6 +4,7 @@
 - **Observable behaviour**: a mod-owned button placed statically in the campaign HUD opens and closes
   a mod-owned panel that is created once and retained, and the button's visual state follows the
   panel's actual visibility across repeated open/close cycles.
+- **Authority state**: `active`
 
 ## Components
 
@@ -86,7 +87,7 @@
    behaviour.
    **Observed**: usable historically, but it produced dual ownership — the inherited button still
    opened the vanilla feature while mod script opened the mod panel, requiring ongoing suppression.
-   **Bounded conclusion**: superseded by the additive static entry; do not restore it here.
+   **Bounded conclusion**: replaced by the additive static entry; do not restore it here.
    **Does not prove**: that every runtime component copy is invalid.
 2. **Attempt**: create the button externally with a component-creation call instead of defining it in
    the HUD layout.

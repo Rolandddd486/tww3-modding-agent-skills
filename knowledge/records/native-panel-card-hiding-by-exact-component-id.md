@@ -3,6 +3,7 @@
 - **id**: `native-panel-card-hiding-by-exact-component-id`
 - **Observable behaviour**: specific inherited cards disappear from a native recruitment-style panel
   while the mod's own cards stay visible, and the list reflows without empty slots.
+- **Authority state**: `active`
 
 ## Components
 

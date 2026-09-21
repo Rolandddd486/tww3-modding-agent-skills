@@ -4,6 +4,7 @@
 - **Observable behaviour**: after a battle, a script can still tell which character subtypes fought
   and on which side, and can act on "the player defeated target X" for both auto-resolved and
   manually fought battles, including when the manual battle reloads the campaign.
+- **Authority state**: `active`
 
 ## Components
 

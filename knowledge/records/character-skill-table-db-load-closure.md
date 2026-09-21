@@ -3,6 +3,7 @@
 - **id**: `character-skill-table-db-load-closure`
 - **Observable behaviour**: the game loads its database and enters a campaign instead of crashing at
   startup, after a mod adds or changes character-skill tables.
+- **Authority state**: `active`
 - **Primary value**: negative knowledge. This record says which data defects the database loader
   rejects and which static checks fail to catch them.
 
@@ -110,3 +111,9 @@ Structural diagnostics cover reference-level problems. Neither is load acceptanc
 Project runtime observation (human tester), project failure audit and runtime baseline reports,
 schema-aware readback comparison. Migration details:
 [`../../provenance/MIGRATION_MANIFEST.md`](../../provenance/MIGRATION_MANIFEST.md).
+
+## Related records
+
+Navigation only — none of these is required by this mechanism (see *Mandatory companions* for what is).
+
+- [`faction-scoped-skill-node-substitution`](faction-scoped-skill-node-substitution.md) — touches the same skill tables, from the substitution side.

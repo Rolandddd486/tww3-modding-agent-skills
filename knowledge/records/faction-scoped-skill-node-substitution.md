@@ -3,6 +3,7 @@
 - **id**: `faction-scoped-skill-node-substitution`
 - **Observable behaviour**: characters of one faction see a replaced branch of the skill tree, while
   characters of other factions that share the same subtype keep the original vanilla branch.
+- **Authority state**: `active`
 
 ## Components
 
@@ -65,7 +66,7 @@ start-position character (component B):
 ## Mandatory companions
 
 - The shared vanilla set must carry no disabling flag on the replaced branch and no overwrite of the
-  shared middle node — that approach is superseded (see supersession).
+  shared middle node — that approach is superseded (see the authority lifecycle section).
 - Each substitute node carries the faction key and sits in the same cell as the node it replaces.
 - The faction set and the shared set reference the same node and connection rows.
 - Node cells must be checked against the **active runtime tree**: a structurally valid but
@@ -124,10 +125,26 @@ Project runtime observation (human tester, two accepted candidates and one repro
 project generator and data source, vanilla precedent inspection. Split from a multi-mechanism source
 record; see [`../../provenance/MIGRATION_MANIFEST.md`](../../provenance/MIGRATION_MANIFEST.md).
 
-## Supersession
+## Authority lifecycle
 
-This record **supersedes** an earlier contract from the same source, which disabled the replaced
-branch directly on the shared vanilla node set and re-tiered the shared middle node. That approach
-was runtime-verified for the target faction but was withdrawn on 2026-09-13 because it stripped the
-vanilla branch from every other faction using the subtype. It must not be reused; components A and B
-above are the active routes.
+- **Record authority state**: `active` — components A and B are the current routes.
+- **One superseded component** is retained below for its evidence.
+
+### D-hist. Disabling the replaced branch on the shared vanilla node set
+
+- **evidence status**: `runtime_verified` (it worked for the target faction)
+- **authority state**: `superseded`
+- **superseded_by**: components A and B of this record
+- **why**: withdrawn on 2026-09-13 because it stripped the vanilla branch from every other faction
+  using that subtype. The evidence it earned stands; its authority does not. Do not reuse it.
+
+This is the distinction the vocabulary draws: the route was replaced (`superseded`), not disproven
+(`runtime_rejected`, which is what component C is) and not abandoned by a source project
+(`retired_source`).
+
+## Related records
+
+Navigation only — none of these is required by this mechanism (see *Mandatory companions* for what is).
+
+- [`character-native-trait-grant`](character-native-trait-grant.md) — same historical source.
+- [`character-immortality-ui-and-authority-layers`](character-immortality-ui-and-authority-layers.md) — same historical source; its hidden immortality node sits in the same node set.

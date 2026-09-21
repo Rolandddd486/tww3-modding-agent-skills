@@ -4,6 +4,7 @@
 - **Observable behaviour**: between factions that have not met, a diplomatic attitude query returns
   `0` regardless of earlier writes; once contact is established, the previously written values become
   visible.
+- **Authority state**: `active`
 - **Primary value**: negative knowledge — it prevents reading `0` as "the write failed".
 
 ## Components

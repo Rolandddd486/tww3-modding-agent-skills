@@ -269,3 +269,115 @@ subject, which is a knowledge-linking problem, not a task-Skill problem.
 
 **Biggest open risks after Batch 2:** no game-version baselines anywhere; no structural link between
 records split from one source; and one unresolved semantic overload in `superseded`.
+
+## Schema refinement after Batch 2
+
+A narrow pass that changed representation only. No new knowledge record was migrated, no source
+repository was read or modified, and no source fact from Batch 1 or Batch 2 was revised.
+
+### 1. Evidence status and authority state are now two axes
+
+Batch 2 ended with one unresolved overload: `superseded` was sitting in a vocabulary that otherwise
+answered "what was observed?", while actually answering "is this still the owner?". The two real
+cases it had to cover were not the same thing, and neither was an evidence claim.
+
+The vocabulary split in two:
+
+- **Evidence status** (per component): `runtime_verified`, `runtime_workaround`, `runtime_pending`,
+  `static_only`, `runtime_rejected`. Five values, `superseded` removed.
+- **Authority state**: `active`, `superseded` (**must** name `superseded_by`), `retired_source`
+  (the source lifecycle ended; nothing was disproven and no successor is asserted).
+
+The axes are independent, and the combinations that forced the split are now expressible:
+
+| Case | Evidence | Authority |
+|---|---|---|
+| Shared-set branch disabling | `runtime_verified` — it worked | `superseded` by components A and B of the same record |
+| Pack-tool service workaround | `runtime_workaround` — unchanged | `retired_source`, successor **none** |
+| Zero-stock pool hiding | `runtime_rejected` — it did not work | `active` — still the current, correct negative knowledge |
+
+The third row is the one that proves the split was needed: a rejected route is live authority. Under
+the old single vocabulary that sentence could not be written.
+
+Resulting distribution across 18 records: 17 `active`, 1 `retired_source`, 0 whole records
+`superseded` — supersession appeared only at component granularity, which was not predicted.
+
+### 2. Related records
+
+Batch 2 split one source into three records and the only way back between siblings was the
+provenance manifest — a routing defect dressed as provenance. An optional `Related records` section
+now exists, on five records. It opens with an explicit disclaimer that it is navigation and asserts
+no dependency, which keeps it distinct from `Mandatory companions`. Nothing was promoted from
+navigation to dependency in either direction.
+
+### 3. INDEX routing metadata
+
+The flat `Domain / search terms` column was replaced by domain sections plus a
+**capability → observable behaviour → status → record** row shape.
+
+Raw text matching barely moved, and that is the honest result: the words are still there. What
+changed is whether a match is *decidable* without opening records.
+
+| Query | Rows matched, before → after | Decidable from the INDEX alone? |
+|---|---|---|
+| `skill` | 6 → 6 | before: no — six comma-separated keyword lists. after: yes — six distinct capabilities under three domains |
+| `hero skill` | 1 → 1 | after: routed by the hero capability map, which the INDEX header names first |
+| `UI` | 2 rows tagged `UI` (3 further UI records untagged) → a 4-row UI section | before: no — three UI records could not be found by the word. after: yes; the immortality record stays under Characters because its subject is a character mechanism with a UI layer |
+| `campaign panel` | 3 → 3 | partly: three different panel capabilities, distinguishable by behaviour but genuinely close |
+| `recruitment` | 3 → 3 | yes — pool registration, card hiding in a recruitment panel, and a unit that is explicitly *not* recruitable |
+| `building` | 2 → 2 | yes — chain topology versus counting owned buildings for an effect |
+| `effect` | 3 → 3 | yes — delivery to an army, faction-wide reconcile, campaign-select presentation |
+| `ancillary` | 1 → 1 | yes |
+| `post-battle target` | 1 → 1 | yes |
+
+Collisions before: 5 queries returned more than one row with no structural way to choose.
+Collisions after: 1 query (`campaign panel`) still returns near-neighbours; the remaining four are
+resolved by the capability column, not by fewer matches.
+
+Unresolved: `UI` is a domain, not a capability, and four unrelated mechanisms live under it. A larger
+set will need a second axis inside UI (entry point, panel lifecycle, in-panel content) rather than a
+longer list. The INDEX stays manual; at this size a generator would hide that problem rather than
+solve it.
+
+### 4. Version and environment baseline
+
+Component evidence now carries an environment baseline — game build/patch, required DLC, tool
+version, third-party dependency and version — captured **at observation time**. Knowledge closure
+requires it going forward.
+
+Nothing was reconstructed. All 18 migrated records carry
+`unknown — original evidence did not establish a game-version baseline`, because the frozen sources
+recorded dates and tool versions but never a game version, and a date is not a version. The rule is
+explicit that a baseline bounds evidence and never proves behaviour, and that an unknown baseline
+stays unknown.
+
+### 5. Walkthroughs
+
+Five scenarios were traced through the repository as an agent would.
+
+| Scenario | Path taken | Result |
+|---|---|---|
+| A route was replaced by a better one | status doc → authority table → faction-scoped record, component D-hist | correct: successor named, evidence retained, explicitly contrasted with `runtime_rejected` |
+| A workaround whose source project dropped it | INDEX tooling row → record → Authority lifecycle | correct: `retired_source`, "successor: none", and a statement that nothing was disproven |
+| One of three records split from one source | any sibling → Related records | correct: all three cross-link, and the disclaimer stops the links reading as requirements |
+| Ambiguous query `skill` | INDEX → Characters/Effects/UI sections | correct target chosen from the capability column without opening a record |
+| Broad goal "create a hero" | INDEX header → hero capability map | unchanged and still correct: the map decomposes and marks what is not covered |
+
+No walkthrough required a fix. Two small defects were found and repaired while tracing: the rewritten
+INDEX had dropped the word "hero" from the parent-army row (restored, with a pointer to the hero map
+under the Characters section), and two negative-knowledge entries used "superseded" as prose where it
+now reads as a lifecycle state (reworded to "replaced").
+
+### 6. Architecture conclusion
+
+- **Does the schema now represent real knowledge lifecycles honestly?** Yes, for every case in the
+  current 18. The split removed the one overload Batch 2 identified and did not introduce a new
+  forced choice. The untested case is a record superseded by a *different* record; only a
+  same-record, component-level supersession has occurred so far.
+- **Is routing good enough to scale past ~20 records?** To roughly 40, yes. Past that, the
+  single-level domain sections will collide — `UI` already shows the shape of that failure. The
+  answer is a second axis within a domain, still manual.
+- **What is still the weakest part?** Evidence provenance density. The baseline field is now
+  required, but every existing record answers it `unknown`, so the schema's newest rule is untested
+  against a real value. Until a record is migrated with a genuine baseline, forward compatibility of
+  the evidence is asserted, not demonstrated.

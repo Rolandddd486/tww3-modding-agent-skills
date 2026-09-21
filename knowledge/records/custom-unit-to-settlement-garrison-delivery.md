@@ -3,6 +3,7 @@
 - **id**: `custom-unit-to-settlement-garrison-delivery`
 - **Observable behaviour**: a project-owned battle unit identity is usable in Custom Battle and also
   appears in a campaign settlement garrison, without becoming recruitable or a campaign agent.
+- **Authority state**: `active`
 
 ## Components
 

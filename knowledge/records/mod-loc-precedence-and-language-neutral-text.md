@@ -4,6 +4,7 @@
 - **Observable behaviour**: when two loaded packs define the same localisation key, the value shown in
   game comes from the earlier-sorting localisation file path; and a mod's localisation file is applied
   in every client language, because mod loc files carry no language identity.
+- **Authority state**: `active`
 
 ## Components
 
@@ -90,7 +91,8 @@
    in script or use the generated layout-text keys.
    **Does not prove**: anything about other attributes or other layout systems.
 3. **Attempt**: ship one gameplay pack per language.
-   **Observed**: superseded by the patch architecture once components A and B were understood.
+   **Observed**: replaced in practice by the patch architecture once components A and B were
+   understood.
    **Bounded conclusion**: a separate localisation-only patch is the simpler delivery.
 
 ## Acceptance test for a new target

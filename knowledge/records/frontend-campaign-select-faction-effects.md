@@ -3,6 +3,7 @@
 - **id**: `frontend-campaign-select-faction-effects`
 - **Observable behaviour**: on the campaign selection screen, a custom faction shows its description
   text and a list of faction effects with working detail tooltips.
+- **Authority state**: `active`
 
 ## Components
 

@@ -3,6 +3,7 @@
 - **id**: `agent-skill-to-parent-army-ability-or-attribute`
 - **Observable behaviour**: when a campaign agent (hero) owns a particular skill, the units in the
   army that agent is embedded in gain a named unit ability or unit attribute in battle.
+- **Authority state**: `active`
 
 ## Components
 

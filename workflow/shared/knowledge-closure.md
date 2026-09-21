@@ -42,6 +42,34 @@ happened to be present.
 - Update a capability map only after its owner is updated, and only for coverage, routing or boundary
   changes. A map never absorbs the owner's implementation or evidence narrative.
 
+## Capture the environment baseline at observation time
+
+Record the material environment **as it is known when the observation happens**. Reconstructing it
+later is unreliable, and most historical knowledge in this repository has already lost it.
+
+Capture, where each is material to the result:
+
+- the game build or patch identifier in use;
+- required DLC;
+- the version of any tool whose behaviour is part of the evidence;
+- any third-party mod present in the tested environment, with its version if known, and whether its
+  presence was part of the test or merely incidental.
+
+Rules:
+
+- `unknown` is a valid entry and is preferable to a guess.
+- A date is not a game version. A tool version is not a game version.
+- Do not add version fields that are not material to the result.
+- The baseline bounds the evidence; it never proves behaviour.
+- Do not build a compatibility matrix or version database from these entries.
+
+## Authority, not evidence, changes when an owner is replaced
+
+When a new result replaces an existing owner's route, the old owner keeps the evidence status it
+earned and changes **authority state** to `superseded`, naming the successor. When the originating
+project simply retires an item with no successor, the authority state is `retired_source`. Neither is
+an evidence downgrade, and neither means the mechanism was disproven.
+
 ## Keep the boundaries honest
 
 When updating a record, preserve: observed outcome, causal edges actually proven, which edges are

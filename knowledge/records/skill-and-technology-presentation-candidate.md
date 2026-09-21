@@ -4,6 +4,7 @@
 - **Observable behaviour**: *(not established)* — a candidate that reworks skill/technology
   description text and icon presentation was assembled and statically checked, but never observed in
   a running game.
+- **Authority state**: `active`
 - **Use**: current static evidence about where presentation comes from. **Not reuse authority for
   runtime appearance.**
 
@@ -100,3 +101,9 @@ Everything here is static. The underlying parent-army delivery mechanism has its
 Project source and generated data, structural diagnostics and packed readback comparison, inspection
 of current game assets through the project's tooling. No runtime evidence. Migration details:
 [`../../provenance/MIGRATION_MANIFEST.md`](../../provenance/MIGRATION_MANIFEST.md).
+
+## Related records
+
+Navigation only — none of these is required by this mechanism (see *Mandatory companions* for what is).
+
+- [`agent-skill-to-parent-army-ability-or-attribute`](agent-skill-to-parent-army-ability-or-attribute.md) — owns the delivery mechanism whose description placement is discussed here.

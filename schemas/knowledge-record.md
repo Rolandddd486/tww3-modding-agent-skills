@@ -3,8 +3,10 @@
 Every file under `knowledge/records/` follows this shape. Sections that do not apply are omitted with
 a one-line reason rather than padded.
 
-Status values come from [`../workflow/shared/evidence-and-status.md`](../workflow/shared/evidence-and-status.md)
-and are recorded **per component**.
+Evidence status and authority state come from
+[`../workflow/shared/evidence-and-status.md`](../workflow/shared/evidence-and-status.md). They are
+separate axes: evidence status is recorded **per component**; authority state is recorded once per
+record, or per component when they genuinely differ.
 
 ## 1. Identity
 
@@ -23,8 +25,11 @@ One or more independently bounded components. Each states:
 - observation (what was actually seen, and by which producer: human tester, automated harness, or
   another named producer);
 - validation date;
-- game/DLC/tool baseline, or
-  `unknown — original evidence did not establish a game-version baseline`.
+- **environment baseline** — the material environment actually known at observation time: game
+  build/patch identifier, required DLC, materially relevant tool version, and materially relevant
+  third-party dependency and its version. Omit what is not material; write
+  `unknown — original evidence did not establish a game-version baseline` for anything that was never
+  captured. Never infer a version from a date, a tool version or the current installation.
 
 ## 3. Causal chain
 
@@ -82,9 +87,24 @@ external discussion. When an external source is material to a published claim, r
 `provenance/SOURCES.md` entry recording its metadata and evidence role — that file is created the
 first time such a source is needed; no pilot record currently requires one.
 
-## 12. Supersession
+## 12. Authority state
 
-`supersedes` / `superseded by`, when applicable.
+One of `active`, `superseded` or `retired_source`, per the shared evidence document. Stated once per
+record, or per component when they differ.
+
+- `superseded` **requires** `superseded_by:` naming the successor record or component.
+- `retired_source` states what ended at the source, and explicitly asserts no successor.
+- Authority state never changes an evidence status. A replaced route keeps the evidence it earned.
+
+## 13. Related records (optional)
+
+Navigation only. A related-record link means "you may also want this"; it does **not** mean the other
+record is needed for this mechanism. Anything materially required belongs in *Mandatory companions*
+(section 4) instead.
+
+Typical uses: records split from one historical source, or a neighbouring capability an implementer
+usually meets next. Omit the section when it adds nothing — do not link every record that shares an
+origin.
 
 ## Not part of a knowledge record
 

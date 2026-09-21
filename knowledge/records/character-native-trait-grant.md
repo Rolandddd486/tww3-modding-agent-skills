@@ -3,6 +3,7 @@
 - **id**: `character-native-trait-grant`
 - **Observable behaviour**: a specific campaign character displays an exclusive native trait in the
   character panel, with its effects applied.
+- **Authority state**: `active`
 
 ## Components
 
@@ -73,3 +74,10 @@
 Project runtime observation (human tester), project script and data source. Split from a
 multi-mechanism source record; see
 [`../../provenance/MIGRATION_MANIFEST.md`](../../provenance/MIGRATION_MANIFEST.md).
+
+## Related records
+
+Navigation only — none of these is required by this mechanism (see *Mandatory companions* for what is).
+
+- [`character-immortality-ui-and-authority-layers`](character-immortality-ui-and-authority-layers.md) — same historical source: the same character also carried a two-layer immortality route.
+- [`faction-scoped-skill-node-substitution`](faction-scoped-skill-node-substitution.md) — same historical source: that character's skill-tree branch substitution.

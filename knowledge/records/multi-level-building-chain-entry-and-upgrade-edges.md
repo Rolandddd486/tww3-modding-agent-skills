@@ -3,6 +3,7 @@
 - **id**: `multi-level-building-chain-entry-and-upgrade-edges`
 - **Observable behaviour**: a custom multi-level secondary building chain appears as a construction
   candidate, the campaign opens without crashing, and each tier can be upgraded to the next.
+- **Authority state**: `active`
 
 ## Components
 

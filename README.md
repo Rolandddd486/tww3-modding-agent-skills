@@ -39,7 +39,7 @@ workflow/skills/     two skills: validated-path reuse, mechanism discovery
 workflow/shared/     rules both skills use: evidence and status, validation model,
                      knowledge closure, external evidence and donors
 schemas/             knowledge-record shape, reuse-decision record
-knowledge/           INDEX.md plus records/ (8 pilot records)
+knowledge/           routing INDEX.md plus records/ (18 records)
 capability-maps/     routing-only maps: hero, campaign panel
 provenance/          migration manifest
 PROTOTYPE_FINDINGS.md
@@ -63,6 +63,8 @@ PROTOTYPE_FINDINGS.md
 - Capability maps route; they own no authority. Knowledge records own it.
 - UNKNOWN is expected, explicit and preferable to a guess.
 - Every runtime claim names who produced the observation.
+- Evidence status (what was observed) and authority state (whether a record is still the active
+  owner) are independent: a replaced route keeps the evidence it earned.
 
 ## Prototype status
 

@@ -3,6 +3,7 @@
 - **id**: `scripted-factionwide-effect-bundle-reconcile`
 - **Observable behaviour**: the faction-wide value of an effect (here: army upkeep) changes with the
   number of qualifying buildings the faction owns, without accumulating across turns.
+- **Authority state**: `active`
 
 ## Components
 

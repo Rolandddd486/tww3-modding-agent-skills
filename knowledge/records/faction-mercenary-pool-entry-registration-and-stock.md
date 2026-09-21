@@ -3,6 +3,7 @@
 - **id**: `faction-mercenary-pool-entry-registration-and-stock`
 - **Observable behaviour**: a faction gains a special paid-recruitment button and panel, and units
   registered into its mercenary pool can be recruited and later increased in stock.
+- **Authority state**: `active`
 
 ## Components
 
