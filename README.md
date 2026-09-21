@@ -68,7 +68,9 @@ PROTOTYPE_FINDINGS.md
 
 - A clean, independent repository with its own history; no relationship to the private source
   repositories beyond the recorded migration.
-- Eight pilot knowledge records migrated from an audited source library, out of a much larger set.
+- 18 knowledge records migrated from an audited source library in two bounded batches, out of a much
+  larger set. The second batch deliberately took difficult evidence: mixed statuses, a workaround, a
+  pending path, static-only findings, and knowledge bound to a third-party environment.
 - Incomplete by design: several capabilities are marked `KNOWN_SOURCE_NOT_MIGRATED` or `UNKNOWN`.
 - Not released. **License and public content policy are still under review**, so no license file is
   included yet.

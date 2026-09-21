@@ -72,3 +72,77 @@ assets or packs) was copied.
 The eight pilot records rest on project runtime observation, project source, and inspection of
 current game data. None of their published claims depends on an external third-party source, so no
 `SOURCES.md` was created in this round.
+
+## Batch 2 — schema/routing/provenance stress test
+
+### Frozen source baselines
+
+- `batch_2_staging_baseline`: private staging source, commit `dec347807677a4e23ae4f880de131692830c793d`
+  (clean tree). Unchanged for the whole batch.
+- `batch_2_canonical_baseline`: canonical mod project, commit `c4efcb7e775bdcea4e4937608f916d8c53911fb8`
+  (its working tree carried unrelated uncommitted work, which was not used).
+
+Every Batch 2 item was read from one of those two frozen commits. The canonical project is actively
+developed and had already advanced between Batch 1 and this batch; newer canonical content was **not**
+adopted after the freeze. Two batch-relevant cases:
+
+- `tooling/rpfm_server_resource_pressure.md` no longer exists at the canonical baseline — the source
+  project retired it. Migrated from the **staging** baseline, and recorded as superseded.
+- `ui/custom_skill_technology_ability_presentation.md` is uncommitted in the canonical project, so it
+  has no deterministic canonical snapshot. Migrated from the **staging** baseline.
+
+### Migrated records
+
+| Public record | Frozen source | Source path | Audit class | Prototype class | Split? | Project material removed | CA-derived removed | Third-party removed | Unresolved provenance risk | Notes |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `faction-mercenary-pool-entry-registration-and-stock` | canonical `c4efcb7` | `docs/validated_paths/campaign_systems/faction_mercenary_reinforcement_pool.md` | `PORTABLE_COMPONENT` (+ strong negative) | `PORTABLE_COMPONENT` | no | pool/unit/faction keys, project UI text, status-log citations, commit ids | none present | none present | none identified | Four component statuses in one record; the source's implicit acceptance is recorded as an explicit `runtime_pending` |
+| `scripted-factionwide-effect-bundle-reconcile` | canonical `c4efcb7` | `docs/validated_paths/effects/dynamic_factionwide_upkeep_bundle.md` | `PORTABLE_COMPONENT` (+ negative) | `PORTABLE_COMPONENT` | no | building keys, balance values, status-log citations, removed validator name | none present | none present | the failed direct route's cause was never isolated; published as context-bound | Measured in-game values kept as evidence for the verified component |
+| `skill-to-ancillary-direct-equip` | canonical `c4efcb7` | `docs/validated_paths/entities/personal_artifact_direct_equip.md` | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` **with an explicit confound** | no | character and item keys, migration manifest path, project batch narrative | none present | none present | junction-only behaviour never isolated from the script fallback | Substantive downgrade: the confound is now a status qualifier, not a footnote |
+| `frontend-campaign-select-faction-effects` | canonical `c4efcb7` | `docs/validated_paths/ui/campaign_select_faction_description_and_effects.md` | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT`, third-party-context bound | no | leader/bundle/subtype keys, pack hash | vanilla icon file names kept (causal); no rows or assets | third-party mod named as environment and as one comparable donor; no content reproduced | dependency believed environmental but **not isolated** — never tested without that mod | Third-party stress case |
+| `pre-contact-diplomatic-attitude-observability` | canonical `c4efcb7` | `docs/validated_paths/campaign_systems/precontact_diplomatic_attitude_observability.md` | `PORTABLE_NEGATIVE_KNOWLEDGE` | `PORTABLE_NEGATIVE_KNOWLEDGE` | no | target registry, local temp result-file paths, harness run ids | none present | none present | none identified | First migrated record whose producer is an automated harness |
+| `pack-tool-service-resource-pressure` | staging `dec3478` | `docs/validated_paths/tooling/rpfm_server_resource_pressure.md` | `NEEDS_MORE_EVIDENCE` | tooling knowledge, `runtime_workaround` | no | pack hashes, process id, port, tool command, project paths | none present | none present | mechanism unresolved by design | Exercises `runtime_workaround` **and** `superseded`; retired at the canonical baseline |
+| `skill-and-technology-presentation-candidate` | staging `dec3478` | `docs/validated_paths/ui/custom_skill_technology_ability_presentation.md` | `PROJECT_ONLY` | `static_only` knowledge, published with no behaviour claim | no | character/ability keys, pack hash, deployment target, checkpoint id, project design policy | vanilla icon dimensions and one vanilla layout role kept (causal); no assets | none present | none identified | Usefulness upgrade, not an evidence upgrade |
+| `character-native-trait-grant` | canonical `c4efcb7` | `docs/validated_paths/entities/abaysha_native_trait_and_skill_tree.md` | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | **yes — split 1 of 3** | character name, faction key, project table paths | none present | none present | none identified | See split decision below |
+| `character-immortality-ui-and-authority-layers` | canonical `c4efcb7` | same source | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | **yes — split 2 of 3** | character name, node-set key | vanilla immortality skill key kept (causal) | none present | none identified | See split decision below |
+| `faction-scoped-skill-node-substitution` | canonical `c4efcb7` | same source | `PORTABLE_COMPONENT` (+ negative) | `PORTABLE_COMPONENT` (+ negative, + supersession) | **yes — split 3 of 3** | character/faction/node keys, generator and manifest names, checkpoint paths, pack hashes | vanilla subtype and precedent node keys kept (causal) | none present | none identified | Carries the batch's superseded contract |
+
+### Split decision for the multi-mechanism source
+
+The source record for one character's trait and skill tree contains at least eight separable claims:
+
+| Claim in the source | Outcome |
+|---|---|
+| Four-table native trait plus scripted grant, bound to persistent identity | public record 1 |
+| Two-layer immortality (allocated skill plus engine call) | public record 2 |
+| Faction-scoped node substitution: cloned set, same-cell gated nodes, superseded shared-set disabling, start-position failure | public record 3 |
+| Personal node placement and the invisible out-of-range indent finding | folded into record 3 as a mandatory companion — it is a property of placing nodes in a live tree |
+| Spell-line endpoint override on an existing node | **not migrated**: a single line of evidence with no separate acceptance test; it would be a thin record |
+| Ward-save bundle scaled by embedded characters | **not migrated**: project business logic tied to that mod's own systems |
+| Character-specific second title line (two rejected routes) | **not migrated**: a different mechanism (character naming/UI titles) driven by a cosmetic project requirement; the rejection is real but belongs to a naming record that does not exist yet |
+| Cross-faction reachability of the vanilla branch | folded into record 3 as a `static_only` component |
+
+The source file boundary was deliberately not preserved: it was one document because it described one
+character, not because it described one mechanism.
+
+### Candidates considered and rejected in Batch 2
+
+| Candidate | Why rejected |
+|---|---|
+| `ui/native_campaign_introduction.md` | A genuine component plus four failed candidates, but the source states that several material variables changed at once, so the failure boundary is weak. Kept for a later batch where that ambiguity can be stated carefully. |
+| `faction_pooled_resource_state_view` | Clean and portable, but this batch deliberately favoured difficult evidence. Still the obvious next clean migration. |
+| `corrupted_hero_artifact_skill_display_and_grant` | Mixed status is useful, but the cause of one repair is unknown in the source and it overlaps the direct-equip record already migrated. |
+| Remaining project-only records (benchmark harness, faction elite and task systems) | Not public knowledge. |
+
+### Removed by policy from every Batch 2 item
+
+Same rules as Batch 1: no local paths, account names, deployment targets, pack hashes, commit ids as
+mechanism evidence, status-log citations, removed validator names, internal research paths, task
+chronology, balance values or project business terminology. Real game identifiers were kept where
+causal. No bulk game content and no third-party content were copied.
+
+### External sources
+
+No Batch 2 record depends on an external third-party source for a published claim. One record names a
+third-party mod as the **environment** its evidence came from, and one names another mod as a
+comparable donor that was inspected; neither reproduces content. `provenance/SOURCES.md` is therefore
+still not needed.

@@ -119,3 +119,153 @@ into the reuse Skill and keeping the other three may read better.
 
 **Biggest real risks going into any next round**: missing version baselines, dependence on
 third-party context in several audited records, and index maintenance once the record count grows.
+
+---
+
+## Batch 2 stress-test findings
+
+Batch 1 deliberately migrated clean knowledge. Batch 2 deliberately migrated difficult knowledge:
+mixed statuses, a workaround, a pending path, static-only evidence, a retired record, a third-party
+environment, and one source document holding many mechanisms. Total knowledge records: 18.
+
+### Source stability
+
+- `batch_2_staging_baseline`: `dec347807677a4e23ae4f880de131692830c793d` (clean).
+- `batch_2_canonical_baseline`: `c4efcb7e775bdcea4e4937608f916d8c53911fb8`.
+- The canonical project had already moved twice since Batch 1 (`0da29e2` → … → `c4efcb7`) before this
+  batch started, which is exactly the hazard Batch 1 reported. Freezing removed it: every record was
+  read with `git show <frozen commit>:<path>`, never from the live working tree.
+- Two baseline effects appeared immediately, and both were useful rather than obstructive:
+  - one selected source **no longer exists** at the canonical baseline (retired by the source
+    project), so it was migrated from the staging baseline and recorded as superseded;
+  - one selected source is **uncommitted** in the canonical project, so it has no deterministic
+    canonical snapshot and was also taken from staging.
+- No newer canonical content was adopted after the freeze.
+
+### Status vocabulary
+
+| Status | Exercised by a public record? | Worked cleanly? | Issue |
+|---|---|---|---|
+| `runtime_verified` | yes (8 of 10 records) | yes | none |
+| `runtime_workaround` | yes (tool-service resource pressure) | yes | The distinction between "observed under one controlled change" and "causal path" was expressible, but it lives in prose inside the component's observation. A structured "unresolved edge" line would be clearer. |
+| `runtime_pending` | yes (mercenary pool D, effect bundle B, direct equip B, attitude C) | yes | none |
+| `static_only` | yes (presentation record; two components elsewhere) | yes | none |
+| `runtime_rejected` | yes (mercenary zero-stock, direct data route, faction set for a start-position character) | yes | none |
+| `superseded` | yes, twice, in two different senses | **partly** | See the ambiguity below. |
+
+**Ambiguity found in `superseded`.** Two genuine cases appeared and they are not the same thing:
+
+1. *Contract superseded by a better contract in the same record*: the shared-set disabling approach
+   was replaced by faction-scoped substitution. The supersession field handled this exactly as
+   intended.
+2. *Record retired by the source project*: the tool-service record was deleted from the canonical
+   project and its guidance folded into that project's internal governance. There is no public
+   successor owner. Writing "superseded" here risks implying that another public record replaces it,
+   which is false.
+
+Recorded rather than patched: no new status was added. The second case was written as a supersession
+note that explicitly says there is no active owner elsewhere. If a third such case appears, the
+schema needs a distinction between "replaced by X" and "retired at source".
+
+### Schema
+
+- **10 of 10 records migrated with no schema change.** No field was added, renamed or removed.
+- **Schema changes considered and rejected:**
+  - *A `confound` field.* The direct-equip record needed to say "verified, but never isolated from a
+    script fallback". A status qualifier plus a named confound line inside the component did the job.
+    Rejected as premature: one case.
+  - *A `producer` field at record level.* One record's evidence comes from an automated harness
+    rather than a human tester. The component's observation line already carries the producer, as the
+    evidence rules require. Rejected.
+  - *A `retired_at_source` status.* See the ambiguity above; one occurrence is not enough.
+- **Multi-mechanism split:** one source document produced three public records, with two claims folded
+  in as components and three deliberately not migrated. The split was straightforward to justify and
+  the manifest records each decision. Nothing in the schema resisted the split; the difficulty is
+  editorial, not structural.
+- **Still not cleanly representable:** the *relationship between records* from one source. Three
+  records now share an origin and a character, and a reader of one has no structural way to see the
+  other two. Cross-links are prose. This is the first real candidate for a future schema addition,
+  and it will get worse as more multi-mechanism sources are split.
+
+### Evidence boundaries
+
+- **Portability confirmations:** 9 of 10 matched the audit's classification.
+- **Substantive downgrade (1):** direct equip. The audit called it a portable component; migration
+  demoted its claim to "verified for the combined configuration", because every test ran with a
+  script fallback present. The mechanism may well be the junction alone, but the evidence does not
+  say so.
+- **Reclassification (1):** the presentation record was audited as project-only. Stripped of project
+  content, its static observations (icon override path, icon sizes, description ownership, multiple
+  localisation providers) are genuinely reusable. Its usefulness rose; its evidence did not.
+- **Third-party dependency:** the campaign-select record was verified only with a front-end overhaul
+  mod active. The data chain is vanilla-shaped and two vanilla factions use the same relationship, so
+  the dependency is *believed environmental* — but it was never tested without that mod, and the
+  record says so in those words.
+- **Pending and static knowledge proved usable.** The presentation record carries no behaviour claim
+  yet still tells a reader where skill text and icons come from and which trap to avoid. The mercenary
+  record's pending component is what stops a reader assuming the button appears before any award.
+
+### Version baseline
+
+- Known baseline: **1 of 10** (the tool-service record pins the tool version, not the game version).
+- Unknown baseline: **10 of 10 for the game version.** Across both batches: 18 records, 0 with a
+  game-version baseline.
+- **Is it blocking reuse?** Not for reading, but it is now clearly blocking *publication*: a public
+  reader cannot tell whether a UI hierarchy, effect key or engine behaviour still applies. The fix is
+  procedural — capture the baseline at observation time — and cannot be retrofitted honestly.
+
+### Index
+
+Routing defects found while adding 10 records: **3**.
+
+1. *Missing route:* the index had no entry point for capability maps (found in Batch 1's walkthrough,
+   fixed then; re-verified here).
+2. *Ambiguous search terms:* "skill" now appears in five records (load closure, parent-army delivery,
+   node substitution, direct equip, presentation). A narrow query for "skill" alone no longer lands
+   on one owner. Mitigated by writing distinguishing terms per row, not by changing the schema.
+3. *Capability-map inconsistency:* the hero map listed trait/immortality as not migrated after those
+   records existed. Fixed by hand while updating the map.
+
+All three were caught by reading, not by tooling. At 18 records the manual index is still workable but
+the second defect is the scaling signal: term collisions, not row count, are what will break it.
+Generated indexing is **not yet** justified; one more batch at this rate probably makes it so.
+
+### Capability maps
+
+- **Hero:** updated. Six capabilities now have migrated owners (load closure, parent-army delivery,
+  trait, immortality, node substitution, direct equip). Its conclusion is unchanged and explicit:
+  creating a hero end to end is still not covered, and none of the new owners creates a hero or a
+  tree.
+- **Campaign panel:** unchanged. Nothing in this batch touched panel architecture.
+- **No third map was created.** Four of the new records (mercenary pool, effect bundle, campaign
+  select, attitude) belong to domains with no map, and none of them needed one: each is a narrow
+  capability reachable directly from the index. A map earns its place only when a goal is composite
+  and its capabilities are scattered.
+
+### Task Skills
+
+**Still no.** The routing evidence did not change in their favour:
+
+- the narrow walkthroughs continue to hit owners directly from the index;
+- the hero map's coverage got *better* without becoming complete, so a "create a hero" Skill would
+  still have to paper over three unknown capabilities;
+- the new records are mostly single-capability, which is precisely what does not need orchestration.
+
+What did appear is a weaker argument for something else: several records now share a source and a
+subject, which is a knowledge-linking problem, not a task-Skill problem.
+
+### Architecture verdict
+
+| Layer | Verdict |
+|---|---|
+| Workflow Skills | **Stable.** Untouched this batch; nothing in the difficult sources needed a workflow change. |
+| Shared rules | **Stable.** The evidence rules absorbed a harness producer and a workaround without amendment. |
+| Status vocabulary | **Viable but needs more scale.** Six statuses covered every real case, with one genuine ambiguity in `superseded`. |
+| Record schema | **Stable for single mechanisms; stressed across related records.** No field changes needed, but sibling records from one source have no structural relationship. |
+| Knowledge owner granularity | **Viable but needs more scale.** The 3-way split worked; the judgement about what not to migrate (thin claims, project business, a different mechanism) was the hard part and is not yet guided by a rule. |
+| INDEX | **Viable but needs more scale.** Three defects, all hand-fixed; term collisions are the first real scaling limit. |
+| Capability maps | **Stable.** Coverage improved honestly; no new map needed. |
+| Provenance | **Stable.** Frozen baselines removed the Batch 1 hazard outright, and the manifest absorbed splits, rejections and retired sources. |
+
+**Biggest open risks after Batch 2:** no game-version baselines anywhere; no structural link between
+records split from one source; and one unresolved semantic overload in `superseded`.
