@@ -58,20 +58,33 @@ in order: identity and appearance, the skill tree, traits, then items.
 
 ## Effects
 
-Campaign-side delivery of effects. A mechanism that lives entirely inside a battle is under
-**Battle** below.
+Campaign-side delivery of effects: what grants them, at which scope, to whom. A mechanism that lives
+entirely inside a battle is under **Battle** below. Rows are grouped by who receives the effect:
+one army, then the whole faction.
 
 | Capability | Observable behaviour | Status | Record |
 |---|---|---|---|
 | Parent-army ability or attribute delivery | A hero (or other embedded agent) allocates a skill and units in its parent army gain a named unit ability or attribute in battle | `runtime_verified` (two branches, one target each); `active` | [agent-skill-to-parent-army-ability-or-attribute](records/agent-skill-to-parent-army-ability-or-attribute.md) |
+| Technology-granted conditional army attribute | After a technology is researched, a character's army has an attribute only while a health condition holds | `runtime_verified` (one army, one attribute); `runtime_pending` (leave/wound, stacking); `active` | [technology-carrier-skill-conditional-army-attribute](records/technology-carrier-skill-conditional-army-attribute.md) |
+| Contact effect for an army's lords and heroes | Every lord and hero in one character's army applies a vanilla contact effect; ordinary units do not | `runtime_verified` (one phase, vanilla `characters` set); `static_only` (mod unit set); `active` | [army-characters-contact-phase-via-unit-set-wrapper](records/army-characters-contact-phase-via-unit-set-wrapper.md) |
+| Building level gives every army a stat | Owning a building level gives every unit in every army of the faction more armour; higher tiers replace lower ones | `runtime_verified` (one building line); `static_only` (stage source); `active` | [building-level-factionwide-force-stat](records/building-level-factionwide-force-stat.md) |
 | Count-driven faction-wide effect reconcile | A faction-wide effect value tracks how many qualifying buildings are owned, without accumulating | `runtime_verified` (0/1/2); `runtime_pending` (removal, save/load); `runtime_rejected` (direct data route, context-bound); `active` | [scripted-factionwide-effect-bundle-reconcile](records/scripted-factionwide-effect-bundle-reconcile.md) |
+| Skill raises seduction budget and capacity | Allocating a skill raises the faction's unit-seduction budget and capacity | `runtime_verified` (one skill); `active` | [skill-seduction-budget-and-capacity](records/skill-seduction-budget-and-capacity.md) |
+| One faction's autoresolve strength | One faction's autoresolved battles go better, with manual battles unchanged | `runtime_verified` (observed outcome, new campaign); `static_only` (old saves); `active` | [faction-scoped-autoresolve-strength](records/faction-scoped-autoresolve-strength.md) |
 
 ## Battle
 
+Mechanisms that live inside a battle: abilities, their tooltips, and battle scripts.
+
 | Capability | Observable behaviour | Status | Record |
 |---|---|---|---|
-| Scripted milestone fires a friendly buff | A character's own kill tally crosses a repeating threshold and every friendly unit on the field is buffed, with no player input | `runtime_verified` (route and presentation); `runtime_rejected` (scripted army-ability call); `active` | [scripted-battle-milestone-friendly-buff](records/scripted-battle-milestone-friendly-buff.md) |
 | Native gating of a passive ability | A passive turns itself on and off with a battle condition, and its tooltip shows that condition | `static_only` throughout (read from shipped game data); `active`, with one cross-record `superseded` component | [passive-ability-activation-gating](records/passive-ability-activation-gating.md) |
+| Kill-charged passive feeding the Winds reserve | A unit's passive grows with its kills and adds to the army's Winds reserve every second | `runtime_verified` (one unit, Update 9.0); `runtime_pending` (stacking); `active` | [kill-charged-passive-winds-reserve](records/kill-charged-passive-winds-reserve.md) |
+| Upgraded character abilities by cloning | A character has a stronger copy of a vanilla explosion, and a summon that starts on cooldown | `runtime_verified` (one character); `active` | [character-ability-clone-vortex-and-summon](records/character-ability-clone-vortex-and-summon.md) |
+| Extra lines on an ability tooltip | An ability tooltip shows lines such as "resurrects models" from junction rows; multi-phase durations add up | `runtime_verified` (tooltip lines, phase sequence); `runtime_pending` (actual revival); `active` | [ability-tooltip-additional-effect-lines](records/ability-tooltip-additional-effect-lines.md) |
+| Scripted milestone fires a friendly buff | A character's own kill tally crosses a repeating threshold and every friendly unit on the field is buffed, with no player input | `runtime_verified` (route and presentation); `runtime_rejected` (scripted army-ability call); `active` | [scripted-battle-milestone-friendly-buff](records/scripted-battle-milestone-friendly-buff.md) |
+| Switchable ability that spends current Winds | While switched on, an ability spends the army's current Winds each second and switches itself off when they run out | `runtime_verified` (Update 9.0); `active` | [toggle-ability-with-scripted-winds-upkeep](records/toggle-ability-with-scripted-winds-upkeep.md) |
+| Tracked trial on one designated unit | A caster marks one friendly unit; its kills and morale decide a battle-long reward or a penalty for the caster | `runtime_verified` (probe series and formal success path, Update 9.0); failure path of the formal target unobserved; `active` | [battle-designated-unit-trial](records/battle-designated-unit-trial.md) |
 
 ## Buildings and units
 

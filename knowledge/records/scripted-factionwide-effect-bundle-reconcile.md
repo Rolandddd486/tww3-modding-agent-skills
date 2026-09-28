@@ -99,3 +99,9 @@
 Project runtime observation (human tester) with measured in-game values, project script source,
 project audit sections covering the failed direct route. Migration details:
 [`../../provenance/MIGRATION_MANIFEST.md`](../../provenance/MIGRATION_MANIFEST.md).
+
+## Related records
+
+Navigation only — none of these is required by this mechanism (see *Mandatory companions* for what is).
+
+- [`building-level-factionwide-force-stat`](building-level-factionwide-force-stat.md) — a building row that **did** deliver a different effect (armour) at a different, factionwide building scope; the failure recorded here does not generalise to every building effect.
