@@ -26,6 +26,20 @@
 - **observation**: close/reopen, recruitment-refresh and save/load UI lifecycles were not observed;
   neither was a runtime in which the four optional targets exist.
 
+### C. Read-only classification before and after the filter
+
+- **status**: `runtime_verified`
+- **verified targets**: one faction's renown-style panel, six panel generations, ten pool entries
+- **observation**: a read-only observer wrapped the filter and made no mutating calls. In every
+  generation it recorded nine cards created visible before the filter and hidden by it, none created
+  and left visible, and one entry present in the pool model whose card the panel never generated.
+  Producer: human tester, with the observer's runtime log.
+- **validation date**: 2026-09-20
+- **baseline**: `unknown — the source did not state a game build for this observation`
+- **bounds**: this validates the classification route only. It does not validate any mechanism that
+  would stop the cards being created, and it does **not** promote component B: the source still
+  lists close/reopen, refresh and save/load as pending.
+
 ## Causal chain
 
 ```text
@@ -87,9 +101,20 @@
    **Observed**: it fired before the native cards existed.
    **Bounded conclusion**: use the specific panel event plus the bounded retry.
 
+5. **Attempt (observation)**: treat a card's absence from the panel as the entry's absence from the
+   pool.
+   **Observed**: one entry existed in the pool model in every generation while its card was never
+   generated (component C).
+   **Bounded conclusion**: model presence and card generation are separate facts; observe the model
+   directly.
+
 ## Acceptance test for a new target
 
 - Every required inherited card is absent after the panel opens.
+- The filter can hide a card faster than a person can reliably see it, so "I never saw it" is not
+  evidence about whether the card was created. Where that distinction matters, log each target
+  before and after the filter and classify it as never created, created then hidden, or created and
+  not hidden.
 - Every mod card remains visible with correct stock.
 - The list reflows without gaps.
 - The same result holds after close/reopen, after a recruitment refresh, and after save/load — each
@@ -101,8 +126,22 @@
   change with a game patch.
 - The evidence came from a faction that inherits vanilla cards; a different faction or panel needs its
   own registry and verification.
+- Where the inherited cards come from matters for whether a filter is needed at all. In the source
+  project the game's own pool bindings never gave these cards to the faction, and the project added
+  none; campaigns started from a third-party start position showed them, while campaigns started
+  from two other start positions did not. That pool state is persisted in saves made on that start
+  position. This is established from data inspection and per-start-position runtime counts, not
+  from a separate causal test, and it is why the source keeps the filter as its stable route.
 
 ## Provenance
 
 Project runtime observation (human tester), project script source, project probe reports. Migration
 details: [`../../provenance/MIGRATION_MANIFEST.md`](../../provenance/MIGRATION_MANIFEST.md).
+
+## Related records
+
+Navigation only — none of these is required by this mechanism (see *Mandatory companions* for what is).
+
+- [`faction-mercenary-pool-entry-registration-and-stock`](faction-mercenary-pool-entry-registration-and-stock.md)
+  — the pool whose entries these cards display, including the crash boundary on repeated
+  registration.

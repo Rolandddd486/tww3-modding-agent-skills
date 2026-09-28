@@ -35,6 +35,26 @@
   returns to the pool, or the old stays equipped and the new enters the pool. The run reported no
   failure, but which of the two occurred was not recorded.
 
+### D. Scripted skill grant on a hidden carrier node in the recipient's own tree
+
+- **status**: `runtime_verified` for one target; one earlier configuration `runtime_rejected`
+- **verified targets**: one character created by replacing another (an ascended form), receiving five
+  items by scripted skill grant
+- **observation**: with the item skills placed on hidden, zero-point nodes in the **recipient's own**
+  node set, a scripted `cm:add_skill(character, skill, true, true)` granted the items and the personal
+  items equipped themselves; the recipient's visible tree showed none of these nodes. Producer: human
+  tester.
+- **validation date**: 2026-09-23
+- **baseline**: `unknown — the source did not state a game build for this observation`
+- **rejected configurations** (both observed by the same tester on 2026-09-22):
+  - item skills whose nodes existed only in the *previous* form's node set: the items arrived but none
+    equipped;
+  - item skills on visible, zero-cost nodes in the recipient's tree: the nodes stayed purchasable, and
+    each click granted another copy, because these items are not unique.
+- **bearing on component A's confound**: the source reads its fallback listener as pool-only, so it
+  argues the junction is what equips. This observation is consistent with that, but the listener was
+  still not disabled in any test, so component A's confound stands.
+
 ## Causal chain
 
 ```text
@@ -72,6 +92,7 @@
   the same junction table but are separate terminal systems.
 - Claiming the junction alone produces direct equipping (component A confound).
 - Legacy already-skilled characters (component B).
+- Scripted grants on more than the one tested character, or on nodes that are visible (component D).
 - A specific occupied-slot outcome (component C).
 
 ## Negative knowledge
@@ -84,6 +105,18 @@
    occupied-slot behaviour.
    **Bounded conclusion**: both defined outcomes were acceptable, so the run does not identify which
    one the engine performs.
+
+3. **Attempt**: grant an item skill by script and assume the grant call makes node membership
+   unnecessary.
+   **Observed**: the skill existed but had no node in the recipient's own tree, and nothing equipped
+   (component D). The grant call's flags skip prerequisites and point cost; they do not create node
+   membership.
+   **Bounded conclusion**: before a scripted grant, confirm the skill has a node in that character's
+   active node set.
+4. **Attempt**: reuse another form's visible zero-cost nodes for a scripted grant.
+   **Observed**: the player could buy them again and each purchase duplicated the item.
+   **Bounded conclusion**: a scripted reward skill belongs on a hidden, zero-point node the player
+   cannot purchase.
 
 ## Acceptance test for a new target
 

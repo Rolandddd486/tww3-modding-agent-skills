@@ -42,6 +42,30 @@
   before any award is explicitly not promised, and save/load of this path was not observed.
 - **baseline**: `unknown — original evidence did not establish a game-version baseline`
 
+### F. Repeating the singular add for an entry that already exists
+
+- **status**: `runtime_rejected` — crash under the tested condition
+- **verified targets**: one already-present game-shipped entry in a renown-style faction pool, with
+  the same faction, source, unit and group, while that pool's native panel and card existed
+- **observation**: a test-only probe logged the entry as present, called the singular add once more,
+  and the log ended immediately; the user observed a crash to desktop. No script error was produced.
+  Producer: human tester, with the probe's runtime log.
+- **validation date**: 2026-09-20
+- **baseline**: `unknown — the source did not state a game build for this observation`
+- **note**: the crash mechanism is unknown, and whether the call would have changed anything is also
+  unknown. No update or overwrite contract for a repeated singular add is documented anywhere the
+  source inspected.
+
+### G. The pool model and the native card are separate facts
+
+- **status**: `runtime_verified`
+- **verified targets**: ten entries in one faction pool, over six panel generations
+- **observation**: a read-only observer found all ten entries present in the faction's pool model,
+  while the native panel generated cards for only nine of them; one entry never produced a card in
+  any generation. Producer: human tester, with the observer's runtime log.
+- **validation date**: 2026-09-20
+- **baseline**: `unknown — the source did not state a game build for this observation`
+
 ### E. Removing an already-registered entry
 
 - **status**: `static_only`
@@ -104,13 +128,24 @@
 4. **Attempt**: call the plural add for a unit with no entry.
    **Observed**: no script error, but no visible entry.
 5. **Attempt**: call the singular add again for an existing entry.
-   **Observed**: visible stock did not increase.
+   **Observed**: in the original test, visible stock did not increase. In a later test on a
+   game-shipped entry whose native card existed, the same repeated call **crashed the game**
+   (component F).
+   **Bounded conclusion**: never repeat the singular add for an entry that already exists; register
+   once, persist a guard, and use the plural add for every later change. The first observation only
+   showed that the call does not increment — it never showed that the call is safe.
+   **Does not prove**: that every repeated singular call crashes, or why this one did.
 6. **Attempt**: set the choice gate before the add succeeded.
    **Observed**: later forced choices were short-circuited.
 7. **Attempt**: register with zero stock so nothing shows (component C).
    **Observed**: a visible `0/10` card.
    **Bounded conclusion**: zero stock is not an absent entry.
    **Does not prove**: that no removal route exists anywhere — only that none was found.
+
+8. **Attempt (observation)**: infer that a pool entry is absent because no card shows in the panel.
+   **Observed**: an entry can exist in the pool model without the native panel ever generating its
+   card (component G).
+   **Bounded conclusion**: observe the pool model directly; card absence is not entry absence.
 
 ## Acceptance test for a new target
 
@@ -131,6 +166,14 @@
 Project runtime observation (human tester, two dates plus one screenshot), project script source,
 project research reports on recruitment UI registration. Migration details:
 [`../../provenance/MIGRATION_MANIFEST.md`](../../provenance/MIGRATION_MANIFEST.md).
+
+## Correction
+
+Until the frozen-baseline reconciliation of 2026-09-27, negative-knowledge item 5 recorded only that
+repeating the singular add "did not increase" visible stock. That was accurate for its test but read
+as harmless. A later observation in the same source library (component F) showed the same repeated
+call crashing the game under a different condition, so the item now carries that boundary. The
+original observation is kept; nothing it said has been withdrawn.
 
 ## Related records
 

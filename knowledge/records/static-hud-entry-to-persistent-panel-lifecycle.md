@@ -31,6 +31,21 @@
 - **validation date**: 2026-08-15
 - **baseline**: `unknown — original evidence did not establish a game-version baseline`
 
+### C. Re-validated after a game update
+
+- **status**: `runtime_verified`
+- **verified targets**: both mod HUD entries and their panels, after the whole-file HUD override was
+  regenerated for the update
+- **observation**: the update changed the installed campaign HUD file substantially, adding new round
+  buttons to the same button group, and the override generator refused its stale pin as designed.
+  Re-auditing the anchor, its parent chain and both donor components showed them unchanged; the
+  regenerated override kept every new game button and reproduced the mod insertions exactly. In the
+  user's smoke test both mod buttons appeared and opened their panels, and the other HUD buttons
+  remained. Producer: human tester.
+- **validation date**: 2026-09-24
+- **baseline**: game **Update 9.0 / Lords of the End Times**. This is the only component of this
+  record with a known game baseline; components A and B remain `unknown`.
+
 ## Causal chain
 
 ```text
@@ -98,6 +113,11 @@
    **Observed**: dormant identities can retain native feature behaviour outside their intended
    context.
    **Bounded conclusion**: give the mod entry a fresh identity.
+
+4. **Attempt (maintenance)**: keep shipping a HUD override generated from the previous game version.
+   **Observed**: the stale override lacked every button the update added to the same group.
+   **Bounded conclusion**: a whole-file override hides new game content until it is regenerated; the
+   pin failing closed is what caught it.
 
 ## Acceptance test for a new target
 

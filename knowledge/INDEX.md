@@ -27,7 +27,7 @@ below is the record's routing summary; the record itself holds per-component det
 | Capability | Observable behaviour | Status | Record |
 |---|---|---|---|
 | Post-battle target identity recovery | After a battle, script can tell which character subtypes fought and on which side, including after a manual battle reloads the campaign | `runtime_verified`; one `runtime_rejected` route; `active` | [post-battle-target-identity-from-pending-battle-cache](records/post-battle-target-identity-from-pending-battle-cache.md) |
-| Special recruitment pool registration and stock | A faction gains a special recruitment button, and pool entries are registered then incremented | `runtime_verified` (positive stock); `runtime_rejected` (zero-stock hiding); `runtime_pending` (first award, save/load); `active` | [faction-mercenary-pool-entry-registration-and-stock](records/faction-mercenary-pool-entry-registration-and-stock.md) |
+| Special recruitment pool registration and stock | A faction gains a special recruitment button, and pool entries are registered then incremented | `runtime_verified` (positive stock, model-vs-card separation); `runtime_rejected` (zero-stock hiding; repeated singular add **crashed**); `runtime_pending` (first award, save/load); `active` | [faction-mercenary-pool-entry-registration-and-stock](records/faction-mercenary-pool-entry-registration-and-stock.md) |
 | Mission objective that counts new recruitment | A mission reads 0/N although the unit is already owned, advances only on a genuinely new recruitment, and pays once | `runtime_verified`; `static_only` (many-mission extension); `active` | [true-recruitment-mission-objective](records/true-recruitment-mission-objective.md) |
 | One-shot unit grant at campaign start | A new campaign gives fixed units to an existing army on the first tick, and reloading does not repeat it | `runtime_verified`; `active` | [first-tick-one-shot-unit-grant](records/first-tick-one-shot-unit-grant.md) |
 | Entitlement check before granting paid content | Paid characters, units and pool entries are granted only to an owning player; on an entitled account nothing changes | `runtime_verified` (entitled path); `static_only` (refusal path); `active` | [paid-content-entitlement-gate](records/paid-content-entitlement-gate.md) |
@@ -46,7 +46,7 @@ above, which decomposes it into these capabilities and the ones nothing here cov
 | Immortality presentation plus engine authority | A character is immortal in gameplay and the skill panel shows it, with no dead duplicate node | `runtime_verified` (one character); `active` | [character-immortality-ui-and-authority-layers](records/character-immortality-ui-and-authority-layers.md) |
 | Faction-scoped skill-branch substitution | One faction's characters see a replaced skill-tree branch while other factions sharing the subtype keep the vanilla one | `runtime_verified` ×2; `runtime_rejected` (start-position character); `static_only` (other factions); `active`, with one `superseded` component | [faction-scoped-skill-node-substitution](records/faction-scoped-skill-node-substitution.md) |
 | Skill-table database load closure | The game loads its database and enters campaign instead of crashing after character-skill tables change | `runtime_verified` (load only); `active` | [character-skill-table-db-load-closure](records/character-skill-table-db-load-closure.md) |
-| Skill-driven item equipping | Allocating an item skill puts the item straight into the character's equipment slot | `runtime_verified` for the combined configuration (script fallback never isolated); `runtime_pending` (legacy characters); `active` | [skill-to-ancillary-direct-equip](records/skill-to-ancillary-direct-equip.md) |
+| Skill-driven item equipping | Allocating an item skill puts the item straight into the character's equipment slot | `runtime_verified` for the combined configuration (script fallback never isolated) and for one scripted grant on a hidden carrier node; `runtime_pending` (legacy characters); `active` | [skill-to-ancillary-direct-equip](records/skill-to-ancillary-direct-equip.md) |
 
 ## Effects
 
@@ -80,10 +80,10 @@ rather than the domain name.
 
 | Capability | Observable behaviour | Status | Record |
 |---|---|---|---|
-| Mod HUD entry to retained panel lifecycle | A mod HUD button opens and closes a retained mod panel, with button state following actual visibility | `runtime_verified` (two targets; modal branch one target); `active` | [static-hud-entry-to-persistent-panel-lifecycle](records/static-hud-entry-to-persistent-panel-lifecycle.md) |
+| Mod HUD entry to retained panel lifecycle | A mod HUD button opens and closes a retained mod panel, with button state following actual visibility | `runtime_verified` (two targets; modal branch one target; re-validated on Update 9.0); `active` | [static-hud-entry-to-persistent-panel-lifecycle](records/static-hud-entry-to-persistent-panel-lifecycle.md) |
 | Number badge on a HUD button | A small number on a mod HUD button shows a pooled-resource total and updates itself | `runtime_verified` (one badge); `runtime_pending` (spend, save/load, multiplayer); `active` | [hud-button-numeric-badge](records/hud-button-numeric-badge.md) |
 | Milestone nodes along a pooled resource | A row of nodes positioned by value changes state as the resource rises | `runtime_verified` (five nodes, one 0–100 resource); `active` | [pooled-resource-milestone-nodes](records/pooled-resource-milestone-nodes.md) |
-| Hiding entries inside a native panel | Chosen inherited cards disappear from a native recruitment panel while mod cards stay visible | `runtime_verified` (first open); `runtime_pending` (later lifecycle); `active` | [native-panel-card-hiding-by-exact-component-id](records/native-panel-card-hiding-by-exact-component-id.md) |
+| Hiding entries inside a native panel | Chosen inherited cards disappear from a native recruitment panel while mod cards stay visible | `runtime_verified` (first open; read-only pre/post-filter classification); `runtime_pending` (later lifecycle); `active` | [native-panel-card-hiding-by-exact-component-id](records/native-panel-card-hiding-by-exact-component-id.md) |
 | Campaign-select faction presentation | Campaign select shows a custom faction's description, effects and tooltips | `runtime_verified` **inside a third-party front-end context**; `active` | [frontend-campaign-select-faction-effects](records/frontend-campaign-select-faction-effects.md) |
 | Skill/technology text and icon presentation | Where skill and technology description text and icons come from — assembled and statically checked, never observed in game | `static_only` throughout; `active` | [skill-and-technology-presentation-candidate](records/skill-and-technology-presentation-candidate.md) |
 
@@ -91,7 +91,7 @@ rather than the domain name.
 
 | Capability | Observable behaviour | Status | Record |
 |---|---|---|---|
-| Text override precedence between packs | Duplicate localisation keys resolve by loc file path order, and mod loc files apply in every client language | `runtime_verified` (tested surfaces); `active` | [mod-loc-precedence-and-language-neutral-text](records/mod-loc-precedence-and-language-neutral-text.md) |
+| Text override precedence between packs | Duplicate localisation keys resolve by loc file path order, and mod loc files apply in every client language | `runtime_verified` (tested surfaces, between packs and inside one pack); `active` | [mod-loc-precedence-and-language-neutral-text](records/mod-loc-precedence-and-language-neutral-text.md) |
 
 ## Environment, scripting and tooling
 

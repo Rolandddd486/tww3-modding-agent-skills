@@ -226,3 +226,61 @@ gate; the validator name and command were removed and the causal requirement kep
 library forbids recommending persistent feature validators. One source records accepted pack and
 file hashes; all were removed. Third-party mods are named only where they bound the evidence, with
 no content reproduced.
+
+## Bulk migration — reconciliation against the frozen baseline
+
+### Frozen bulk-migration baselines
+
+- `bulk_staging_baseline`: `dec3478` — unchanged since Batch 2, clean.
+- `bulk_canonical_baseline`: `98923e69` — the same commit Batch 3 froze. The canonical project did
+  not advance between Batch 3 and this phase; its uncommitted working tree is the owner's own work
+  and was never read.
+
+Every existing record was re-read against these two commits before any new record was migrated.
+Records migrated in Batch 3 were read from `98923e69` itself and are current by construction.
+
+### Classification of the 29 existing records
+
+| Public record | Migrated from | Source change since migration | Classification | Action |
+|---|---|---|---|---|
+| `post-battle-target-identity-from-pending-battle-cache` | canonical `0da29e2` | none | `CURRENT` | — |
+| `multi-level-building-chain-entry-and-upgrade-edges` | canonical `0da29e2` | none | `CURRENT` | — |
+| `custom-unit-to-settlement-garrison-delivery` | canonical `0da29e2` | none | `CURRENT` | — |
+| `agent-skill-to-parent-army-ability-or-attribute` | canonical `0da29e2` | withdrawn consumer-chain claim | `CURRENT` (corrected in Batch 3 against this same baseline) | — |
+| `mod-loc-precedence-and-language-neutral-text` | canonical `0da29e2` | new runtime observation: path-order precedence also governs duplicate keys inside one pack | `SOURCE_CHANGED_BUT_PUBLIC_CONTRACT_UNCHANGED` | enriched: component D, negative item 4 |
+| `static-hud-entry-to-persistent-panel-lifecycle` | canonical `0da29e2` | runtime re-validation after Update 9.0, with generator re-audit | `SOURCE_CHANGED_BUT_PUBLIC_CONTRACT_UNCHANGED` | enriched: component C (known game baseline), negative item 4 |
+| `native-panel-card-hiding-by-exact-component-id` | canonical `0da29e2` working tree | read-only pre/post-filter observer runtime PASS; acceptance design revised; origin of inherited cards established; source still lists later lifecycles as pending | `SOURCE_CHANGED_BUT_PUBLIC_CONTRACT_UNCHANGED` | enriched: component C, acceptance note, dependency note, negative item 5; component B deliberately **not** promoted |
+| `character-skill-table-db-load-closure` | canonical `0da29e2` | two new runtime findings about skill-tree topology and save safety | `SOURCE_CHANGED_BUT_PUBLIC_CONTRACT_UNCHANGED` | none here; the findings are a different mechanism and go to the inventory |
+| `faction-mercenary-pool-entry-registration-and-stock` | canonical `c4efcb7` | own source unchanged; a neighbouring source recorded a crash on the repeated singular add and a model/card separation | `PUBLIC_RECORD_NEEDS_CORRECTION` | corrected: components F and G, negative item 5 bounded, item 8 added, `Correction` section |
+| `scripted-factionwide-effect-bundle-reconcile` | canonical `c4efcb7` | none | `CURRENT` | — |
+| `skill-to-ancillary-direct-equip` | canonical `c4efcb7` | scripted grant on a hidden carrier node runtime PASS; two rejected configurations | `SOURCE_CHANGED_BUT_PUBLIC_CONTRACT_UNCHANGED` | enriched: component D, negative items 3–4; component A's confound kept |
+| `frontend-campaign-select-faction-effects` | canonical `c4efcb7` | none | `CURRENT` | — |
+| `pre-contact-diplomatic-attitude-observability` | canonical `c4efcb7` | none | `CURRENT` | — |
+| `pack-tool-service-resource-pressure` | staging `dec3478` | source still absent at canonical | `SOURCE_NO_LONGER_ACTIVE` | none; already `retired_source` (see note) |
+| `skill-and-technology-presentation-candidate` | staging `dec3478` | now committed at canonical; adds a runtime-verified ability-tooltip section | `SOURCE_CHANGED_BUT_PUBLIC_CONTRACT_UNCHANGED` | none here; the new section is a different capability and goes to the inventory |
+| `character-native-trait-grant` | canonical `c4efcb7` | only an unmigrated section changed (a failed effect-bundle route replaced by a dynamic trait) | `SOURCE_CHANGED_BUT_PUBLIC_CONTRACT_UNCHANGED` | none; the dynamic trait goes to the inventory |
+| `character-immortality-ui-and-authority-layers` | canonical `c4efcb7` | same | `SOURCE_CHANGED_BUT_PUBLIC_CONTRACT_UNCHANGED` | none |
+| `faction-scoped-skill-node-substitution` | canonical `c4efcb7` | same | `SOURCE_CHANGED_BUT_PUBLIC_CONTRACT_UNCHANGED` | none |
+| the eleven Batch 3 records | canonical `98923e69` | — | `CURRENT` | — |
+
+Totals: `CURRENT` 18, `PUBLIC_RECORD_NEEDS_CORRECTION` 1, `SOURCE_CHANGED_BUT_PUBLIC_CONTRACT_UNCHANGED` 9,
+`SOURCE_NO_LONGER_ACTIVE` 1, `UNRESOLVED` 0.
+
+### Why the one correction was a correction
+
+The mercenary-pool record said that repeating the singular add for an existing entry "did not
+increase" stock. That was true for its test, but a reader would take it as harmless. The frozen
+baseline records the same repeated call crashing the game on a game-shipped entry whose card existed.
+The source for that observation is a neighbouring record (`ui/native_ror_exact_component_filter.md`),
+not the pool record itself — reconciliation by source file alone would have missed it.
+
+### Notes
+
+- `pack-tool-service-resource-pressure`: at the frozen baseline the project's governance file records
+  a second, different symptom attributed to the same idle service (an allocation failure during
+  dependency generation). Governance is not a knowledge owner and the mechanism is still unexplained,
+  so this is recorded here as provenance only; the public record stays `retired_source`.
+- The Batch 1 card-hiding record had been migrated from a working-tree copy; every claim it carries is
+  present in the committed frozen baseline, so it is now fully traceable to a commit.
+- Enrichments add components and bounded negative items; none upgrades an existing component's
+  evidence status.

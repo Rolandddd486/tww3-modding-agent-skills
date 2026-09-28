@@ -41,6 +41,16 @@
 - **baseline**: `unknown — original evidence did not establish a game-version baseline`
 - **note**: this is consistent with component A rather than an independent isolation of the rule.
 
+### D. The same rule applies to duplicate keys inside one pack
+
+- **status**: `runtime_verified`
+- **verified targets**: six keys that existed in more than one loc file inside the same mod pack
+- **observation**: rewritten text in one loc file did not show, because older copies of the same
+  keys in other loc files of the same pack sorted first and won; deleting the losing copies so each
+  key existed once per language tree made the new text appear. Producer: human tester.
+- **validation date**: 2026-09-22
+- **baseline**: `unknown — the source did not state a game build for this observation`
+
 ## Causal chain
 
 ```text
@@ -94,6 +104,13 @@
    **Observed**: replaced in practice by the patch architecture once components A and B were
    understood.
    **Bounded conclusion**: a separate localisation-only patch is the simpler delivery.
+
+4. **Attempt**: rewrite a key's text in one loc file while older copies of the key remain in other loc
+   files of the same pack.
+   **Observed**: the earlier-sorting copy kept winning, so the change looked partly applied
+   (component D).
+   **Bounded conclusion**: before rewriting a key, search every loc file for it; keep one copy per
+   language tree.
 
 ## Acceptance test for a new target
 
