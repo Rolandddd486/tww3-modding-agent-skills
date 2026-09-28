@@ -654,3 +654,89 @@ reuse value, starting with a reconciliation gate. Architecture was not redesigne
 | INDEX | NEEDS TARGETED REFINEMENT — duplicated status metadata drifts |
 | Capability maps | STABLE at two maps |
 | Provenance | STABLE — every public claim traces to one frozen commit, and the one safety correction was found through it |
+
+## Current-version revalidation pilot 1
+
+Full plan, method and results: [`provenance/CURRENT_VERSION_REVALIDATION.md`](provenance/CURRENT_VERSION_REVALIDATION.md).
+
+### Selection
+
+Twelve records were chosen for public reuse value, sensitivity to game updates, strength of historical
+evidence, presence in the capability maps, and whether they could be checked without a third-party
+context. They cover six surfaces: characters, battle, UI, effects, environment and localisation.
+Third-party-bound records and the entitlement refusal path were deferred rather than forced in.
+
+### Current baseline
+
+Game **9.0.1.0**, Steam build **25546563**, read from the executable and the Steam manifest; installed
+2026-09-26 05:35 (UTC−07:00). DLC context is `UNKNOWN`. The tool is the `rpfm_cli` bundle published as
+4.7.109, whose binary reports 4.7.4; the schema is at commit `5d841c5`.
+
+### The finding that mattered most
+
+The source project calls its current work "Update 9.0", but a **9.0.1 hotfix** was installed two days
+after its Update 9.0 rebase and appears nowhere in its records. The hotfix rewrote the database, script,
+UI and localisation packs. "Update 9.0" in the source therefore covers two builds, and the game's
+logs carry no build identifier. Observations could be assigned to a build only by comparing each
+log's write time with the executable's install time — a rule written down before any record was
+changed, and applied only where a frozen source record names the log.
+
+### Results
+
+| Outcome | Selected items |
+|---|---:|
+| `CURRENT_RUNTIME_PASS` | 4 |
+| `CURRENT_SOURCE_ONLY` | 7 |
+| `CURRENT_RUNTIME_FAIL` | 0 |
+| `CURRENT_REVALIDATION_DEFERRED` | 0 of the selected (7 dependency-bound records deferred outside the selection) |
+| `CURRENT_REVALIDATION_BLOCKED` | 1 |
+
+- **Runtime on 9.0.1** comes from observations the source already recorded, not from new tests. The
+  technology-granted trait, the Winds toggle and the designated-unit trial were each observed in runs
+  whose logs post-date the hotfix. The HUD panel's open/close lifecycle was found in the lifecycle
+  owner's own log lines from four post-hotfix sessions. The route's source is unchanged since the
+  rebase, and the vanilla HUD file is byte-identical to the one the override was generated from.
+- **New runtime tests were blocked**: the canonical project was mid-development (24 uncommitted source
+  files, several touching the selected records), the deployed test pack cannot be tied to a commit, and
+  the deployed release pack predates the Update 9.0 rebase. Stop condition 6 applied to new
+  observations, so none were requested.
+
+### Drift
+
+- **Unchanged on the checked surface**: every vanilla key, scope, flag, threshold and consumer row the
+  selected records depend on; the campaign HUD file; the game's own `string.find` avoidance.
+- **Same behaviour, changed route**: none found.
+- **Historical positive now failing / historical negative now working**: none found — but the only
+  negative record in the selection was deliberately not re-provoked, so this proves nothing about
+  negatives generally.
+- **Version-specific**: one record's runtime evidence (the kill-charged Winds reserve) turns out to
+  predate the current build and now rests on a source check alone for 9.0.1.
+
+### Schema
+
+- **Changed: NO.** Current evidence fitted as ordinary components (a new source-check or
+  re-observation component), or as an attribution appended to an existing baseline line when the
+  historical observation itself ran on the current build. Every original baseline line was kept
+  verbatim.
+- **Representational note**: a component has one baseline field, so a historical observation that is
+  later attributed to a newly identified build carries two statements in one field (the source's
+  words and the attribution). This is readable at this scale, but a second pilot should watch whether
+  it stays readable.
+
+### INDEX and process
+
+- Nine INDEX rows were edited by hand to keep status summaries in step with twelve records; the drift
+  check after editing found none. This is the same duplicated-metadata cost that justified a generated
+  INDEX, and it remains deferred to its own task.
+- **Process defect found in my own review**: the removed-line filter used in earlier diff reviews
+  skipped removed bullet lines. A corrected re-check of the whole bulk migration found exactly one
+  removed bullet, and it was intentional, so nothing was lost; the filter is fixed for this and later
+  reviews.
+
+### Publication implications
+
+The pilot **partially** reduced the gap. It fixed a current baseline from direct evidence, exposed a
+build ambiguity the source project had not recorded, gave four records current-build runtime evidence,
+and seven a current source check. But only 4 of 65 records now carry runtime evidence on the current
+build, none of it from a new test, and the next step needs a test window in which the project's
+source is committed and the deployed test pack matches it.
