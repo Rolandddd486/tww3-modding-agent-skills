@@ -16,7 +16,8 @@
   `unit_description_historical_texts_text_X`. RPFM 4.7.109 checks the column against the wrong key
   shape and reports `DB.InvalidReference`.
 - **validation date**: not stated in the source
-- **baseline**: tool **RPFM CLI 4.7.109**; game build unknown
+- **baseline**: tool `rpfm_cli` from the bundle published as **4.7.109** (the binary reports its own
+  version as 4.7.4); game build unknown
 
 ### B. Re-checked after a game update
 
@@ -24,7 +25,8 @@
 - **observation**: after the schema was advanced for the update, the same findings were re-checked
   against the updated data and still met every condition below.
 - **validation date**: 2026-09-24
-- **baseline**: game **Update 9.0**; tool **RPFM CLI 4.7.109** with upstream schema **5d841c5**
+- **baseline**: game **Update 9.0**, before the 9.0.1 hotfix; the same `rpfm_cli` bundle with
+  upstream schema **5d841c5**
 
 ## Causal chain
 

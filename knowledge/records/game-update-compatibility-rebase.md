@@ -18,9 +18,27 @@
   Producer: human tester.
 - **validation date**: 2026-09-24
 - **baseline**: game **Update 9.0 / Lords of the End Times**; packing and diagnostics with the
-  **RPFM CLI 4.7.109** bundle and upstream schema commit **5d841c5**; the third-party mod supplying
+  `rpfm_cli` bundle published as **4.7.109** (the binary reports its own version as 4.7.4) and
+  upstream schema commit **5d841c5**; the third-party mod supplying
   the start position was current at that date, and a second third-party mod had **not** yet updated,
   so its configuration is not covered.
+
+### B. A later hotfix of the same update, without a rebase
+
+- **status**: `runtime_verified` for the observed sessions only
+- **verified targets**: the rebased mod, on the next patch of the same update
+- **observation**: two days after the rebase, a hotfix rewrote the game's database, script, UI and
+  localisation packs. The mod was not rebased again. In sessions on the hotfix the mod's database
+  loaded, campaigns started, a HUD entry opened and closed, and battles ran their scripts — recorded in
+  the game's script logs, and in user-confirmed results for features tested in those sessions.
+  Producer: the game's script logs and the human tester.
+- **validation date**: 2026-09-26 to 2026-09-27
+- **baseline**: game 9.0.1.0 (Steam build 25546563); tool `rpfm_cli` from the bundle published as
+  4.7.109 (the binary reports 4.7.4), schema 5d841c5. On this build the vanilla campaign HUD file is
+  byte-identical to the Update 9.0 file, and every table checked for the current-version pilot decodes
+  with the unchanged schema.
+- **does not show**: that the hotfix changed no table layout the mod uses — only the tables and
+  features those sessions exercised were covered. The procedure itself was not re-run.
 
 ## Causal chain
 

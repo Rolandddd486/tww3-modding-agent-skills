@@ -19,12 +19,22 @@
   exceeded the battle's starting reserve. Producer: human tester, with a battle log.
 - **validation date**: 2026-09-25
 - **baseline**: game **Update 9.0** — the land-unit ability junction's culture column was used as it
-  exists in that update
+  exists in that update. The observation's log predates the 9.0.1 hotfix, so it was made on the
+  earlier build.
 
 ### B. Two carriers stacking
 
 - **status**: `runtime_pending`
 - **observation**: not observed; the second battery scored no kills.
+
+### C. Source check on the current build
+
+- **status**: `static_only`
+- **observation**: on the current build the land-unit ability junction still carries the culture
+  column, and the table decodes with the schema in use. Not observed at runtime on this build.
+- **validation date**: 2026-09-28
+- **baseline**: game 9.0.1.0 (Steam build 25546563); tool `rpfm_cli` from the bundle published as
+  4.7.109 (the binary reports 4.7.4), schema 5d841c5.
 
 ## Causal chain
 

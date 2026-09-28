@@ -18,7 +18,11 @@
   exhaustion, after which the next activation needed the threshold again and restarted the schedule.
   Producer: human tester, with battle logs.
 - **validation date**: 2026-09-26
-- **baseline**: game **Update 9.0**, as the source names these probes
+- **baseline**: game **Update 9.0**, as the source names these probes. **Attributed in
+  current-version pilot 1**: every run from the second probe onward — the drain, the gate and
+  refund, the forced switch-off and the formal ability, 2026-09-26 — was made on game 9.0.1.0 (Steam
+  build 25546563); only the first probe run (2026-09-25) predates that build (method:
+  [`CURRENT_VERSION_REVALIDATION.md`](../../provenance/CURRENT_VERSION_REVALIDATION.md)).
 
 ### B. Map-wide missile-reflection payload
 
@@ -27,7 +31,8 @@
   missile weapon, but not melee units; shots were seen reflecting, and the phases were gone within two
   seconds of every switch-off. Enemy units arriving after activation were **not** observed.
 - **validation date**: 2026-09-26
-- **baseline**: game **Update 9.0**
+- **baseline**: game **Update 9.0**. **Attributed in current-version pilot 1**: the payload was
+  introduced and observed only in runs made on game 9.0.1.0 (Steam build 25546563).
 
 ## Causal chain
 

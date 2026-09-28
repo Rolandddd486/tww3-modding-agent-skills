@@ -30,6 +30,18 @@
 The two branches share the skill-effect attachment, the delivery scope and the observation boundary,
 but their consumers are effect-kind-specific and are **not** interchangeable.
 
+### C. Source check on the current build
+
+- **status**: `static_only`
+- **observation**: on the current build both consumer chains are present exactly as recorded — the
+  frenzy effect's unit-set ability wrapper row (`enable`) leading to `all_units` and
+  `wh_main_unit_passive_frenzy`, still with **no** direct unit-ability consumer for that effect, and the
+  stamina effect's direct attribute consumer. The parent-army scope exists. Not observed at runtime on
+  this build.
+- **validation date**: 2026-09-28
+- **baseline**: game 9.0.1.0 (Steam build 25546563); tool `rpfm_cli` from the bundle published as
+  4.7.109 (the binary reports 4.7.4), schema 5d841c5.
+
 ## Causal chain
 
 ```text

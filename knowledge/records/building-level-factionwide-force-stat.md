@@ -23,6 +23,15 @@
 - **observation**: stage bundle rows carry matching values, but no stage runtime observation exists.
   Source and scope differ, so the building PASS does not transfer.
 
+### C. Source check on the current build
+
+- **status**: `static_only`
+- **observation**: on the current build the armour effect and the factionwide building scope both
+  still exist. Not observed at runtime on this build.
+- **validation date**: 2026-09-28
+- **baseline**: game 9.0.1.0 (Steam build 25546563); tool `rpfm_cli` from the bundle published as
+  4.7.109 (the binary reports 4.7.4), schema 5d841c5.
+
 ## Causal chain
 
 ```text

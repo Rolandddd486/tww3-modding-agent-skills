@@ -17,7 +17,10 @@
   battle log showed two of the characters' technology abilities present and bound while delivered
   only by the trait's own-character effects. Producer: human tester, with campaign and battle logs.
 - **validation date**: 2026-09-27
-- **baseline**: `unknown — the source did not state a game build for this observation`
+- **baseline**: `unknown — the source did not state a game build for this observation`. **Attributed
+  in current-version pilot 1**: game 9.0.1.0 (Steam build 25546563), because both of the
+  observation's own logs were written after that build was installed and no later update is recorded
+  (method: [`CURRENT_VERSION_REVALIDATION.md`](../../provenance/CURRENT_VERSION_REVALIDATION.md)).
 
 ### B. Army-wide trait effects
 

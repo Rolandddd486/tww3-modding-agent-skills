@@ -46,6 +46,23 @@
 - **baseline**: game **Update 9.0 / Lords of the End Times**. This is the only component of this
   record with a known game baseline; components A and B remain `unknown`.
 
+### D. Open/close lifecycle logged on the current build
+
+- **status**: `runtime_verified` for the logged open/close cycle and state reconciliation only
+- **verified targets**: one of the two mod panels, in four play sessions
+- **observation**: the lifecycle owner's own log lines recorded, on each open, requested and actual
+  visibility both true and the HUD button moved to its selected state, and on each close both false and
+  the button returned to its normal state. Producer: the game's script log from sessions played by the
+  human tester; there is no separate user statement about the HUD for these sessions.
+- **validation date**: 2026-09-26 to 2026-09-27
+- **baseline**: game 9.0.1.0 (Steam build 25546563), attributed by the logs' write times (method:
+  [`CURRENT_VERSION_REVALIDATION.md`](../../provenance/CURRENT_VERSION_REVALIDATION.md)). The
+  vanilla campaign HUD file this route overrides is byte-identical on this build to the file the
+  override was generated from, and the route's source did not change between those sessions and the
+  frozen canonical commit.
+- **not covered**: creating the panel once and reusing it, the second panel, and the modal branch were
+  not checked in these logs.
+
 ## Causal chain
 
 ```text

@@ -37,6 +37,17 @@
 - **observation**: unknown. The rule rests on the observed failure plus the game's own avoidance; why
   the engine bindings degrade was never established.
 
+### D. Corroboration on the current build
+
+- **status**: `static_only`
+- **observation**: the game's own library still keeps the four-argument call commented out with the
+  same note about a later Lua version, and the battle manager's own calls still pass two arguments.
+  The failure itself was deliberately not provoked again: re-running a call known to break a battle
+  script adds risk and no public value.
+- **validation date**: 2026-09-28
+- **baseline**: game 9.0.1.0 (Steam build 25546563); tool `rpfm_cli` from the bundle published as
+  4.7.109 (the binary reports 4.7.4), schema 5d841c5.
+
 ## Causal chain
 
 ```text

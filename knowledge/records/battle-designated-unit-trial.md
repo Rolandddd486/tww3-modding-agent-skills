@@ -19,7 +19,11 @@
   status within a second, the use could be restored, and the ping marker was added and removed.
   Producer: human tester, with battle logs from each probe.
 - **validation date**: 2026-09-26
-- **baseline**: game **Update 9.0**, as the source names these probes
+- **baseline**: game **Update 9.0**, as the source names these probes. **Attributed in
+  current-version pilot 1**: the edges above were established in runs made on game 9.0.1.0 (Steam
+  build 25546563) (from the third probe run onward, 2026-09-26); the first two runs (2026-09-25)
+  predate that build and are not relied on (method:
+  [`CURRENT_VERSION_REVALIDATION.md`](../../provenance/CURRENT_VERSION_REVALIDATION.md)).
 
 ### B. Battle-long outcomes
 
@@ -29,7 +33,8 @@
   the battle ended. The caster's controller could cast on another friendly unit. Producer: human
   tester, with battle logs.
 - **validation date**: 2026-09-26
-- **baseline**: game **Update 9.0**
+- **baseline**: game **Update 9.0**; **attributed in current-version pilot 1** to game 9.0.1.0
+  (Steam build 25546563) (runs made after that build was installed)
 
 ### C. The formal target's success path
 
@@ -37,7 +42,8 @@
 - **observation**: at the real kill line the success status stayed to the end and the use returned
   after the cooldown. The formal failure and invalid-target paths were **not** observed.
 - **validation date**: 2026-09-27
-- **baseline**: game **Update 9.0**
+- **baseline**: game **Update 9.0**; **attributed in current-version pilot 1** to game 9.0.1.0
+  (Steam build 25546563) by the formal run's own log
 
 ### D. A spell-mastery penalty as the failure outcome
 
@@ -47,7 +53,8 @@
   source reads as intensity not going below 100 % — an inference consistent with both runs, not an
   isolated finding. How the reduction combines with other mastery sources was not isolated.
 - **validation date**: 2026-09-26
-- **baseline**: game **Update 9.0**
+- **baseline**: game **Update 9.0**; **attributed in current-version pilot 1** to game 9.0.1.0
+  (Steam build 25546563) (runs made after that build was installed)
 
 ## Causal chain
 

@@ -56,6 +56,17 @@
   are not suspected again; the successor is a **different record**, not a better component of this
   one.
 
+### E. Current build data
+
+- **status**: `static_only`
+- **observation**: on the current build the three kill-count flags are still valid deactivate flags,
+  the kill-count thresholds are unchanged from the values the source recorded, the other flags named
+  here still exist, and the vanilla rebirth passive is still gated by its above-10 %-health flag. This
+  refreshes the data basis of components A–C; it adds no runtime observation.
+- **validation date**: 2026-09-28
+- **baseline**: game 9.0.1.0 (Steam build 25546563); tool `rpfm_cli` from the bundle published as
+  4.7.109 (the binary reports 4.7.4), schema 5d841c5.
+
 ## Causal chain
 
 ```text

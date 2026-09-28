@@ -23,6 +23,16 @@
 - **status**: `runtime_pending`
 - **observation**: none. The source explicitly declined to claim these matrices.
 
+### C. Source check on the current build
+
+- **status**: `static_only`
+- **observation**: the vanilla campaign HUD file that holds both the button's parent and the native
+  counter used as the badge's donor is byte-identical on the current build to the file the override was
+  generated from. The badge writes no log line, so no runtime observation on this build exists.
+- **validation date**: 2026-09-28
+- **baseline**: game 9.0.1.0 (Steam build 25546563); tool `rpfm_cli` from the bundle published as
+  4.7.109 (the binary reports 4.7.4), schema 5d841c5.
+
 ## Causal chain
 
 ```text
