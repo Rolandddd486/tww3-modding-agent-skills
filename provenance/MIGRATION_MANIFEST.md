@@ -166,3 +166,63 @@ source fact above stands.
   baseline was inferred from a date, a tool version or a current install; the rule applies forward.
 - Five records gained a `Related records` navigation section, which asserts no dependency. The three
   records split from one source are cross-linked this way.
+
+## Batch 3 — final bounded stress batch
+
+### Frozen baselines
+
+- Staging: `dec3478` (unchanged since Batch 2; the repository was re-read read-only for this batch).
+- Canonical: `98923e69`. The canonical project advanced from Batch 2's `c4efcb7` between batches;
+  this batch froze the new head at task start and read every source with `git show <commit>:<path>`.
+  Neither source repository was written.
+
+Every Batch 3 item was read from the canonical baseline. Nothing was taken from a working tree, and
+no newer canonical commit was adopted after the freeze.
+
+### Migrated records
+
+| Public owner | Frozen source | Audit class then | Prototype class now | Split / downgrade | Project material removed | Notes |
+|---|---|---|---|---|---|---|
+| `pooled-resource-truth-and-view-reconcile` | `campaign_systems/faction_pooled_resource_state_view.md` | `PORTABLE_CAUSAL_CONTRACT` | `PORTABLE_CAUSAL_CONTRACT` | no | resource/factor keys, counted object class, thresholds, commit ids, status-log line citations | The audit's "obvious next clean migration"; kept as a contract because truth/view separation, stable-key dedupe and delta reconciliation were all exercised |
+| `pooled-resource-milestone-nodes` | `ui/dynamic_pooled_resource_milestones.md` | `PORTABLE_CAUSAL_CONTRACT` | `PORTABLE_COMPONENT` | **downgraded** | resource keys, node text, shell path, donor audit paths | Downgraded: the position expression is derived from a 0–100 scale and other scales were never retested |
+| `hud-button-numeric-badge` | `ui/native_round_button_resource_badge.md` | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | no | component ids, resource key, generator name, accepted pack and HUD hashes | Depends on the same whole-file HUD override as the panel record; the override is never shipped |
+| `first-tick-one-shot-unit-grant` | `campaign_systems/initial_scripted_reinforcement.md` | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | no | unit keys, faction key, script and document paths, commit id | Chosen for vocabulary collision with the mercenary-pool record |
+| `true-recruitment-mission-objective` | `campaign_systems/formal_recruit_mission_reward.md` | `PORTABLE_CAUSAL_CONTRACT` (base) | `PORTABLE_CAUSAL_CONTRACT` | no | mission/unit keys, reward resource, panel business, status-log citations, commit ids | The source's own extension section is carried as an explicit `static_only` component rather than dropped |
+| `technology-research-to-visible-character-trait` | `ui/exclusive_technology_trait_presentation.md` | not in the audit (created after it) | `PORTABLE_CAUSAL_CONTRACT` | no | character and technology keys, script table names, design-rule and implementation-record paths, log ids, project text | Newest source in the library; carries the batch's only ten-target runtime observation |
+| `paid-content-entitlement-gate` | `campaign_systems/dlc_ownership_grant_gate.md` | not in the audit (created after it) | `PORTABLE_CAUSAL_CONTRACT` (entitled path) | no | validator name and command, snapshot paths, pack hash, deployment target, project registry names, audit section numbers | The source's build-time validator is described as a project detail only; this library does not recommend recreating it |
+| `game-update-compatibility-rebase` | `tooling/game_update_compatibility_rebase.md` | not in the audit (created after it) | `TOOLING_KNOWLEDGE` → published as portable procedure | no | generator and manifest file names, project table names, build candidate hash, event-record path, third-party mod names | **The library's first record with a real environment baseline** |
+| `lua-plain-string-find-engine-corruption` | `tooling/wh3_lua_plain_string_find.md` | not in the audit (created after it) | `PORTABLE_NEGATIVE_KNOWLEDGE` | no | script paths, log file names, project unit keys, remaining-occurrence list | Isolated by a genuine A/B; the game's own commented-out call is corroboration, not a second observation |
+| `scripted-battle-milestone-friendly-buff` | `effects/scripted_battle_milestone_unit_ability.md` | not in the audit (created after it) | `PORTABLE_COMPONENT` | no | character and ability keys, script path, log ids, project value tables | Keeps the rejected and defective routes as components rather than footnotes |
+| `passive-ability-activation-gating` | `effects/passive_ability_activation_gate_and_rearm.md` | not in the audit (created after it) | `PORTABLE_CAUSAL_CONTRACT` (semantics) + negative | **split**: only the vanilla semantics, the re-arm rule, the negative conclusion and the withdrawn diagnosis were taken; the source's large open investigation log, community-sourced items and per-target probes were not | project probe chronology, log ids, community-sourced claims, unresolved project-target state | Carries the batch's cross-record supersession, and the batch's one schema representation failure |
+
+### Correction to a Batch 1 record
+
+`agent-skill-to-parent-army-ability-or-attribute` was migrated in Batch 1 from a canonical snapshot
+that predated a source withdrawal made on 2026-09-21. It therefore published a claim the source had
+retracted: that the ability branch's unit-set wrapper route had failed and a direct unit-ability
+consumer had repaired it. At the frozen Batch 3 baseline the source states the opposite — the route
+that passed **is** the game's own unit-set wrapper, and no direct consumer exists for that effect.
+
+The record's causal chain, mandatory companions, negative knowledge and "not authorized" list were
+corrected against the frozen baseline, and a `Correction` section records what was withdrawn and
+why. The runtime evidence itself (two heroes, one observation each, 2026-07-26) is unchanged. This
+is a cross-batch reconciliation of one record against this batch's frozen baseline, not adoption of
+newer canonical content generally.
+
+### Candidates considered and not migrated
+
+| Candidate | Why not |
+|---|---|
+| `ui/campaign_select_isolated_lord_effect.md` | A clean neighbour of an already-migrated record, but it would add a third record bound to the same third-party front-end host without testing anything the batch does not already test. Deferred, not rejected. |
+| `ui/campaign_select_card_image_specs.md` | Same cluster; its second component is evidence-thin (one attempt that did not pass) and its geometry is host-specific. |
+| `effects/technology_gated_conditional_unit_attribute.md` | A genuine neighbour — technology → hidden carrier skill → **direct** unit-ability consumer — and the clearest contrast with the corrected parent-army record. Left for bulk migration to keep this batch's size honest; noted here because it is the first candidate a reader of the corrected record will want. |
+| `entities/corrupted_hero_entity_foundation.md` | Would improve the hero map, but the source is explicit that generality beyond two objects and the wound/recovery lifecycle are unproven; migrating it risks reading like hero-creation coverage. |
+| The open investigation half of `passive_ability_activation_gate_and_rearm.md` | Live, unresolved project debugging with community-sourced items; not public knowledge. |
+
+### Removed by policy from every Batch 3 item
+
+Same rules as earlier batches. In addition: one source names a build-time validator as a release
+gate; the validator name and command were removed and the causal requirement kept, because this
+library forbids recommending persistent feature validators. One source records accepted pack and
+file hashes; all were removed. Third-party mods are named only where they bound the evidence, with
+no content reproduced.

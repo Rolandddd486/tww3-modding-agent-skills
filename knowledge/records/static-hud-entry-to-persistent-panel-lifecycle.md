@@ -120,3 +120,8 @@
 Project runtime observation (human tester, one date, two targets, with a runtime log), project
 generator that performs the pinned whole-file transformation, project layout and script source.
 Migration details: [`../../provenance/MIGRATION_MANIFEST.md`](../../provenance/MIGRATION_MANIFEST.md).
+
+## Related records
+
+Navigation only — none of these is required by this mechanism (see *Mandatory companions* for what is).
+- [`hud-button-numeric-badge`](hud-button-numeric-badge.md) — adding a number badge to the same button.

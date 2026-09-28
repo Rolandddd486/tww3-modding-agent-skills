@@ -381,3 +381,158 @@ now reads as a lifecycle state (reworded to "replaced").
   required, but every existing record answers it `unknown`, so the schema's newest rule is untested
   against a real value. Until a record is migrated with a genuine baseline, forward compatibility of
   the evidence is asserted, not demonstrated.
+
+## Final bounded stress batch
+
+A migration stress test, not an architecture exercise: the question was whether the refined schema,
+lifecycle model, manual routing and provenance discipline still hold at a higher knowledge density.
+
+### Source baseline
+
+- Staging frozen at `dec3478` — unchanged since Batch 2. The local clone from earlier batches no
+  longer existed, so the private repository was re-cloned read-only to establish the freeze.
+- Canonical frozen at `98923e69`. It had advanced from Batch 2's `c4efcb7` between batches; the new
+  head was frozen at task start and every source read out of that commit. Neither source repository
+  moved during the task, and neither was written.
+- The frozen canonical baseline contains records that did not exist when the generalization audit
+  was written. Five of the eleven migrated records come from those newer sources, so the audit
+  classification was a starting point for six candidates and absent for five.
+
+### Migration
+
+- **Selected and migrated: 11.** Three pooled-resource records (script truth, milestone nodes, HUD
+  badge), three campaign-grant records (first-tick grant, true-recruit mission, entitlement gate),
+  one character record (technology-granted trait), two battle records (scripted milestone, native
+  passive gating) and two environment records (game-update rebase, plain-mode `string.find`).
+- **Downgraded: 1.** The milestone-node record dropped from causal contract to bounded component:
+  its node position expression is derived from a 0–100 scale that was never retested.
+- **Split: 1.** Only the vanilla semantics, re-arm rule, negative conclusion and withdrawn diagnosis
+  were taken from the passive-ability source; its open investigation log, community-sourced items
+  and per-target probes were left behind.
+- **Not migrated: 5**, listed with reasons in the manifest. Two are clean and deliberately deferred.
+- **Upgrades without new evidence: 0.**
+- **Corrected: 1 existing record.** See *Lifecycle* below.
+
+### Schema
+
+- **Schema changes required: NO.** Eleven records, including three whose sources did not exist when
+  the schema was designed, fit the existing shape.
+- **One representational failure.** The passive-ability source's evidence class is "read from the
+  shipped game data and its own scripts" — stronger than an untested mod construction, weaker than a
+  runtime observation. The five-value vocabulary has no such value, so all three of its components
+  were recorded as `static_only` with a prose qualifier.
+  - *Material information at risk*: a reader cannot distinguish "nobody has run this" from "this is
+    what the game's own data does", and those justify very different amounts of trust.
+  - *Smallest possible correction*: one additional evidence status meaning "verified against shipped
+    game data, not against running behaviour". It is **not** applied here. One case is not enough,
+    and a status that is really a *source-of-evidence* axis may belong on the producer field
+    instead, which would be a second axis rather than a sixth value.
+- The `superseded_by` field accepted a pointer to a different record without change.
+
+### Lifecycle
+
+- **Cross-record supersession: TESTED, and it worked.** A component of the passive-ability record —
+  the earlier explanation of why a battle script fell silent — is `superseded`, and its
+  `superseded_by` names the plain-mode `string.find` record, which is a *different owner*. The
+  source states the withdrawal itself, so nothing was constructed. Reading it back: the evidence
+  (runtime logs of the silence) is preserved, the explanation is marked dead, the successor is one
+  click away, and the INDEX routes a reader to the successor while the history stays findable.
+- **Retired-source behaviour** is unchanged and still has exactly one instance.
+- **Negative active authority** grew: three of the eleven new records carry `runtime_rejected`
+  components that are live guidance.
+- **A genuine ambiguity was avoided rather than resolved.** The technology-trait record replaced
+  hidden carrier skills as the delivery route for one project's exclusive technologies. It is
+  tempting to mark the older skill-delivery record `superseded`. The canonical source still routes
+  the skill route as active, so the correct answer was two `active` records and a related link. The
+  model did not force the wrong call, but a less careful reader could have made it.
+- **One cross-batch correctness defect, found by provenance discipline.** The Batch 1 parent-army
+  record was migrated from a snapshot predating a source withdrawal, and it published a retracted
+  claim: that the unit-set wrapper route had failed and a direct consumer had repaired it. The
+  frozen Batch 3 baseline says the passing route *is* the game's unit-set wrapper. The record was
+  corrected and carries a `Correction` section. This is the most important finding of the batch:
+  **a public library built by batched migration needs a reconciliation pass, not only new batches.**
+
+### Baseline
+
+- **Real non-unknown baseline exercised: YES**, once. The game-update record carries a named game
+  update, a named packing/diagnostics tool version, an upstream schema commit, and two third-party
+  dependencies — one current at the observation, one explicitly not covered.
+- It fit the schema cleanly and read naturally; no field had to be invented.
+- Counts across 29 records: **known game baseline 1; unknown game baseline 28**; material tool
+  baseline 1; material third-party dependency baselines 3 (one covered, one uncovered, one
+  entitlement context). The entitlement record's baseline is an account-entitlement state rather
+  than a version, which the free-text field absorbed without trouble.
+- The rule against inference earned its place immediately: the technology-trait observation is dated
+  three days after the project's own game-update rebase, so its game build is knowable by adjacency.
+  It is still recorded as unknown, because the source did not state it.
+
+### INDEX
+
+- **Total records: 29.** Densities: Campaign systems 7, Characters 6, UI 6, Environment/scripting
+  and tooling 3, Effects 2, Battle 2, Buildings and units 2, Localisation 1.
+- One domain was added — **Battle** — because two new records describe mechanisms that live entirely
+  inside a battle and were misfiling under Effects. The Effects section now says so in one line.
+- **Routing defects found: 6**, all repaired:
+  1. a stale claim in a migrated record (above) — a provenance defect, not an index one;
+  2. the hero capability map went stale the moment two new owners landed (technology trait,
+     entitlement gate) and still implied no coverage;
+  3. the campaign-panel map listed "HUD art outside the reused button shell" as `UNKNOWN`, which the
+     badge record contradicted;
+  4. domain ambiguity between Effects and Battle for the campaign-skill record whose behaviour is
+     observed in battle;
+  5. term collision on "resource": pooled resources versus a build tool's memory pressure;
+  6. near-neighbour pair on "database crash": a mod's own skill-table edits versus a game update.
+- Plus one authoring slip caught in self-review: authority state written on a component instead of
+  the record identity.
+- Defects 4–6 were resolved by the existing structure — domain sections and the observable-behaviour
+  column — without adding fields. Defects 2 and 3 were **manual synchronization failures**, and both
+  were in capability maps, not in the INDEX.
+- **Broad queries stayed honestly broad**: skill 6 rows, battle 6, recruitment 4, resource 4, effect
+  3, panel 3, building 2, hero 1 plus the map. None of these should have a single owner and none
+  does.
+- **Narrow intents**, phrased as a user would: "show a charge count on my HUD button" → the badge
+  record; "the hero should visibly have the technology she researched" → the trait record;
+  "retrigger an ability every 120 kills" → the two Battle records, correctly, in the order
+  native-limit then scripted-route; "the game updated and my mod crashes on the database screen" →
+  the rebase record, with the skill-table record as a distinguishable neighbour; "don't hand DLC
+  units to players who don't own them" → the entitlement gate. No misroutes.
+- **Generated INDEX justified: NOT YET.** The evidence points at the capability maps, not the index:
+  two of the six defects were map desyncs, both caught by review, in one batch. One batch is not a
+  repeated failure, and record count alone is not evidence. Revisit if a later batch produces map or
+  index desyncs that survive review.
+
+### Capability maps
+
+- **Hero**: updated with two new owners (technology-granted trait, entitlement check before granting
+  a paid hero) and a corrected count. The conclusion is unchanged and still honest — creating a hero
+  end to end is **not** covered, and the three central gaps have no owner anywhere in the audited
+  source.
+- **Campaign panel**: updated with the badge as a covered decoration on the same route and the
+  milestone nodes as an adjacent HUD surface. The conclusion is unchanged: one route is covered,
+  alternative panel architectures remain `UNKNOWN`.
+- **Third map needed: NO.** No broad composite goal recurred that the INDEX could not decompose. A
+  candidate worth watching is "put a number or progress display on the campaign HUD", which now has
+  three owners across two domains — but it is a narrow capability cluster, not a composite goal, and
+  the related links already connect it.
+
+### Executable task Skills
+
+- **Justified: NO**, unchanged. Every narrow intent in this batch reached its owner through the
+  INDEX, and the one composite goal reached the capability map. Nothing failed in a way a
+  goal-specific executable Skill would have fixed; the workflow plus routing handled all eleven
+  migrations and the correction.
+
+### Architecture
+
+Is the prototype architecture stable enough for controlled bulk knowledge migration? **YES**, with
+one process condition.
+
+Evidence for: the schema absorbed eleven records — five from sources written after the schema was
+designed — with no change; the lifecycle model handled its first cross-record supersession exactly
+as intended; the one representational gap is narrow, identified precisely, and does not block
+migration; routing defects were real but all six were caught and repaired by ordinary review; and
+broad-versus-narrow routing behaved correctly at 29 records.
+
+The condition: batched migration from a moving source **produces stale public claims**, and this
+batch found one. Bulk migration must include a reconciliation step that re-reads already-migrated
+sources at the new baseline, not just an append of new records.

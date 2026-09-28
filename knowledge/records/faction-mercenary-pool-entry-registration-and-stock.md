@@ -131,3 +131,10 @@
 Project runtime observation (human tester, two dates plus one screenshot), project script source,
 project research reports on recruitment UI registration. Migration details:
 [`../../provenance/MIGRATION_MANIFEST.md`](../../provenance/MIGRATION_MANIFEST.md).
+
+## Related records
+
+Navigation only — none of these is required by this mechanism (see *Mandatory companions* for what is).
+- [`first-tick-one-shot-unit-grant`](first-tick-one-shot-unit-grant.md) — direct granting instead of a pool.
+- [`true-recruitment-mission-objective`](true-recruitment-mission-objective.md) — a mission that counts recruitment, which is a different capability from owning a pool.
+- [`paid-content-entitlement-gate`](paid-content-entitlement-gate.md) — what to check before a pool entry grants paid content.

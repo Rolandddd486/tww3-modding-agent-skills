@@ -14,8 +14,9 @@ A narrow request whose capability is already explicit goes straight to its recor
 ## How to read a row
 
 Each row gives **domain → capability → observable behaviour**, then status and the link. Retrieve by
-*capability* and *observable behaviour*, not by a single broad word: "skill", "UI" or "building" alone
-will match several unrelated owners, which is expected and is why those columns exist.
+*capability* and *observable behaviour*, not by a single broad word: "skill", "UI", "recruitment" or
+"building" alone will match several unrelated owners, which is expected and is why those columns
+exist.
 
 Evidence status and authority state are independent axes
 ([`../workflow/shared/evidence-and-status.md`](../workflow/shared/evidence-and-status.md)). Status
@@ -27,7 +28,13 @@ below is the record's routing summary; the record itself holds per-component det
 |---|---|---|---|
 | Post-battle target identity recovery | After a battle, script can tell which character subtypes fought and on which side, including after a manual battle reloads the campaign | `runtime_verified`; one `runtime_rejected` route; `active` | [post-battle-target-identity-from-pending-battle-cache](records/post-battle-target-identity-from-pending-battle-cache.md) |
 | Special recruitment pool registration and stock | A faction gains a special recruitment button, and pool entries are registered then incremented | `runtime_verified` (positive stock); `runtime_rejected` (zero-stock hiding); `runtime_pending` (first award, save/load); `active` | [faction-mercenary-pool-entry-registration-and-stock](records/faction-mercenary-pool-entry-registration-and-stock.md) |
+| Mission objective that counts new recruitment | A mission reads 0/N although the unit is already owned, advances only on a genuinely new recruitment, and pays once | `runtime_verified`; `static_only` (many-mission extension); `active` | [true-recruitment-mission-objective](records/true-recruitment-mission-objective.md) |
+| One-shot unit grant at campaign start | A new campaign gives fixed units to an existing army on the first tick, and reloading does not repeat it | `runtime_verified`; `active` | [first-tick-one-shot-unit-grant](records/first-tick-one-shot-unit-grant.md) |
+| Entitlement check before granting paid content | Paid characters, units and pool entries are granted only to an owning player; on an entitled account nothing changes | `runtime_verified` (entitled path); `static_only` (refusal path); `active` | [paid-content-entitlement-gate](records/paid-content-entitlement-gate.md) |
+| Script-owned count mirrored into a pooled resource | A pooled resource tracks a deduplicated script count exactly, and still matches after a reload | `runtime_verified`; `active` | [pooled-resource-truth-and-view-reconcile](records/pooled-resource-truth-and-view-reconcile.md) |
 | Pre-contact diplomacy observability | Attitude reads 0 between factions that have not met, even after a write; the values appear once contact exists | `runtime_verified`; `runtime_pending` (magnitude); `active` | [pre-contact-diplomatic-attitude-observability](records/pre-contact-diplomatic-attitude-observability.md) |
+
+## Characters
 
 Lords and heroes are both characters; a broad "create a hero" goal starts at the hero capability map
 above, which decomposes it into these capabilities and the ones nothing here covers.
@@ -35,6 +42,7 @@ above, which decomposes it into these capabilities and the ones nothing here cov
 | Capability | Observable behaviour | Status | Record |
 |---|---|---|---|
 | Native trait grant on one character | A specific character displays an exclusive native trait with its effects | `runtime_verified` (one character); `active` | [character-native-trait-grant](records/character-native-trait-grant.md) |
+| Trait granted by researching a technology | Researching a character's exclusive technology gives her a visible named trait, which the technology tooltip also lists | `runtime_verified` (ten characters); `static_only` (army-scoped branch, ascension case); `active` | [technology-research-to-visible-character-trait](records/technology-research-to-visible-character-trait.md) |
 | Immortality presentation plus engine authority | A character is immortal in gameplay and the skill panel shows it, with no dead duplicate node | `runtime_verified` (one character); `active` | [character-immortality-ui-and-authority-layers](records/character-immortality-ui-and-authority-layers.md) |
 | Faction-scoped skill-branch substitution | One faction's characters see a replaced skill-tree branch while other factions sharing the subtype keep the vanilla one | `runtime_verified` ×2; `runtime_rejected` (start-position character); `static_only` (other factions); `active`, with one `superseded` component | [faction-scoped-skill-node-substitution](records/faction-scoped-skill-node-substitution.md) |
 | Skill-table database load closure | The game loads its database and enters campaign instead of crashing after character-skill tables change | `runtime_verified` (load only); `active` | [character-skill-table-db-load-closure](records/character-skill-table-db-load-closure.md) |
@@ -42,10 +50,20 @@ above, which decomposes it into these capabilities and the ones nothing here cov
 
 ## Effects
 
+Campaign-side delivery of effects. A mechanism that lives entirely inside a battle is under
+**Battle** below.
+
 | Capability | Observable behaviour | Status | Record |
 |---|---|---|---|
 | Parent-army ability or attribute delivery | A hero (or other embedded agent) allocates a skill and units in its parent army gain a named unit ability or attribute in battle | `runtime_verified` (two branches, one target each); `active` | [agent-skill-to-parent-army-ability-or-attribute](records/agent-skill-to-parent-army-ability-or-attribute.md) |
 | Count-driven faction-wide effect reconcile | A faction-wide effect value tracks how many qualifying buildings are owned, without accumulating | `runtime_verified` (0/1/2); `runtime_pending` (removal, save/load); `runtime_rejected` (direct data route, context-bound); `active` | [scripted-factionwide-effect-bundle-reconcile](records/scripted-factionwide-effect-bundle-reconcile.md) |
+
+## Battle
+
+| Capability | Observable behaviour | Status | Record |
+|---|---|---|---|
+| Scripted milestone fires a friendly buff | A character's own kill tally crosses a repeating threshold and every friendly unit on the field is buffed, with no player input | `runtime_verified` (route and presentation); `runtime_rejected` (scripted army-ability call); `active` | [scripted-battle-milestone-friendly-buff](records/scripted-battle-milestone-friendly-buff.md) |
+| Native gating of a passive ability | A passive turns itself on and off with a battle condition, and its tooltip shows that condition | `static_only` throughout (read from shipped game data); `active`, with one cross-record `superseded` component | [passive-ability-activation-gating](records/passive-ability-activation-gating.md) |
 
 ## Buildings and units
 
@@ -56,9 +74,15 @@ above, which decomposes it into these capabilities and the ones nothing here cov
 
 ## UI
 
+Four unrelated capability families live here: getting **into** a panel, a panel's **lifecycle**, what
+is **shown inside** a native panel, and **numbers or nodes on the HUD**. Read the capability column
+rather than the domain name.
+
 | Capability | Observable behaviour | Status | Record |
 |---|---|---|---|
 | Mod HUD entry to retained panel lifecycle | A mod HUD button opens and closes a retained mod panel, with button state following actual visibility | `runtime_verified` (two targets; modal branch one target); `active` | [static-hud-entry-to-persistent-panel-lifecycle](records/static-hud-entry-to-persistent-panel-lifecycle.md) |
+| Number badge on a HUD button | A small number on a mod HUD button shows a pooled-resource total and updates itself | `runtime_verified` (one badge); `runtime_pending` (spend, save/load, multiplayer); `active` | [hud-button-numeric-badge](records/hud-button-numeric-badge.md) |
+| Milestone nodes along a pooled resource | A row of nodes positioned by value changes state as the resource rises | `runtime_verified` (five nodes, one 0–100 resource); `active` | [pooled-resource-milestone-nodes](records/pooled-resource-milestone-nodes.md) |
 | Hiding entries inside a native panel | Chosen inherited cards disappear from a native recruitment panel while mod cards stay visible | `runtime_verified` (first open); `runtime_pending` (later lifecycle); `active` | [native-panel-card-hiding-by-exact-component-id](records/native-panel-card-hiding-by-exact-component-id.md) |
 | Campaign-select faction presentation | Campaign select shows a custom faction's description, effects and tooltips | `runtime_verified` **inside a third-party front-end context**; `active` | [frontend-campaign-select-faction-effects](records/frontend-campaign-select-faction-effects.md) |
 | Skill/technology text and icon presentation | Where skill and technology description text and icons come from — assembled and statically checked, never observed in game | `static_only` throughout; `active` | [skill-and-technology-presentation-candidate](records/skill-and-technology-presentation-candidate.md) |
@@ -69,10 +93,14 @@ above, which decomposes it into these capabilities and the ones nothing here cov
 |---|---|---|---|
 | Text override precedence between packs | Duplicate localisation keys resolve by loc file path order, and mod loc files apply in every client language | `runtime_verified` (tested surfaces); `active` | [mod-loc-precedence-and-language-neutral-text](records/mod-loc-precedence-and-language-neutral-text.md) |
 
-## Tooling and environment
+## Environment, scripting and tooling
+
+Knowledge about the environment a mod is built and run in, rather than about a game mechanic.
 
 | Capability | Observable behaviour | Status | Record |
 |---|---|---|---|
+| Rebasing a mod onto a game update | A mod broken by a game update loads and plays again after every packed table is realigned with the updated data | `runtime_verified` (one update); `active` — the library's one **real environment baseline** | [game-update-compatibility-rebase](records/game-update-compatibility-rebase.md) |
+| A scripting call that corrupts engine returns | After one plain-mode `string.find`, engine calls return function values and battle timers stop for the rest of the battle | `runtime_verified` (isolated by A/B); `static_only` (corroboration); `runtime_pending` (mechanism); `active` | [lua-plain-string-find-engine-corruption](records/lua-plain-string-find-engine-corruption.md) |
 | Campaign-entry failure caused by the build environment | Packs that would not enter a campaign loaded again after an idle pack-tool service was stopped | `runtime_workaround`; **`retired_source`** (no successor) | [pack-tool-service-resource-pressure](records/pack-tool-service-resource-pressure.md) |
 
 Not yet migrated: the source library contains further audited knowledge that this prototype

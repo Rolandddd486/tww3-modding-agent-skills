@@ -12,7 +12,9 @@ Labels: `MIGRATED_OWNER`, `KNOWN_SOURCE_NOT_MIGRATED`, `UNKNOWN` (as in the hero
 | Open/close lifecycle with a single visibility owner, reconciled from actual visibility | `MIGRATED_OWNER` | Same record. |
 | Optional modal branch: top-most plus one named escape callback | `MIGRATED_OWNER` | Same record, optional branch, verified on one target only. |
 | Panel content, pagination, internal controls, gameplay meaning | `UNKNOWN` | Target-specific; the verified targets' content does not transfer. |
-| HUD art, tooltip, text and layout outside the reused button shell | `UNKNOWN` | No owner. |
+| A number badge on the mod HUD button | `MIGRATED_OWNER` | [hud-button-numeric-badge](../knowledge/records/hud-button-numeric-badge.md) — a template-added child on the same button, showing a pooled-resource total; spend, save/load and multiplayer are still pending there. |
+| Other HUD art, tooltip, text and layout outside the reused button shell | `UNKNOWN` | No owner. |
+| Engine-spawned milestone nodes elsewhere on the HUD | `MIGRATED_OWNER` (adjacent) | [pooled-resource-milestone-nodes](../knowledge/records/pooled-resource-milestone-nodes.md) — a different HUD surface, not this panel route. |
 | Hiding or filtering entries inside a **native** panel | `MIGRATED_OWNER` (adjacent) | [native-panel-card-hiding-by-exact-component-id](../knowledge/records/native-panel-card-hiding-by-exact-component-id.md) — a different capability (native panel contents), useful when the goal touches native panels. |
 | Cross-panel exclusion with a peer panel | `KNOWN_SOURCE_NOT_MIGRATED` (target-specific) | The source record has one observed, asymmetric exclusion for one target; it is not a generic mechanism. |
 | Formal engine panel registration and named open/close events | `UNKNOWN` | No owner; explicitly unresearched in the source. |
@@ -21,7 +23,8 @@ Labels: `MIGRATED_OWNER`, `KNOWN_SOURCE_NOT_MIGRATED`, `UNKNOWN` (as in the hero
 
 ## Coverage conclusion
 
-**One known route is covered; alternative panel architectures remain UNKNOWN.** The migrated owner
+**One known route is covered, now with two decorations on it; alternative panel architectures remain
+UNKNOWN.** The migrated owner
 describes a static, additive HUD entry whose panel is created once and retained beneath the campaign
 HUD, with one visibility owner. It depends on a whole-file override of the campaign HUD layout, which
 is patch-sensitive and can conflict with other mods touching that file.
