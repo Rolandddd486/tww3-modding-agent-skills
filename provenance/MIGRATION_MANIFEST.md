@@ -284,3 +284,24 @@ not the pool record itself — reconciliation by source file alone would have mi
   present in the committed frozen baseline, so it is now fully traceable to a commit.
 - Enrichments add components and bounded negative items; none upgrades an existing component's
   evidence status.
+
+## Bulk migration — Wave 1: Characters
+
+All sources read at canonical `98923e69`. Existing Characters owners were reconciled against the same
+commit immediately before this wave (see the reconciliation section above); none needed a further
+change.
+
+| Public owner | Source path | Source evidence status | Audit class | Public class | Split / merge | Project shell removed | CA / third-party body removed | Lifecycle | Unresolved provenance risk |
+|---|---|---|---|---|---|---|---|---|---|
+| `unique-hero-foundation-and-map-actions` | `entities/corrupted_hero_entity_foundation.md` | `runtime_verified` (2 heroes); partial third; many-hero bridge static; wound/recovery unproven | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | no | hero names, donor archetype names, alias registry, script and validator names, commit ids, status-log citations | none present | `active` | "the dummy provides actions, the line scales them" is the source's reading, not an isolated A/B |
+| `item-skill-display-grant-and-tooltip-layers` | `entities/corrupted_hero_artifact_skill_display_and_grant.md` | mixed: grant, item tooltip, equipability outcome verified; display scope rejected; unseen repair and wizard banner registration static | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | **split**: the direct-equip section already has its own owner and was not duplicated | item and skill keys, listener name, pack hash, character names | none present | `active` | the cause of the equipability fix is unknown at the source |
+| `character-card-portrait-by-art-set` | `ui/corrupted_hero_portrait_v4.md` | `runtime_verified` (one character); two wired, one asset-only | `PORTABLE_CAUSAL_CONTRACT` (bounded) | `PORTABLE_CAUSAL_CONTRACT` (bounded, one object) | no | file names, asset paths, audit file names, commit ids | the donor entry's byte layout and size are **not** reproduced; only the rule "keep the donor fields, replace key and image path" | `active` | version-sensitive binary format |
+| `lord-mount-on-custom-subtype` | `entities/corrupted_hero_mount_restoration.md` | `runtime_verified` (four mounts; one size/mass change) | not in the audit (created after it) | `PORTABLE_COMPONENT` | **merge**: the mounted size/mass section kept as component B because it continues the same item-to-unit chain | subtype and item keys, debug table name, character names | none present | `active` | which entity decides the size class was not isolated |
+| `skill-node-prerequisite-links` | `entities/corrupted_hero_skill_tree_db_load_closure.md` (failed-route additions) | one rejected shape, one verified shape | not in the audit (added after it) | `PORTABLE_COMPONENT` | **split** from a record whose public owner is the database-load closure | character names, run labels | the vanilla any-N donor node is named in the source; the public record describes the shape only | `active` | — |
+| `replacing-a-visible-skills-ability-save-safely` | same source, same additions | one rejected route, one verified route with a tooltip limitation | not in the audit | `PORTABLE_COMPONENT` | **split**, as above | character and ability names, run labels | none present | `active` | "saves record skills by key" is the source's interpretation of the observation |
+| `count-driven-visible-trait-level` | `entities/abaysha_native_trait_and_skill_tree.md` (2026-09-22 section) | `runtime_verified` (general confirmation); invisible bundles rejected | not in the audit (section added after it) | `PORTABLE_COMPONENT` | **split**: a fourth public owner from a source that already produced three | character, trait and bundle keys, stat values | a vanilla script's four-line update pattern is described, not reproduced | `active` | downward level change never separately observed |
+
+### Deferred from this wave
+
+- `effects/corrupted_hero_seduction_edict.md` — moved to the effects wave, where its faction-scope
+  finding sits with the other effect-scope records.
