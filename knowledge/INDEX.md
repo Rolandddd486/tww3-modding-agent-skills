@@ -97,16 +97,24 @@ Mechanisms that live inside a battle: abilities, their tooltips, and battle scri
 
 ## Buildings and units
 
+Rows are grouped: primary settlement, secondary buildings, then units and recruitment side effects.
+
 | Capability | Observable behaviour | Status | Record |
 |---|---|---|---|
+| Custom primary settlement with a working tree | A mod-owned primary shows the full major/minor upgrade tree with its surplus requirement and upgrades normally | `runtime_verified`; `active` | [custom-primary-settlement-upgrade-tree](records/custom-primary-settlement-upgrade-tree.md) |
+| How many secondary slots a settlement shows | A settlement shows the intended active and locked secondary slots per primary tier | `runtime_verified` (A/B in one settlement); `active` | [settlement-secondary-slot-count-layers](records/settlement-secondary-slot-count-layers.md) |
+| Custom secondary building in the construction browser | A mod secondary chain appears as a candidate in the normal category browser | `runtime_verified` (A/B, one chain); `active` | [custom-secondary-building-in-browser](records/custom-secondary-building-in-browser.md) |
 | Building chain entry and upgrade topology | A custom multi-level building chain appears, does not crash the campaign, and upgrades tier by tier | `runtime_verified` (landmark reuse by one sentinel); `active` | [multi-level-building-chain-entry-and-upgrade-edges](records/multi-level-building-chain-entry-and-upgrade-edges.md) |
 | Custom unit into a settlement garrison | A custom battle unit is usable in Custom Battle and appears in a settlement garrison without becoming recruitable | `runtime_verified`; `active` | [custom-unit-to-settlement-garrison-delivery](records/custom-unit-to-settlement-garrison-delivery.md) |
+| A unit permission leaking into other settlements | A mod garrison unit also appears in unrelated special settlements sharing the same primary; an isolated clone stops it | `runtime_verified`; `active` | [shared-special-primary-permission-leak](records/shared-special-primary-permission-leak.md) |
+| Hidden inherited buildings still recruiting | Units keep appearing in recruitment from start-position buildings hidden from construction, until the exact instances are removed | `runtime_verified`; `active` | [hidden-inherited-buildings-still-recruit](records/hidden-inherited-buildings-still-recruit.md) |
 
 ## UI
 
-Four unrelated capability families live here: getting **into** a panel, a panel's **lifecycle**, what
-is **shown inside** a native panel, and **numbers or nodes on the HUD**. Read the capability column
-rather than the domain name.
+Six unrelated capability families live here: getting **into** a panel and its **lifecycle**; numbers
+or nodes on the **HUD**; what is **shown inside** a native panel; the **technology panel**; the
+**campaign-select** front end; and **text and tooltips**. Read the capability column rather than the
+domain name.
 
 | Capability | Observable behaviour | Status | Record |
 |---|---|---|---|
@@ -115,8 +123,13 @@ rather than the domain name.
 | Milestone nodes along a pooled resource | A row of nodes positioned by value changes state as the resource rises | `runtime_verified` (five nodes, one 0–100 resource); `active` | [pooled-resource-milestone-nodes](records/pooled-resource-milestone-nodes.md) |
 | Hiding entries inside a native panel | Chosen inherited cards disappear from a native recruitment panel while mod cards stay visible | `runtime_verified` (first open; read-only pre/post-filter classification); `runtime_pending` (later lifecycle); `active` | [native-panel-card-hiding-by-exact-component-id](records/native-panel-card-hiding-by-exact-component-id.md) |
 | Mod introduction card at campaign start | A mod-written introduction card appears after loading, through an existing event presentation, and dismisses natively | `runtime_verified` (one faction); `runtime_rejected` (private registration, cause not isolated); `static_only` (reload, links); `active` | [scripted-intro-event-card](records/scripted-intro-event-card.md) |
+| Custom technology nodes that stay visible | A faction's custom technology nodes stay on their own tab instead of flashing once and vanishing | `runtime_verified` (visibility, axes, compact group); `static_only` (pixel offset); `active` | [technology-node-tab-junction-visibility](records/technology-node-tab-junction-visibility.md) |
 | Campaign-select faction presentation | Campaign select shows a custom faction's description, effects and tooltips | `runtime_verified` **inside a third-party front-end context**; `active` | [frontend-campaign-select-faction-effects](records/frontend-campaign-select-faction-effects.md) |
+| Campaign-select Lord Effect line | One custom Lord Effect line shows for a faction leader on campaign select, with no gameplay change | `runtime_verified` (one leader, third-party front end); `runtime_rejected` (hidden node in the shared set); `active` | [campaign-select-isolated-lord-effect](records/campaign-select-isolated-lord-effect.md) |
+| Campaign-select card images | A faction's leader card shows its own image cleanly inside the frame | `runtime_verified` (faction card); `static_only` (race card geometry); `active` | [campaign-select-card-images](records/campaign-select-card-images.md) |
+| Campaign-select starting-unit preview | Campaign select previews the real starting army, including units granted later by script | `runtime_verified` (one faction, through a third-party helper); `active` | [campaign-select-starting-unit-preview](records/campaign-select-starting-unit-preview.md) |
 | Skill/technology text and icon presentation | Where skill and technology description text and icons come from — assembled and statically checked, never observed in game | `static_only` throughout; `active` | [skill-and-technology-presentation-candidate](records/skill-and-technology-presentation-candidate.md) |
+| Script-set tooltip text that fails to render | A script tooltip shows distorted glyphs or a literal template tag instead of text | `runtime_rejected` ×3; `static_only` (literal-text repair); `active` negative knowledge | [script-tooltip-text-negative-routes](records/script-tooltip-text-negative-routes.md) |
 
 ## Localisation
 
@@ -132,6 +145,8 @@ Knowledge about the environment a mod is built and run in, rather than about a g
 |---|---|---|---|
 | Rebasing a mod onto a game update | A mod broken by a game update loads and plays again after every packed table is realigned with the updated data | `runtime_verified` (one update); `active` — the library's one **real environment baseline** | [game-update-compatibility-rebase](records/game-update-compatibility-rebase.md) |
 | A scripting call that corrupts engine returns | After one plain-mode `string.find`, engine calls return function values and battle timers stop for the rest of the battle | `runtime_verified` (isolated by A/B); `static_only` (corroboration); `runtime_pending` (mechanism); `active` | [lua-plain-string-find-engine-corruption](records/lua-plain-string-find-engine-corruption.md) |
+| Overriding a start position byte for byte | A mod pack carrying another provider's start position unchanged wins the path; a re-encoded copy crashes | `runtime_verified` (raw); `runtime_rejected` (RPFM 5.0.3 zero-edit re-encode); `active` | [raw-startpos-byte-override](records/raw-startpos-byte-override.md) |
+| A known diagnostics false positive | RPFM 4.7.109 reports an invalid reference on unit historical descriptions that are actually fine | `static_only` (tool behaviour, RPFM 4.7.109; re-checked on Update 9.0); `active` | [rpfm-historical-description-false-positive](records/rpfm-historical-description-false-positive.md) |
 | Campaign-entry failure caused by the build environment | Packs that would not enter a campaign loaded again after an idle pack-tool service was stopped | `runtime_workaround`; **`retired_source`** (no successor) | [pack-tool-service-resource-pressure](records/pack-tool-service-resource-pressure.md) |
 
 Not yet migrated: the source library contains further audited knowledge that this prototype

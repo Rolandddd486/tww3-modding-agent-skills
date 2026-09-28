@@ -350,3 +350,37 @@ wave (the mercenary-pool correction is in the reconciliation commit).
 | `campaign_systems/ai_survival_benchmark_observer_control.md` | `PROJECT_ONLY` | Test-harness policy. |
 | `campaign_systems/ai_ecology_observation_telemetry.md` | `PROJECT_EXAMPLE_ONLY` | A harness's read-only markers; the examples layer is not established. |
 | `campaign_systems/per_unit_state_via_unit_purchasable_effects.md` | `DEFER_NEEDS_MORE_EVIDENCE` | Research grade with no project runtime use; key invariants rest on community implementations. Migrate when a runtime target exists. |
+
+## Bulk migration — Wave 4: UI, buildings and tooling
+
+Sources read at canonical `98923e69`, except `ui/desire_stage_tooltip.md`, which the frozen canonical
+commit does not contain; it was read from staging `dec3478` (it exists in the canonical working tree
+only, which was not read). Existing UI, buildings and tooling owners were reconciled before the wave.
+
+| Public owner | Frozen source | Source path | Source evidence status | Audit class | Public class | Split / merge | Project shell removed | CA / third-party body removed | Baseline carried | Unresolved provenance risk |
+|---|---|---|---|---|---|---|---|---|---|---|
+| `technology-node-tab-junction-visibility` | canonical `98923e69` | `ui/custom_technology_tab_visibility.md` | `runtime_verified` (visibility, axes, compact group); later offset static | `PORTABLE_CAUSAL_CONTRACT` | `PORTABLE_CAUSAL_CONTRACT` | no | faction and group names, node counts, generator and validator names, evidence paths | none present | unknown | — |
+| `campaign-select-isolated-lord-effect` | canonical `98923e69` | `ui/campaign_select_isolated_lord_effect.md` | `runtime_verified` (one leader); shared-set node rejected | `PORTABLE_COMPONENT` (+ negative) | `PORTABLE_COMPONENT`, third-party-context bound | no | leader, subtype, set, node, skill and effect keys, displayed text, pack hash | third-party front-end dummy definition named by role only | game unknown; third-party front end present | the source gives no date; the record cites its evidence folder date |
+| `campaign-select-card-images` | canonical `98923e69` | `ui/campaign_select_card_image_specs.md` | faction card `runtime_verified`; race card layout evidence only | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | no | faction, file paths, spec paths, a named third-party mod that overrides a race image | the third-party layout's numbers kept only where they bound the image; no layout body | game unknown; third-party layout active | — |
+| `campaign-select-starting-unit-preview` | canonical `98923e69` | `ui/mixer_campaign_select_starting_unit_override.md` | `runtime_verified` (one faction) | `PORTABLE_COMPONENT` (third-party integration) | `PORTABLE_COMPONENT` (third-party integration) | no | the ordered unit list, faction key, script path, pack hash | the third-party helper and context **names** are kept because they are causal; no code or layout reproduced | game unknown; third-party mod as installed at that date | entirely dependent on a third-party API |
+| `script-tooltip-text-negative-routes` | **staging `dec3478`** | `ui/desire_stage_tooltip.md` | two runtime failures, one earlier failure, repair pending | `PORTABLE_NEGATIVE_KNOWLEDGE` | `PORTABLE_NEGATIVE_KNOWLEDGE` | no | resource, stage and file names, thresholds, balance values | vanilla tooltip layouts described, not reproduced | unknown | a newer canonical copy may exist in the working tree; not adopted |
+| `custom-primary-settlement-upgrade-tree` | canonical `98923e69` | `buildings/custom_primary_settlement_upgrade_tree.md` (main section) | `runtime_verified` | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | **split 1 of 4** | chain keys, region names, generator and validator names, status-log citations | none present | unknown | — |
+| `settlement-secondary-slot-count-layers` | canonical `98923e69` | same source (slot-layer section) | runtime A/B | same | `PORTABLE_COMPONENT` | **split 2 of 4** | settlement and chain names, values | none present | unknown | the section gives no date |
+| `shared-special-primary-permission-leak` | canonical `98923e69` | same source (permission-leak section) | runtime + current game data | same | `PORTABLE_COMPONENT` (+ negative) | **split 3 of 4** | culture and settlement names, group keys | none present | unknown | the section gives no date |
+| `hidden-inherited-buildings-still-recruit` | canonical `98923e69` | same source (inherited-buildings section) | runtime-passed repair | same | `PORTABLE_COMPONENT` (+ negative) | **split 4 of 4** | region names, building levels | none present | unknown | the section gives no date |
+| `custom-secondary-building-in-browser` | canonical `98923e69` | `buildings/custom_secondary_building_browser.md` | `runtime_verified` (A/B) | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | no | chain and set keys, probe name, status-log citations, commit ids | none present | unknown | — |
+| `raw-startpos-byte-override` | canonical `98923e69` | `tooling/raw_startpos_override.md` | raw override `runtime_verified`; zero-edit re-encode rejected | `PORTABLE_NEGATIVE_KNOWLEDGE` | `PORTABLE_NEGATIVE_KNOWLEDGE` (+ narrow positive control) | no | payload size and hash, provider name, diagnostics paths | the third-party payload is never reproduced | game unknown; **tool RPFM 5.0.3** for the rejected component | redistribution of a third-party start position is a licensing question, flagged not answered |
+| `rpfm-historical-description-false-positive` | canonical `98923e69` | `tooling/rpfm_diagnostics_gate.md` (benign-diagnostic and update sections) | static tool finding; re-checked on Update 9.0 | `TOOLING_KNOWLEDGE` | `TOOLING_KNOWLEDGE` | **split**: the gate procedure itself is project tooling and was not migrated | wrapper name, cache paths, executable and config hashes, counts | none present | **tool RPFM CLI 4.7.109**; **Update 9.0** for the re-check | — |
+
+### Dispositions without migration (UI, buildings, tooling, packages)
+
+| Source | Frozen source | Disposition | Reason |
+|---|---|---|---|
+| `buildings/paired_economic_building_routes.md` | canonical | `PROJECT_EXAMPLE_ONLY` | The whole arrangement passed, but field minimality is unproven and the content is project balance; the examples layer is not established. |
+| `tooling/authoring_route_selection.md` | staging `dec3478` | `ALREADY_COVERED` | Generator ownership is already public workflow (`workflow/shared/validation-model.md`); the rest is specific to the source project's own adapter tooling. |
+| `tooling/mod_pack_build_and_load.md` | canonical | `PROJECT_EXAMPLE_ONLY` | Path conventions are basic and partly covered by the localisation record; the rest is the project's build procedure. |
+| `tooling/unattended_campaign_runner_and_window_minimize.md` | canonical | `PROJECT_EXAMPLE_ONLY` | A test harness; a public runtime harness is explicitly out of scope. |
+| `tooling/rpfm_diagnostics_gate.md` (gate procedure) | canonical | `PROJECT_ONLY` | Project tool implementation; only its version-bounded tool fact was migrated. |
+| `packages/hero.md`, `packages/campaign_panel.md` | canonical | `ALREADY_COVERED` | Routing documents whose public equivalents are the two capability maps. |
+| `INDEX.md`, `RECIPE_TEMPLATE.md` | canonical | `PROVENANCE_ONLY` | Source routing and template, not knowledge. |
+| `effects/passive_ability_activation_gate_and_rearm.md` (open investigation half) | canonical | `PROJECT_ONLY` | Live project debugging and community-sourced claims; the migrated half is already public. |
