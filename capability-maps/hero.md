@@ -38,7 +38,7 @@ Labels:
 | Newly allocated skill directly equips its item | `MIGRATED_OWNER` | [skill-to-ancillary-direct-equip](../knowledge/records/skill-to-ancillary-direct-equip.md) — verified only with a script fallback also present; junction-only behaviour not isolated. |
 | Granting a hero that belongs to paid game content | `MIGRATED_OWNER` | [paid-content-entitlement-gate](../knowledge/records/paid-content-entitlement-gate.md) — entitled path verified; the refusal path is static only, so a non-owner's experience is still unobserved. |
 | Wound, recovery of the same unique hero, confederation, replacement, dedupe, save/load lifecycle | `UNKNOWN` | No closed owner in the audited source; spawn success is not lifecycle proof. |
-| Mission, reward and other campaign-system integration | `KNOWN_SOURCE_NOT_MIGRATED` (partial) | Source integration records exist for specific systems; one shared gate is migrated as [post-battle-target-identity…](../knowledge/records/post-battle-target-identity-from-pending-battle-cache.md), which is a task/condition mechanism, not hero creation. |
+| Mission, reward and other campaign-system integration | `MIGRATED_OWNER` (generic parts) / `KNOWN_SOURCE_NOT_MIGRATED` (project-only parts, deliberately) | Generic parts have owners: a shared post-battle gate ([post-battle-target-identity…](../knowledge/records/post-battle-target-identity-from-pending-battle-cache.md)), an ordered reward sequence after forced vassalage ([forced-vassal-with-narrative-confirmation](../knowledge/records/forced-vassal-with-narrative-confirmation.md)), and native mission objectives. The source project's own task, reward-ledger and elite systems are project-only and not migrated. None of these is hero creation. |
 
 ## Coverage conclusion
 

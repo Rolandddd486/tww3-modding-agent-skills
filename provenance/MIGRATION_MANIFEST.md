@@ -324,3 +324,29 @@ context-bound failure is not read as "building rows never deliver faction-wide e
 | `skill-seduction-budget-and-capacity` | `effects/corrupted_hero_seduction_edict.md` | `runtime_verified` (one skill) | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | no | skill key, character name, balance values, validator name, audit paths | none present | unknown | a claim that the capacity effect is paid content was drafted from its key prefix during migration and **removed** before commit |
 | `building-level-factionwide-force-stat` | `effects/building_factionwide_armour.md` | `runtime_verified` (one building line); stage source partial | `PORTABLE_CAUSAL_CONTRACT` | `PORTABLE_CAUSAL_CONTRACT` | no | building keys and values, generator and validator names, probe paths | none present | unknown | — |
 | `faction-scoped-autoresolve-strength` | `effects/faction_scoped_slaanesh_autoresolve.md` | `runtime_verified` (observed outcome); old saves static | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | no | faction and unit-set keys, whitelist size and contents, values, pack hash, file paths | none present | unknown | the whitelist was structurally checked, not member-by-member |
+
+## Bulk migration — Wave 3: Campaign systems
+
+All sources read at canonical `98923e69`. Existing Campaign-systems owners were reconciled before the
+wave (the mercenary-pool correction is in the reconciliation commit).
+
+| Public owner | Source path | Source evidence status | Audit class | Public class | Split / merge | Project shell removed | CA / third-party body removed | Baseline carried | Unresolved provenance risk |
+|---|---|---|---|---|---|---|---|---|---|
+| `two-node-teleportation-route` | `campaign_systems/two_node_teleportation_network.md` | `runtime_verified` (one route); cross-campaign extension `runtime_verified` as a plan | `PORTABLE_CAUSAL_CONTRACT` | `PORTABLE_CAUSAL_CONTRACT` | no | node, network and helper names, region names, test and compat pack hashes, node counts | the third-party campaign's node data is summarised (origin kept, map widened), not reproduced | game unknown; third-party dependency pinned by date, not version | individual plan items not reported separately |
+| `teleportation-movement-preservation` | `campaign_systems/teleportation_network_movement_preservation.md` | `runtime_verified` (one traversal) | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | no | character and network keys, script owner path | none present | unknown | — |
+| `forced-vassal-with-narrative-confirmation` | `campaign_systems/vassalization_narrative_dilemma.md` | `runtime_verified` (one target, both modes); twelve-target route static | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | no | faction names, dilemma keys, script owners, commit ids, status-log citations | none present | unknown | — |
+| `native-faction-intro-minimal-definition` | `campaign_systems/content_free_faction_intro.md` | `runtime_verified` (one faction, third-party unlocker present) | `PORTABLE_COMPONENT` (+ negative) | `PORTABLE_COMPONENT`, third-party-context bound | no | faction key, file path, camera coordinates, package hash, log line numbers, design-document path | the unlocker's opt-out is named by role, not reproduced; the unlocker is not named in the record | unknown | other local factions under the unlocker: stub only |
+| `scripted-intro-event-card` | `ui/native_campaign_introduction.md` | `runtime_verified` (one faction); failed combination with unisolated cause | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | no | faction key, presentation index value, private selector id, candidate hash, log line numbers | the vanilla event-feed row fields are summarised, not reproduced | unknown | the failure boundary is weak **by the source's own statement**, and is published as weak — this is why Batch 2 deferred it |
+| `spawned-enemy-force-exact-force-mission` | `campaign_systems/starting_rift_enemy_mission.md` | `runtime_verified` (one opening); ordering on one client language; reload/loss/MP static | `PORTABLE_COMPONENT` | `PORTABLE_COMPONENT` | no | faction, lord, unit and mission keys, coordinates, ids, payload amount, decision-record paths | none present | unknown | the popup is accepted from the user's transition, not from pixels |
+| `ai-stance-promotion-does-not-recruit-allies` | `HELLEBRON_NAGGAROND_REACTIVE_PROXY_V1_REJECTED.md` | `runtime_rejected` (two automated runs) | `PORTABLE_NEGATIVE_KNOWLEDGE` | `PORTABLE_NEGATIVE_KNOWLEDGE` | no | faction and character names, candidate labels, turn-by-turn chronology | none present | unknown | n = 2; the source gives no date for the runs |
+
+### Dispositions without migration (campaign sources)
+
+| Source | Disposition | Reason |
+|---|---|---|
+| `campaign_systems/native_ror_nine_custom_elite_foundation.md` | `PROJECT_ONLY` | Project elite roster and lifecycle. Every portable negative it lists is already owned by the mercenary-pool and card-hiding records. |
+| `campaign_systems/native_ror_miao_task_glory_reward_path.md` | `PROJECT_ONLY` | Project task and Glory business; its portable negatives are already owned elsewhere. |
+| `campaign_systems/per_target_glory_potential.md` | `PROJECT_ONLY` | Project balance and progression. |
+| `campaign_systems/ai_survival_benchmark_observer_control.md` | `PROJECT_ONLY` | Test-harness policy. |
+| `campaign_systems/ai_ecology_observation_telemetry.md` | `PROJECT_EXAMPLE_ONLY` | A harness's read-only markers; the examples layer is not established. |
+| `campaign_systems/per_unit_state_via_unit_purchasable_effects.md` | `DEFER_NEEDS_MORE_EVIDENCE` | Research grade with no project runtime use; key invariants rest on community implementations. Migrate when a runtime target exists. |
