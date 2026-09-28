@@ -384,3 +384,49 @@ only, which was not read). Existing UI, buildings and tooling owners were reconc
 | `packages/hero.md`, `packages/campaign_panel.md` | canonical | `ALREADY_COVERED` | Routing documents whose public equivalents are the two capability maps. |
 | `INDEX.md`, `RECIPE_TEMPLATE.md` | canonical | `PROVENANCE_ONLY` | Source routing and template, not knowledge. |
 | `effects/passive_ability_activation_gate_and_rearm.md` (open investigation half) | canonical | `PROJECT_ONLY` | Live project debugging and community-sourced claims; the migrated half is already public. |
+
+## Bulk migration — closing inventory and reconciliation summary
+
+### Whole-library reconciliation at close
+
+Both frozen baselines were re-checked at the end of the phase: canonical is still at `98923e69` and
+staging at `dec3478`, so no newer source exists for any record. All 65 public records trace to one of
+those two commits; 62 trace to canonical `98923e69` or to an earlier canonical commit whose content
+for that record is unchanged at `98923e69`, and three (`pack-tool-service-resource-pressure`,
+`skill-and-technology-presentation-candidate`, `script-tooltip-text-negative-routes`) were taken from
+staging `dec3478`. The public library is therefore a projection of one frozen source state, not an
+accumulation of different ones.
+
+### Every source file has a disposition
+
+70 source files were considered: the 67 files under `docs/validated_paths/` at canonical `98923e69`
+and three files that exist only at staging `dec3478`. 27 had been migrated before this phase. The
+remaining 43 files, plus 4 fragments of previously migrated files that the frozen baseline had
+extended, form the 47-item bulk inventory:
+
+| Disposition | Items |
+|---|---:|
+| `MIGRATED` (36 new public owners) | 32 |
+| `ALREADY_COVERED` | 3 |
+| `DEFER_NEEDS_MORE_EVIDENCE` | 1 |
+| `PROJECT_EXAMPLE_ONLY` | 4 |
+| `PROJECT_ONLY` | 5 |
+| `PROVENANCE_ONLY` | 2 |
+| `SUPERSEDED_BY_PUBLIC_OWNER` | 0 |
+| `DO_NOT_MIGRATE` | 0 |
+| not reviewed | **0** |
+
+The per-item reasons are in the wave sections above.
+
+### Index-summary drift found by the closing audit
+
+A read-only comparison of each INDEX row's status summary with the record's own component statuses
+found four rows that omitted a status the record carries. All four were corrected in the closing
+commit:
+
+| Record | Missing from its INDEX row | When the drift entered |
+|---|---|---|
+| `character-skill-table-db-load-closure` | `runtime_rejected` (static checks as load evidence) | Batch 1; survived three later batches |
+| `faction-mercenary-pool-entry-registration-and-stock` | `static_only` (removal) | present in Batch 2, **dropped** by the Batch 2 refinement's INDEX rewrite |
+| `skill-to-ancillary-direct-equip` | `runtime_rejected` (two scripted-grant configurations) | this phase's reconciliation |
+| `ability-tooltip-additional-effect-lines` | `static_only` (vanilla pattern) | this phase's Wave 2 |

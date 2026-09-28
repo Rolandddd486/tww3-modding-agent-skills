@@ -536,3 +536,121 @@ broad-versus-narrow routing behaved correctly at 29 records.
 The condition: batched migration from a moving source **produces stale public claims**, and this
 batch found one. Bulk migration must include a reconciliation step that re-reads already-migrated
 sources at the new baseline, not just an append of new records.
+
+## Controlled bulk migration
+
+The prototype's frozen architecture was used to migrate every remaining source item that had public
+reuse value, starting with a reconciliation gate. Architecture was not redesigned.
+
+### Baselines
+
+- Staging `dec3478` and canonical `98923e69`, frozen at entry and unchanged at close. No newer source
+  exists; no moving head was adopted. Two staging-only sources were read from staging because the
+  frozen canonical commit does not contain them.
+
+### Reconciliation gate (29 existing records)
+
+- `CURRENT` 18, `PUBLIC_RECORD_NEEDS_CORRECTION` 1, `SOURCE_CHANGED_BUT_PUBLIC_CONTRACT_UNCHANGED` 9,
+  `SOURCE_NO_LONGER_ACTIVE` 1, `UNRESOLVED` 0.
+- The one correction was safety-relevant. The mercenary-pool record said that repeating the singular
+  add for an existing entry "did not increase" stock — true, but read as harmless. A later
+  observation in a **neighbouring** source file recorded the same call crashing the game. File-by-file
+  reconciliation would have missed it; reading neighbours found it.
+- Enrichments added components and bounded negatives to five records (loc precedence inside one pack,
+  HUD re-validation on a named game update, read-only filter classification, scripted grants on
+  hidden carrier nodes, the crash itself). No pending component was promoted: the card-hiding
+  record's later lifecycles stay pending although six panel generations were logged, because the
+  source still lists them as pending.
+
+### Migration
+
+- **36 new owners in four waves** (Characters 7, Effects/Battle 10, Campaign 7, UI/Buildings/Tooling
+  12); library total **65**.
+- **Splits**: one settlement source became four owners; one skill-tree source contributed two new
+  owners beyond its existing one; three sources each contributed a second owner from a section added
+  after their first migration. **Merges**: two (explosion + summon; mount + mounted stats).
+- **Downgrades** stayed zero this phase; the audit classes held.
+- **Inventory**: 47 items, every one with a disposition — migrated 32, already covered 3, deferred 1,
+  project example 4, project only 5, provenance only 2, superseded 0, do-not-migrate 0, **not reviewed
+  0**. The single deferral is a research-grade record whose invariants rest on community
+  implementations with no project runtime use.
+
+### Schema
+
+- **Changed: NO.** No source needed a new field, status, lifecycle state or relation type.
+- `vanilla data inspection → static_only + provenance` held in every case this phase (four records
+  carry vanilla-data components). Qualifying the status line in prose was enough each time; it did
+  not lose meaning material to reuse. The earlier concern stands as a watch item, not a failure.
+
+### Lifecycle
+
+- Cross-record supersession remains traceable (one instance). No new supersession was declared by any
+  source, and none was constructed.
+- **Watch item**: the technology-granted trait route replaced hidden carrier skills for one project's
+  exclusive technologies, and one of those technologies has its own conditional-attribute record
+  built on a carrier skill. The source still routes that record as active, so it stays `active` with
+  a related link. If the source later withdraws it, it becomes the second cross-record supersession.
+- `retired_source` still has one instance and is not read as invalid anywhere.
+- Negative authority grew substantially: 16 records now carry a `runtime_rejected` component, three of
+  them as their primary value.
+
+### Baseline
+
+- Known game baseline: **6 records** — all Update 9.0, all stated by their sources.
+- Unknown game baseline: 59.
+- Material tool baseline: 3 records (two RPFM versions: 4.7.109 and 5.0.3).
+- Third-party-dependency-bound records: 8; account-entitlement context: 1.
+- Inference was attempted three times during writing and caught before commit: two validation dates
+  inferred from neighbouring sections or folder names, and one content-ownership claim inferred from
+  an effect key's prefix. All three were removed.
+
+### INDEX and maps
+
+- **65 records**: Campaign systems 13, Characters 13, UI 12, Buildings and units 7, Effects 7,
+  Battle 7, Environment/tooling 5, Localisation 1. No new domain was needed. Four domains now carry a
+  one-line ordering note so a 7–13 row table stays scannable.
+- **Routing defects during the phase: 7**, all repaired before the phase closed.
+  - A map label outside the controlled vocabulary was drafted once and reverted before commit.
+  - A neighbour trap: a context-bound building-effect failure sat next to a new building effect that
+    works; a related link now stops the failure being generalised.
+  - The UI domain claimed tooltips while three tooltip owners live elsewhere; a pointer was added.
+  - **Four INDEX status summaries had drifted from their records** (see the manifest). Two had
+    survived earlier reviews — one since Batch 1, one dropped by an earlier INDEX rewrite. The
+    closing audit found them, not ordinary review.
+  - Separately, map updates were needed in three of four waves; each was made in the same commit and
+    none survived to a later wave, so they are counted as synchronization events, not defects.
+- **Final routing audit, 23 natural-language goals** (broad, narrow, neighbouring, negative traps and
+  deliberately uncovered goals): correct 18, honestly ambiguous 3, misroute 0, missing 2. The two
+  missing routes are goals with no owner anywhere in the source (a new battle model; changing a unit's
+  projectile), and the INDEX plus the hero map send both to Discovery rather than to a wrong owner.
+  All five negative-route traps landed on the negative owner, including the repeated-registration
+  crash that exists only because of the reconciliation correction.
+- **Generated or metadata-driven INDEX: YES — justified for a later, dedicated tooling task.** The
+  evidence is the kind the decision rule asks for: the same status metadata is maintained twice
+  (record and INDEX row), and four of those duplicates drifted, two of them surviving several
+  reviews. Record count is not the reason. Not implemented here.
+- **Capability maps**: Hero now has 21 `MIGRATED_OWNER` rows and still correctly concludes that
+  end-to-end hero creation is **not** covered — the three central gaps are unchanged. Campaign Panel
+  gained one covered decoration and one adjacent owner; its single-route conclusion is unchanged.
+- **Third map: candidate only, not justified.** "Build a faction's campaign opening" now spans intro,
+  intro card, opening mission, one-shot grant and campaign-select presentation across three domains.
+  It is a recurring composite, but the INDEX plus related links decompose it honestly today; record
+  it and revisit if routing evidence says otherwise.
+
+### Goal/task Skills
+
+- **Justified: NO.** All eighteen correctly routed goals needed only the INDEX, one of two maps, and
+  the generic workflow. No goal failed in a way an executable task Skill would have fixed.
+
+### Architecture
+
+| Layer | Verdict |
+|---|---|
+| Workflow | STABLE |
+| Evidence status | STABLE — the vanilla-data watch item did not become a failure |
+| Lifecycle | STABLE |
+| Record schema | STABLE |
+| Owner granularity | STABLE — splits and merges were decidable from the independence test each time |
+| INDEX | NEEDS TARGETED REFINEMENT — duplicated status metadata drifts |
+| Capability maps | STABLE at two maps |
+| Provenance | STABLE — every public claim traces to one frozen commit, and the one safety correction was found through it |

@@ -39,7 +39,7 @@ workflow/skills/     two skills: validated-path reuse, mechanism discovery
 workflow/shared/     rules both skills use: evidence and status, validation model,
                      knowledge closure, external evidence and donors
 schemas/             knowledge-record shape, reuse-decision record
-knowledge/           routing INDEX.md plus records/ (29 records)
+knowledge/           routing INDEX.md plus records/ (65 records)
 capability-maps/     routing-only maps: hero, campaign panel
 provenance/          migration manifest
 PROTOTYPE_FINDINGS.md
@@ -70,11 +70,12 @@ PROTOTYPE_FINDINGS.md
 
 - A clean, independent repository with its own history; no relationship to the private source
   repositories beyond the recorded migration.
-- 29 knowledge records migrated from an audited source library in three bounded batches, out of a
-  much larger set. Later batches deliberately took difficult evidence: mixed statuses, a workaround,
-  pending paths, static-only findings, knowledge bound to a third-party environment, a route
-  replaced by a record elsewhere in the library, and one record whose evidence class the status
-  vocabulary cannot express exactly.
+- 65 knowledge records: three bounded prototype batches, then a controlled bulk migration that
+  reconciled the earlier records against one frozen source state and gave every remaining source item
+  an explicit disposition. The library deliberately includes difficult evidence: mixed statuses, a
+  workaround, pending paths, static-only findings, knowledge bound to third-party environments, a
+  route replaced by a record elsewhere in the library, and findings read from shipped game data
+  rather than observed at runtime.
 - Incomplete by design: several capabilities are marked `KNOWN_SOURCE_NOT_MIGRATED` or `UNKNOWN`.
 - Not released. **License and public content policy are still under review**, so no license file is
   included yet.
