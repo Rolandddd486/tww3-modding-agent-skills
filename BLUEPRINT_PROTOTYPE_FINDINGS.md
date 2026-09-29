@@ -1,0 +1,157 @@
+# Composition Blueprint prototype — findings
+
+First Blueprints ([Campaign UI Panel](knowledge/blueprints/campaign-ui-panel.md),
+[Unique Lord](knowledge/blueprints/unique-lord.md), [Pooled Resource](knowledge/blueprints/pooled-resource.md))
+and the vanilla donor entries they use ([`knowledge/donors/`](knowledge/donors/README.md)), built
+under [`ARCHITECTURE_DIRECTION.md`](ARCHITECTURE_DIRECTION.md). No mechanism record, workflow Skill,
+schema, INDEX or capability map was changed.
+
+Donor evidence was read from the installed game (9.0.1.0, Steam build 25546563) read-only, plus four
+Total War Modding wiki pages. Nothing was built or run.
+
+## Blueprint shape
+
+**Fields all three ended up with**: goal; a "not this Blueprint" boundary; goal variants; a
+composition matrix (capability · role · requiredness · mechanism owner · donor · coverage · Discovery
+trigger); cross-capability dependencies; feature completeness criteria; incomplete-implementation
+traps with their evidence; important UNKNOWNs; what the Blueprint does not claim; sources.
+
+**Fields only one needed**:
+
+- Pooled Resource split the matrix into groups (core, mutation, observation, presentation,
+  consumers) and needed an extra **requiredness-by-variant** table, because the same capability is
+  required for one variant and irrelevant for another.
+- Unique Lord needed a coverage column on its **variants** table, because each acquisition route has
+  different evidence.
+- Campaign UI Panel needed explicit pointers to neighbouring Blueprints (resource displays, native
+  panel edits) to stop scope creep.
+
+**Template?** A shared template is visible. A formal schema is premature: variants were expressed
+three different ways, and the requiredness vocabulary strained (below).
+
+### Requiredness vocabulary — where it strained
+
+`CORE / CONDITIONAL / OPTIONAL / UNKNOWN` covered most rows. Three cases did not fit cleanly, and
+were handled with wording rather than new terms:
+
+1. **Exactly one of** — a lord needs exactly one acquisition route ("CORE (exactly one)").
+2. **At least one of** — a resource needs at least one change source (a `CORE` summary row over two
+   `CONDITIONAL` alternatives).
+3. **Varies by goal variant** — a separate table was clearer than trigger text in every row.
+
+`UNKNOWN` is used both as a requiredness value and as a coverage value. That is readable, but the
+word means two different things on the same row.
+
+## Capability map relationship
+
+**Campaign Panel map vs Blueprint.** Every capability row of the map reappears in the Blueprint,
+except that the map's separate "click delivery to the exact mod component" row is folded into the
+Blueprint's entry capability. The Blueprint adds what the map never had:
+
+- the goal and its boundary;
+- variants and requiredness;
+- donors;
+- Discovery triggers;
+- dependencies;
+- completeness criteria;
+- traps.
+
+The map keeps one thing of its own: a short coverage conclusion.
+
+**Verdict**: the Blueprint is the natural upgrade of the routing-only map. Recommendation, not
+executed: once the workflow routes composite panel goals to Blueprints, retire the Campaign Panel map
+or reduce it to a pointer.
+
+**Hero map for Unique Lord.** It helped decomposition — identity, appearance, skills, items, traits,
+lifecycle. Copying it would have been **wrong**, though. Its identity route is the unique-agent
+route, and current data shows none of five inspected legendary lords is registered as a unique agent.
+It also lists map actions, which are a hero concern. **Recommendation**: keep the Hero map until a
+Unique Hero Blueprint exists. Whether lord and hero share a core Blueprint stays open.
+
+## Donor model
+
+- **Entries**: 11, of which 10 are `inspected` and 1 is `candidate` (the Hunters panel — its link to
+  its HUD button was not found).
+- **Reuse across Blueprints**: 4 of 11 donors serve two Blueprints — the Great Game counter, the
+  Imperial Supplies bar, the Harmony widget and the unique-agent registry. UI donors naturally serve
+  both the Panel and Pooled Resource presentation.
+- **Metadata**: the fields asked for were enough. One more was needed — a **donor status**
+  (`inspected` or `candidate`). Without it, a plausible donor and a verified one looked the same.
+- **Donor and mechanism authority overlap — observed, minor.** Two donor entries (Imperial Supplies,
+  Great Game) paraphrase negative knowledge their mechanism owner already holds. They should link to
+  it instead; the rule "a donor cites mechanism negatives, never restates them" needs writing down.
+- **An unresolved boundary.** Inspecting donors produced facts about vanilla structure that routing
+  depends on. For example, legendary lords are not unique agents, and no vanilla unit has a
+  pooled-resource recruitment cost. These now live in donor entries. If they are to change routing
+  decisions reliably, they may belong in mechanism knowledge (as negative or structural facts)
+  instead. Where "vanilla structural facts" live is undecided.
+- **Donors correct older guides.** Current data contradicted an older guide twice: it has
+  resource-cost routes a 2023 guide said did not exist, and subtype columns a Warhammer II guide never
+  listed. Current-data inspection has to come before any tutorial.
+
+## Mechanism reuse
+
+| | Campaign UI Panel | Unique Lord | Pooled Resource | Total |
+|---|---:|---:|---:|---:|
+| Capability rows | 14 | 16 | 23 | 53 |
+| Covered | 6 | 6 | 6 | 18 |
+| Partially covered | 3 | 3 | 3 | 9 |
+| Donor-only | 0 | 4 | 6 | 10 |
+| UNKNOWN | 5 | 3 | 8 | 16 |
+| Distinct mechanism owners linked | 7 | 19 | 4 | **26 of 65** |
+
+- **Strongest reuse**: Unique Lord. The character library is dense: skills, traits, items, mounts,
+  abilities, card, immortality and paid-content gating all have owners.
+- **Weakest**: Pooled Resource. The resource **core** — definition and attachment — has no mechanism
+  owner at all, so every new resource still starts with bounded Discovery on its core. The Blueprint
+  makes that visible instead of hiding it.
+- Three owners serve two or more Blueprints (loc precedence, the HUD badge, milestone nodes).
+- **No duplicate authority** was introduced by the Blueprints: they link, they do not restate causal
+  chains. The only overlap is the donor paraphrase noted above.
+
+## Pattern candidates — not created
+
+Structures that recurred across the three Blueprints and their owners. None is checked against the
+architecture's pattern rules yet.
+
+1. **State separate from its view** — the panel's state ownership, the resource truth/view record,
+   and the badge and milestone displays all show a presentation reading state owned elsewhere.
+2. **Reconcile to a target from the observed actual** — panel visibility, resource deltas, the
+   faction-wide bundle and the count-driven trait all compute a target and correct from the real
+   current state.
+3. **Create once, guarded** — unique spawn refusing a second copy, the one-shot grant, the
+   once-only notice, the create-once panel.
+4. **Clone a vanilla shell, strip what is bound to its owner** — the HUD button identity, the
+   milestone callback, the badge's template relationship, the porting guide's regenerated identities.
+5. **Staged acquisition** — condition, then a mission or dilemma chain, then delivery (the vanilla
+   unlock framework, with the library's mission and dilemma owners).
+
+## Agent usefulness walkthrough
+
+Each goal was traced from the Blueprint as an agent would read it.
+
+| Goal | Result | Route followed | What the Blueprint prevented |
+|---|---|---|---|
+| "Make a new campaign panel" | **PASS, with a routing issue** | Blueprint → pick the standalone variant → entry and lifecycle reuse the verified owner, with the HUD round-button donor → placement and shell guided by donors → content: resource content reuses two owners, anything else hits its Discovery trigger → interaction is UNKNOWN, so Discovery for that capability only → completeness criteria | stopping at "the components appear"; copying a live vanilla button; walking the whole live UI tree; porting only a layout |
+| "Make a new legendary lord" | **PASS** | Blueprint → choose one acquisition variant → identity: the donor shows lords are not unique agents, so the hero route is not reused blindly → battle representation is UNKNOWN, so Discovery → skills, card, traits, items and abilities reuse 19 owners → completeness criteria | "a battle unit is a lord"; the hero route taken as the lord route; an outdated Warhammer II table list taken as the recipe; retesting in a contaminated save |
+| "Add a pooled resource" | **PASS** | Blueprint → choose the variant (internal, player-facing, with consumers) → core is donor-only, so bounded Discovery with a concrete donor → script change reuses its owner; effect-driven change is UNKNOWN → consumers route to their donors → completeness criteria | one definition row called a resource; UI or consumers assumed mandatory; a recruitment cost assumed to work like the vanilla upkeep cost |
+
+**Routing issue common to all three**: nothing in the INDEX or the workflow Skills points to
+`knowledge/blueprints/` yet — deliberately, since this round left them unchanged. A real agent
+following today's workflow would reach the capability maps, not the Blueprints. The walkthroughs
+assumed the agent opens the Blueprint directly.
+
+In all three, the Blueprint made the agent see the whole composition before any implementation,
+name the reusable owners, name concrete donors, and send only named gaps to Discovery. The
+completeness criteria rejected every partial state tried: a spawned character, a visible button, a
+defined resource.
+
+## Verdicts
+
+| Question | Answer |
+|---|---|
+| Does the Blueprint model work? | **YES** as a content model. Two refinements are needed: requiredness for exactly-one, at-least-one and per-variant cases, and routing that actually reaches Blueprints. |
+| Does the donor model work? | **PARTIALLY**. Navigation value is clear and donors are reused across Blueprints. It needs a status field, a no-restating rule, and a decision on where vanilla structural facts live. |
+| Formal Blueprint schema now? | **NOT YET** — the shape converged, but variants and group requiredness are still expressed three ways. |
+| Pattern layer now? | **NOT YET** — five candidates, none tested against the promotion rules. |
+| Task Skills now? | **NO** — the generic workflow plus a Blueprint handled all three goals. |
