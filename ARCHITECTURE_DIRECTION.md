@@ -90,7 +90,7 @@ evidence exists.** [D]
 | **Workflow** | How the agent works: classifying the request, decomposing composites, routing each capability, when Discovery is justified, how to validate and close knowledge. Project-neutral procedure. | Any mechanism fact, table chain, donor or feature composition. Repository-specific build, Git, deployment or runner procedure (that belongs to the host project's own governance). |
 | **Composition Blueprint** | For one user-facing feature type: what a complete version must consider — the goal definition, required / conditional / optional capabilities, the completion boundary, cross-capability dependencies, observable completeness criteria, and where each capability is covered (owner, pattern, donor family) or UNKNOWN. | How any capability is implemented. Table chains, registrations, scripts and UI structures belong to mechanism owners; a Blueprint links to them. |
 | **Mechanism Knowledge** | One bounded WH3 mechanism or causal relationship: causal chain, mandatory companions, applicability, verified targets, parameterizable dimensions, acceptance test, dependencies, evidence per component, lifecycle. The single canonical authority for its facts. | Which features use it; whether a feature is complete; generalizations beyond its evidence. |
-| **Generalized Pattern** | A reusable engineering structure abstracted from two or more evidenced mechanisms (or a mechanism plus corroborating vanilla structure): the common structure, variable dimensions, non-generalizable parts, applicability, the evidence it was derived from, known donors. | Any claim broader than its source evidence; the mechanism facts themselves (it links to their owners). |
+| **Generalized Pattern** | A reusable engineering structure earned from comparable evidence-supported implementations, vanilla donors or mechanism knowledge (§10): the common structure, variable dimensions, non-generalizable parts, applicability, the evidence it was derived from, known donors. | Any claim broader than its source evidence; the mechanism facts themselves (it links to their owners). |
 | **Vanilla Donor / Reference** | Navigation to a vanilla object or system that demonstrates a capability: what role it plays, why it is structurally relevant, which layers are useful reference and which are coupled to its original faction or mechanic, where current evidence should be inspected, which mechanism records it supports. | Proof that a custom implementation will work; permission to copy it; CA data, script, layout or asset bodies. |
 | **Negative Knowledge** | A route that was tried and failed inside a stated boundary, what was observed, and what it does not prove. Lives inside the mechanism owner it concerns [D]. | Universal impossibility claims. |
 | **Evidence / Provenance metadata** | Why a piece of knowledge is trusted and how far it applies: evidence status per component, authority state, environment baseline, producer, source lineage, corrections. Attached to the knowledge it qualifies. | The purpose of the system. It is not an admission gate that knowledge must pass before it is useful. |
@@ -235,8 +235,10 @@ missing.
 
 A pattern may be abstracted when **all** hold [D]:
 
-1. at least two independent evidenced instances share the structure — two mechanism owners, or one
-   owner plus a vanilla donor whose matching structure has been inspected;
+1. the structure is earned from comparable evidence-supported implementations, inspected vanilla
+   donors or mechanism knowledge — never from inference alone. The exact promotion threshold (how
+   many and what kind of instances) is **not fixed yet**; it should be informed by the Blueprint and
+   Pattern prototypes (§16);
 2. the shared structure can be stated without project-specific keys, values or business logic;
 3. the variable dimensions are known from evidence, not assumed;
 4. the non-generalizable parts are named;
