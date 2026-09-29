@@ -149,3 +149,60 @@ and the entitlement gate's refusal path.
 New observations need a test pack whose source is a known commit. That needs the owner to choose
 either a moment when the in-progress work is committed, or to allow a clean build of the frozen commit
 at the fixed test target, which would replace the in-progress test pack. Neither was assumed here.
+
+## Batch 2 — runtime revalidation on a frozen-source candidate
+
+### Test source identity
+
+| Item | Value |
+|---|---|
+| Frozen canonical commit | `98923e69dc45e952fdc03bbd5347e07092cd05bd` |
+| Why this commit | still the canonical head at batch start; every candidate record was reconciled against it; it contains the committed state of the features the selected records describe. Later work exists only as uncommitted changes, which are deliberately excluded. |
+| Source isolation | a detached git worktree at that commit, under the project's worktree convention; worktree status empty before the build. The owner's main working tree was not read for the build and not changed. |
+| Build entry point | the project's canonical `tools/build_pack.py --pack-out <new path inside the worktree>`, which enumerates committed source only, runs the project's generators and the canonical RPFM Diagnostics gate, and does not touch the production pack or any test copy |
+| Build inputs | the frozen worktree; `rpfm_cli` from the bundle labelled 4.7.109 (the binary reports 4.7.4); schema `5d841c5`; the shared diagnostics dependency cache (refreshed 2026-09-28 by the project's own tooling); the installed 9.0.1 game data (UI pack read by the HUD generator, which checks its pin); the locally installed third-party start-position mod as a Diagnostics dependency, exactly as every normal project build passes it; Python 3.14.4 |
+| Game baseline | 9.0.1.0, Steam build 25546563 (re-read at batch start; unchanged) |
+
+### Candidate identity
+
+| Item | Value |
+|---|---|
+| Candidate | `se_slaanesh_expedition_cvr_98923e69.pack`, 34,009,172 bytes |
+| SHA-256 | `BFE229115A1D1EF52099562A11EE7DB93BA0C86C876E5F1FA60E8AFAD5AD2C30` |
+| Built from dirty state? | **No.** Worktree at the frozen commit with no tracked changes before or after the build; the build log shows every project path inside that worktree, and no builder script references the main checkout. |
+| Build result | 301 entries (expected 301); canonical Diagnostics PASS — 0 blocking, 15 official errors all the known interpreted false positive; the HUD generator matched its vanilla pin and reproduced its pinned output on 9.0.1 |
+| Deployment | a byte-identical copy (`se_slaanesh_expedition_cvr_test.pack`, same SHA-256) in the project's own build folder, which the owner's mod manager loads, following the project's rule for worktree builds. The game's data folder, the owner's in-progress test pack and the release pack were **not** touched. |
+| Not bit-reproducible | two builds of the same commit differ in RPFM's per-conversion table headers, so identity rests on this candidate's recorded hash, not on rebuilding it |
+
+### Status
+
+**Awaiting human-tester observations.** No public record is changed by this batch until the tester
+reports each observation explicitly. Silence, moving on, or an unrelated report is not a result.
+
+
+### Selected observations
+
+Each acceptance is taken from the public owner's own observable and acceptance test. Producer for
+every item: **human tester**. Nothing is recorded as a pass without the tester's explicit report.
+
+| # | Public owner / component | Historical evidence | Why selected | 9.0.1 observable acceptance | Dependency / context |
+|---|---|---|---|---|---|
+| 1 | `character-skill-table-db-load-closure` A | `runtime_verified` (load only) | high value; the candidate carries the full skill-table family; cheapest real observation | the game loads the candidate's database and enters a campaign — no database-error dialog | none |
+| 2 | `native-faction-intro-minimal-definition` A | `runtime_verified`, one faction, unlocker present | version-sensitive native lifecycle; observed free in a new campaign | the faction's intro completes with no cutscene, no camera pull and no error; the follow-up introduction appears; normal control returns | the third-party faction unlocker installed (the observed context) |
+| 3 | `scripted-intro-event-card` A | `runtime_verified` | event-presentation route changed data in 9.0.1 packs | the mod's introduction card appears after loading, with the mod's own title, and closes normally | same campaign |
+| 4 | `spawned-enemy-force-exact-force-mission` A, B | `runtime_verified`; ordering on one client language | lifecycle and queue timing are update-sensitive | an enemy army appears near the start; a mission to defeat exactly that army shows **after** the intro; (optional) beating that army completes it | same campaign; note the client language |
+| 5 | `true-recruitment-mission-objective` A | `runtime_verified` | the negative route it replaces (own-N-units) is a common trap | turn 1 shows 0/1 although Marauders are already owned; recruiting one **new** Marauder makes it 1/1; the reward arrives once; a reload does not repeat it | same campaign |
+| 6 | `two-node-teleportation-route` A | `runtime_verified` (activation now through the Rift panel) | high public value; network and node APIs are update-sensitive | after choosing a destination in the Rift panel and ending the turn, portal icons appear at **both** ends; no teleport happens before that; the faction leader travels through; after a save and reload the route is still open and no completion notice repeats | same campaign |
+| 7 | `teleportation-movement-preservation` A | `runtime_verified` (one traversal) | narrow, portable, and event-dependent | the faction leader, with part of her movement already spent, travels through the route and arrives with the same share of movement she had before entering | same campaign |
+| 8 | `unique-hero-foundation-and-map-actions` A | `runtime_verified`, two heroes | first owner on the hero map; high value | from a save made **before** the spawn, one spawn succeeds with fixed name, title and appearance; the skill panel opens; the hero moves and joins an army; hero-action buttons appear **and** one action executes; a second spawn attempt is refused | none; the verified target (Miao Ying) is the one the command spawns |
+| 9 | `native-panel-card-hiding-by-exact-component-id` A | `runtime_verified` (first open) | UI hierarchy is patch-sensitive; high public value | on first opening the faction's Regiments of Renown recruitment panel, inherited vanilla cards are absent, the mod's cards are visible, and the list has no gaps | the third-party start position that supplies the inherited cards (the observed context) |
+
+### Not selected, with reason
+
+| Record / component | Outcome | Reason |
+|---|---|---|
+| `faction-mercenary-pool-entry-registration-and-stock` F (repeated singular add) | `CURRENT_REVALIDATION_DEFERRED` | a known crash; reproducing it would need a probe and would risk the tester's session |
+| other historical negative routes (own-N-units objective, first-tier node link, re-keyed skill, zero-stock entry, card-hiding traversal) | `CURRENT_REVALIDATION_DEFERRED` | each needs an implementation change or a crash probe to reproduce; the candidate is production source only |
+| `mod-loc-precedence-and-language-neutral-text` | `CURRENT_REVALIDATION_BLOCKED` | source identity is now resolved, but no observable in the production candidate distinguishes precedence: the duplicate-key cases were removed from source, and the patch configuration is release-only by project governance |
+| `skill-to-ancillary-direct-equip`, `faction-scoped-skill-node-substitution`, `pooled-resource-truth-and-view-reconcile`, `post-battle-target-identity-from-pending-battle-cache` | not selected this batch | each needs extra setup (skill points, a target battle with a manual reload, or counted corruptions) beyond one tester session |
+| `paid-content-entitlement-gate` refusal path | `CURRENT_REVALIDATION_DEFERRED` | needs a non-entitled account |
