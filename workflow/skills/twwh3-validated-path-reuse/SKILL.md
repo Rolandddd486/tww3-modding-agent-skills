@@ -27,9 +27,13 @@ player-visible result elsewhere is not architectural authority.
    synchronization, load and override behaviour. Name neighbouring capabilities that are explicitly
    not required.
 2. **Read [`../../../knowledge/INDEX.md`](../../../knowledge/INDEX.md).**
-3. **For a broad, composite goal**, open the one applicable capability map and use it to route each
-   capability. For a narrow request whose capability is explicit, go straight to the owner record.
-   Capability maps route; they carry no authority.
+3. **For a composite feature goal**, open its Composition Blueprint
+   ([`../../../knowledge/blueprints/README.md`](../../../knowledge/blueprints/README.md)) before any
+   owner: choose the goal variant, then route each capability the Blueprint marks required for that
+   variant, plus each composition group's chosen members. Where no Blueprint exists, use the
+   applicable capability map. **For a narrow request whose capability is explicit**, go straight to
+   the owner record and do not open a Blueprint. Blueprints and capability maps route; they carry no
+   mechanism authority.
 4. **For each capability**, find its match class (below). Open the owner and its mandatory related
    reading only — do not scan the whole library.
 5. **From each owner, extract**: observable behaviour; causal edges actually proven and which of them

@@ -2,6 +2,10 @@
 
 > Routing only. This capability map contains no mechanism authority.
 
+> **Legacy precursor.** Composition authority for a campaign panel is now the
+> [Campaign UI Panel Blueprint](../knowledge/blueprints/campaign-ui-panel.md); route a composite panel
+> goal there. This map is kept as the Blueprint's precursor and is not maintained alongside it.
+
 Labels: `MIGRATED_OWNER`, `KNOWN_SOURCE_NOT_MIGRATED`, `UNKNOWN` (as in the hero map).
 
 | Capability | Coverage | Owner / note |

@@ -181,13 +181,18 @@ Semantic responsibilities of a Blueprint (not a schema) [D]:
 1. **Goal definition** — what the feature is, in the player's terms, and what it is not.
 2. **Completion boundary** — when the feature counts as complete for a stated goal, and which
    neighbouring features are out of scope.
-3. **Capabilities** — each with a role:
+3. **Capabilities** — each with a requirement, judged per goal variant:
    - *required*: without it the feature is not the feature;
    - *conditional*: required when the user's goal includes a stated trigger (e.g. "players can spend
      it");
-   - *optional*: improves the feature; never assumed.
-4. **Coverage per capability** — mechanism owner, pattern, donor family, known negative routes, or
-   UNKNOWN, using the coverage labels the capability maps already use.
+   - *optional*: improves the feature; never assumed;
+   - *requirement unknown*: whether the goal needs it is itself not established.
+   "Exactly one of" and "at least one of" are relations over a named group of capabilities, not a
+   requirement value.
+4. **Coverage per capability** — a separate axis from requirement: covered, partial, donor only, or
+   UNKNOWN (knowledge missing). The mechanism owner, known negative routes and donor references sit
+   beside it; a negative route is not a coverage level. Refined 2026-09-29; exact values in
+   [`knowledge/blueprints/README.md`](knowledge/blueprints/README.md).
 5. **Cross-capability dependencies** — ordering and coupling ("the panel's content depends on where its
    data lives").
 6. **Completeness observables** — what a tester sees when the whole feature works.
@@ -214,9 +219,12 @@ It records:
   be carried over blindly;
 - **where to inspect** — the kind of current evidence to read (tables, script, layout), so the agent
   checks the *current* game rather than a remembered one;
-- **supports** — the mechanism records whose evidence used this donor;
-- **status of the donor itself** — whether its relevance was inspected and confirmed, or is only a
-  candidate.
+- **mechanism authority** — the mechanism record that owns each capability the donor is cited for;
+  the donor links it and does not restate its causal contract or negative knowledge;
+- **status per use** — for each capability it is cited for: a verified reference, a candidate
+  reference, or a contrast reference (a similar-looking route that does not apply). Refined
+  2026-09-29; see [`knowledge/donors/README.md`](knowledge/donors/README.md), which also says where a
+  vanilla structural fact lives.
 
 A donor does **not** prove that a custom implementation works, authorize copying, or generalize
 anything. Its value is saving the agent from guessing where to look.

@@ -2,50 +2,44 @@
 
 - **Donor identity**: the tables `unique_agents`, `campaign_group_unique_agents` and
   `unique_agent_pooled_resource_junctions`
-- **Donor status**: `inspected`
-- **Observable role**: characters that exist at most once and are spawned by script or the engine,
-  not generated
-- **Relevant Blueprints**: [Unique Lord](../blueprints/unique-lord.md),
-  [Pooled Resource](../blueprints/pooled-resource.md)
-- **Capability demonstrated**: **unique registration and scripted spawn**; one case of a unique agent
-  tied to a pooled resource
+- **Observable role**: characters that exist at most once and are spawned rather than generated
+
+## Uses
+
+| Blueprint | Capability | Status | Mechanism authority | Why |
+|---|---|---|---|---|
+| [Unique Lord](../blueprints/unique-lord.md) | Campaign identity | `CONTRAST_REFERENCE` | [unique-hero-foundation-and-map-actions](../records/unique-hero-foundation-and-map-actions.md) — for heroes only; the contrast is its point | the registry is overwhelmingly heroes, and none of five inspected legendary lords is in it: the verified hero route is not the legendary-lord identity route |
+| [Pooled Resource](../blueprints/pooled-resource.md) | A character gated by the resource | `CANDIDATE_REFERENCE` | none | one unique agent is joined to a pooled resource; what that junction does was not examined |
 
 ## Why structurally relevant
 
-It shows which characters vanilla treats as unique agents — mostly heroes — and so tells an agent
-when this route fits a lord request and when it does not.
+It shows which characters vanilla treats as unique agents, and so tells an agent when this route
+does not fit a lord request.
 
 ## Evidence actually inspected
 
-- 63 unique agents: 33 champions, 9 wizards, 5 dignitaries, 4 spies, 4 engineers, 4 runesmiths,
+- 63 unique agents: 33 champions, 9 wizards, 5 dignitaries, 4 spies, 4 engineers, 4 runesmiths and
   **4 generals**.
 - Every record has spawn behaviour `FACTION_LEADER`; one of 63 can be spawned from the UI.
 - 122 campaign-group registrations with base charges.
-- One unique agent is joined to a pooled resource (the Green Knight to Bretonnian chivalry).
+- One junction joins a unique agent to a pooled resource (the Green Knight to Bretonnian chivalry).
 
 ## What an agent should inspect
 
-- For a lord: the four general records, to see what kind of lord vanilla registers this way.
-- For a resource-gated character: the single resource junction, and what reads it.
+- For a lord request: the four general records, to see which kind of lord vanilla does register here.
+- For a resource-gated character: the single junction, and what reads it.
 
 ## What appears reusable
 
-- The registry and campaign-group registration for a character that must exist once.
+- For heroes, see the mechanism authority. For lords, the value is the contrast.
 
 ## Tightly coupled to the vanilla feature
 
 - Each registered character's own acquisition script.
 
-## Related mechanism owners
-
-- [unique-hero-foundation-and-map-actions](../records/unique-hero-foundation-and-map-actions.md)
-- [paid-content-entitlement-gate](../records/paid-content-entitlement-gate.md) — checking ownership
-  before spawning a character built on paid content
-
 ## Explicitly not authorized
 
-- Treating the registry as the standard legendary-lord route (see
-  [legendary-lord-subtype-profile](legendary-lord-subtype-profile.md)).
+- Presenting this registry as the legendary-lord route.
 
 ## Provenance
 

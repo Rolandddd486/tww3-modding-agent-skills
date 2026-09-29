@@ -4,29 +4,65 @@ Navigation knowledge: **where vanilla demonstrates a capability, and what to ins
 [`../../ARCHITECTURE_DIRECTION.md`](../../ARCHITECTURE_DIRECTION.md) §9.
 
 A donor entry is not a mechanism owner, not permission to copy, not a universal architecture, and
-not proof that a custom implementation will work. What an inspection of a donor establishes becomes
-mechanism knowledge in [`../records/`](../records/).
+not proof that a custom implementation will work.
 
-Every entry here was inspected on game **9.0.1.0** (Steam build 25546563) on 2026-09-28, reading the
+Every entry here was inspected on game **9.0.1.0** (Steam build 25546563), 2026-09-28, reading the
 installed data read-only with the `rpfm_cli` bundle labelled 4.7.109 (binary reports 4.7.4) and
 schema `5d841c5`. Donor facts are version-sensitive; re-inspect current data before relying on one.
 Nothing vanilla is reproduced — only keys, column names, counts and structural relationships.
 
-Each entry records a **donor status**: `inspected` (the structure named was read in current data or
-scripts) or `candidate` (relevance is plausible but a named link was not verified).
+## Status is per use, not per donor
 
-Only donors used by the first Blueprint prototypes exist here. There is no donor taxonomy.
+A donor can serve several capabilities, with different strength for each. Each entry lists its
+**uses**: which Blueprint capability it is cited for, the status of that use, and the mechanism
+authority for that capability (`none` when no mechanism record owns it). A Blueprint row and the
+donor's use row carry the same status.
 
-| Donor | Status | Used by |
-|---|---|---|
-| [hud-management-round-buttons](hud-management-round-buttons.md) | inspected | Campaign UI Panel |
-| [hunters-panel](hunters-panel.md) | candidate | Campaign UI Panel |
-| [great-game-rituals-counter](great-game-rituals-counter.md) | inspected | Campaign UI Panel, Pooled Resource |
-| [imperial-supplies-milestone-bar](imperial-supplies-milestone-bar.md) | inspected | Pooled Resource, Campaign UI Panel |
-| [cathay-harmony-resource-widget](cathay-harmony-resource-widget.md) | inspected | Campaign UI Panel, Pooled Resource |
-| [emp-progress-script-driven-resource](emp-progress-script-driven-resource.md) | inspected | Pooled Resource |
-| [daemon-prince-god-points-threshold-unlocks](daemon-prince-god-points-threshold-unlocks.md) | inspected | Pooled Resource |
-| [ogre-meat-unit-upkeep-cost](ogre-meat-unit-upkeep-cost.md) | inspected | Pooled Resource |
-| [legendary-lord-subtype-profile](legendary-lord-subtype-profile.md) | inspected | Unique Lord |
-| [legendary-character-unlock-framework](legendary-character-unlock-framework.md) | inspected | Unique Lord |
-| [unique-agents-registry](unique-agents-registry.md) | inspected | Unique Lord, Pooled Resource |
+| Status | Meaning |
+|---|---|
+| `VERIFIED_REFERENCE` | direct inspection confirms the donor demonstrates the capability it is cited for. The custom implementation is still unverified. |
+| `CANDIDATE_REFERENCE` | structural relevance is plausible and partly evidenced, but a material link is not closed |
+| `CONTRAST_REFERENCE` | direct evidence shows a similar-looking route does **not** apply, or two structures differ; it guards against wrong reuse and is not an implementation donor |
+
+A `CANDIDATE_REFERENCE` alone does not give a Blueprint row `DONOR_ONLY` coverage.
+
+## What a donor entry owns, and what it must not
+
+A donor entry owns **donor-specific navigation and exemplar facts**: identity, observable role, the
+capability shown, why it is structurally relevant, exactly what was inspected, where to inspect it,
+what is coupled to its original faction or mechanic, and what cannot be generalised from it. It may
+say "vanilla object X has this inspected structure".
+
+**No restating.** A donor entry MUST NOT restate a mechanism's causal contract or negative knowledge
+when a canonical mechanism owner already exists. It links the owner in the use's `Mechanism
+authority` column and says only why the donor helps an agent inspect that mechanism.
+
+## Where vanilla structural facts live
+
+| Kind of fact | Home |
+|---|---|
+| true of this one donor ("X contains Y in the inspected structure") | the donor entry |
+| a reusable WH3 relationship with its own applicability | a mechanism record |
+| a variable structure supported by several donors or mechanisms | a future pattern candidate |
+
+When a donor inspection turns up a fact that looks reusable beyond the donor, the entry records it as
+a **`MECHANISM CANDIDATE`** for future knowledge closure. The donor entry does not grow into a
+mechanism owner, and no separate "vanilla facts" layer exists.
+
+## Entries
+
+Only donors used by the first Blueprints exist here. There is no donor taxonomy.
+
+| Donor | Uses (status) |
+|---|---|
+| [hud-management-round-buttons](hud-management-round-buttons.md) | panel entry, override compatibility (verified) |
+| [hunters-panel](hunters-panel.md) | panel shell, engine registration (candidate) |
+| [great-game-rituals-counter](great-game-rituals-counter.md) | panel content binding, resource count on a button (verified) |
+| [imperial-supplies-milestone-bar](imperial-supplies-milestone-bar.md) | panel content binding, resource milestone track (verified) |
+| [cathay-harmony-resource-widget](cathay-harmony-resource-widget.md) | resource scope behaviour (verified); panel placement and shell, resource HUD value (candidate) |
+| [emp-progress-script-driven-resource](emp-progress-script-driven-resource.md) | resource core, factors, script change, reading, script thresholds (verified) |
+| [daemon-prince-god-points-threshold-unlocks](daemon-prince-god-points-threshold-unlocks.md) | resource threshold unlocks (verified) |
+| [ogre-meat-unit-upkeep-cost](ogre-meat-unit-upkeep-cost.md) | upkeep cost (verified); recruitment cost (contrast); other costs (candidate) |
+| [legendary-lord-subtype-profile](legendary-lord-subtype-profile.md) | lord identity, recruitment category (verified); faction availability, recruitable route (candidate) |
+| [legendary-character-unlock-framework](legendary-character-unlock-framework.md) | lord unlock route, scripted spawn, army leadership (verified) |
+| [unique-agents-registry](unique-agents-registry.md) | lord identity (contrast); resource-gated character (candidate) |

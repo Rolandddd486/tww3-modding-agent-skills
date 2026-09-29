@@ -28,7 +28,7 @@ unresolved.
 ## Unit of work
 
 The research unit is **one declared capability contract**, not a broad object label such as "Hero",
-"building" or "UI". Record the parent capability map when one applies, the capability's observable
+"building" or "UI". Record the parent Blueprint or capability map when one applies, the capability's observable
 behaviour and causal boundary, and the neighbouring capabilities that are explicitly not required. A
 composite request may open several bounded tracks while leaving Exact capabilities untouched.
 

@@ -2,14 +2,21 @@
 
 Routing only: no mechanism content. Authority lives in the record.
 
-**Broad, composite goals start at a capability map**, which decomposes the goal and routes each
-capability here or marks it unknown:
+**A composite feature goal starts at a [Composition Blueprint](blueprints/README.md)**, which
+decomposes the goal by variant and routes each capability here or marks it unknown:
+
+- [blueprints/campaign-ui-panel.md](blueprints/campaign-ui-panel.md) — a campaign panel the player
+  opens, reads, uses and closes
+- [blueprints/unique-lord.md](blueprints/unique-lord.md) — a named, unique legendary lord
+- [blueprints/pooled-resource.md](blueprints/pooled-resource.md) — a campaign resource, optionally
+  shown to the player and consumed by other systems
+
+Where no Blueprint exists, a capability map routes the goal:
 
 - [capability-maps/hero.md](../capability-maps/hero.md) — create or change a campaign hero
-- [capability-maps/campaign-panel.md](../capability-maps/campaign-panel.md) — a campaign panel opened
-  from a HUD entry
 
-A narrow request whose capability is already explicit goes straight to its record below.
+**A narrow request whose capability is already explicit goes straight to its record below**, without
+opening a Blueprint.
 
 ## How to read a row
 
@@ -46,7 +53,8 @@ and diplomacy.
 ## Characters
 
 Lords and heroes are both characters; a broad "create a hero" goal starts at the hero capability map
-above, which decomposes it into these capabilities and the ones nothing here covers. Rows are grouped
+above, and a broad "create a legendary lord" goal at the Unique Lord Blueprint; each decomposes it
+into these capabilities and the ones nothing here covers. Rows are grouped
 in order: identity and appearance, the skill tree, traits, then items.
 
 | Capability | Observable behaviour | Status | Record |

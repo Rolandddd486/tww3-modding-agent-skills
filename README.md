@@ -17,7 +17,7 @@ where nothing is known.
 ```text
 user goal
   ↓
-capability decomposition
+capability decomposition (composite goal: its Composition Blueprint; narrow goal: the owner directly)
   ↓
 applicable knowledge?
   ├─ yes → reuse the bounded contract (new target still needs acceptance)
@@ -39,8 +39,9 @@ workflow/skills/     two skills: validated-path reuse, mechanism discovery
 workflow/shared/     rules both skills use: evidence and status, validation model,
                      knowledge closure, external evidence and donors
 schemas/             knowledge-record shape, reuse-decision record
-knowledge/           routing INDEX.md plus records/ (65 records)
-capability-maps/     routing-only maps: hero, campaign panel
+knowledge/           routing INDEX.md plus records/ (65 records), blueprints/ (composition
+                     for composite goals) and donors/ (vanilla reference entries)
+capability-maps/     routing-only maps: hero; campaign panel (precursor of its Blueprint)
 provenance/          migration manifest
 PROTOTYPE_FINDINGS.md
 ```

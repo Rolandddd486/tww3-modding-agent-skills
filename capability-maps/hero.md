@@ -2,6 +2,10 @@
 
 > Routing only. This capability map contains no mechanism authority.
 
+> Covers **heroes**. A legendary or unique **lord** goal starts at the
+> [Unique Lord Blueprint](../knowledge/blueprints/unique-lord.md), which cites this map only for
+> comparison.
+
 It decomposes a broad "create or change a campaign hero" request into capabilities and points each at
 an owner, or marks it unrouted. Authority, evidence and boundaries live in the knowledge records.
 

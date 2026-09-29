@@ -2,50 +2,56 @@
 
 - **Donor identity**: the resource cost `wh3_main_ogr_meat_upkeep`, used by 53 units through
   `main_unit_resource_costs_junctions`
-- **Donor status**: `inspected`
 - **Observable role**: units that consume a pooled resource as upkeep
-- **Relevant Blueprints**: [Pooled Resource](../blueprints/pooled-resource.md)
-- **Capability demonstrated**: a **data-driven cost consumer** of a pooled resource
+
+## Uses
+
+| Blueprint | Capability | Status | Mechanism authority | Why |
+|---|---|---|---|---|
+| [Pooled Resource](../blueprints/pooled-resource.md) | Upkeep costs | `VERIFIED_REFERENCE` | none | 53 units carry this upkeep cost, and its debit of a pooled-resource factor was traced |
+| [Pooled Resource](../blueprints/pooled-resource.md) | Recruitment costs | `CONTRAST_REFERENCE` | none | no vanilla unit carries a pooled-resource **recruitment** cost through this table, so the upkeep precedent does not show that a recruitment cost works |
+| [Pooled Resource](../blueprints/pooled-resource.md) | Other costs | `CANDIDATE_REFERENCE` | none | about 35 current tables reference resource costs; none of those other consumers was inspected |
 
 ## Why structurally relevant
 
-"Units cost my resource" is a common request. Current data has a table route for it; this donor is
-the only vanilla user of that route for units.
+"Units cost my resource" is a common request, and current data has a table route for it; this is the
+only vanilla user of that route for units.
 
 ## Evidence actually inspected
 
-- 53 units carry an **upkeep** resource cost; every one is this cost.
+- 53 units carry an **upkeep** resource cost; every one is this cost. None carries a recruitment
+  resource cost.
 - The cost debits a pooled-resource **factor** (`wh3_main_ogr_meat_factor_army_upkeep`, −1 per unit,
-  absolute), through `resource_cost_pooled_resource_junctions`.
-- **No** vanilla unit carries a pooled-resource **recruitment** cost through this table.
+  absolute) through `resource_cost_pooled_resource_junctions`.
 - About 35 current tables reference resource costs — rituals, technologies, building levels, unit
-  purchasable effects, teleportation node templates among them — so costs are a general route, not
-  a unit-only one.
+  purchasable effects and teleportation node templates among them.
 - How the upkeep factor connects to its army-level resource was not traced.
 
 ## What an agent should inspect
 
-- The resource cost record, its pooled-resource junction, and the factor's link to its resource.
-- For a recruitment cost: current script and UI evidence first — the Total War Modding wiki's unit
-  cost guide (2023) builds recruitment costs with script-driven UI, and current data shows no vanilla
-  recruitment-cost row to copy.
+- The cost record, its pooled-resource junction, and the factor's link to its resource.
+- For a recruitment cost: current script and UI evidence first. The Total War Modding wiki's
+  unit-cost guide (2023) builds one with script-driven UI.
 
 ## What appears reusable
 
-- Upkeep in a pooled resource, through a factor, for a roster of units.
+- Upkeep in a pooled resource, through a factor.
 
 ## Tightly coupled to the vanilla feature
 
 - The meat resource's military-force scope and its army economy.
 
-## Related mechanism owners
-
-- None. No mod route through resource costs is verified in the library.
-
 ## Explicitly not authorized
 
 - Assuming the same table gives a recruitment cost.
 - Assuming a faction-scope resource behaves like this military-force one.
+
+## Mechanism candidates
+
+- **`MECHANISM CANDIDATE`**: in current data a pooled-resource cost is a resource cost that debits a
+  pooled-resource **factor**, and resource costs are referenced by many consumer tables.
+- **`MECHANISM CANDIDATE`** (negative): no vanilla unit has a pooled-resource recruitment cost through
+  `main_unit_resource_costs_junctions` on 9.0.1.
 
 ## Provenance
 

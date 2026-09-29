@@ -1,46 +1,39 @@
-# Donor: the Hunters panel (candidate)
+# Donor: the Hunters panel
 
 - **Donor identity**: `ui/campaign ui/hunters_panel.twui.xml`, paired by name with the HUD button
   `button_hunters`
-- **Donor status**: `candidate` — the panel file and the button both exist; the wiring between them
-  was not found
-- **Observable role**: a full feature panel belonging to one faction, reached from a management
-  round button
-- **Relevant Blueprints**: [Campaign UI Panel](../blueprints/campaign-ui-panel.md)
-- **Capability demonstrated**: the **visible shell** of a standalone feature panel (candidate)
+- **Observable role**: a full feature panel belonging to one faction
+
+## Uses
+
+| Blueprint | Capability | Status | Mechanism authority | Why |
+|---|---|---|---|---|
+| [Campaign UI Panel](../blueprints/campaign-ui-panel.md) | Visible shell / layout | `CANDIDATE_REFERENCE` | [static-hud-entry-to-persistent-panel-lifecycle](../records/static-hud-entry-to-persistent-panel-lifecycle.md) — the mod panel is built from its own layout | the standalone panel's layout exists; the link from its HUD button to the panel was not found |
+| [Campaign UI Panel](../blueprints/campaign-ui-panel.md) | Engine panel registration | `CANDIDATE_REFERENCE` | none — the mod panel route records engine registration as unresearched | its feature script contains no UI calls, which suggests — but does not show — that the engine owns its opening |
 
 ## Why structurally relevant
 
-The standalone "open a feature panel from the HUD" archetype is what most "make a new campaign panel"
-requests mean. This is a current vanilla example of that archetype's layout.
+The standalone "open a feature panel from the HUD" archetype is what most panel requests mean; this
+is a current vanilla layout of that archetype.
 
 ## Evidence actually inspected
 
 - The layout file exists in the current UI pack.
-- The feature's own campaign script (324 lines) contains no UI component calls and no panel
-  creation. Whatever opens this panel is not in that script — plausibly engine-owned, but that was
-  not verified.
+- The feature's own campaign script (324 lines) has no UI component calls and creates no panel.
 
 ## What an agent should inspect
 
-- The panel's layout hierarchy (Context Viewer component tree while it is open), for how a
-  standalone panel organises its shell, header, content area and close control.
-- The events viewer while opening and closing it, to see what the engine reports.
+- The layout hierarchy (Context Viewer component tree while the panel is open) for how the shell,
+  header, content area and close control are organised.
+- The events viewer while opening and closing it.
 
 ## What appears reusable
 
-- Layout organisation as a reference for a mod panel's own layout file — structure only.
+- Layout organisation, as a reference for a mod panel's own layout — structure only.
 
 ## Tightly coupled to the vanilla feature
 
-- Its open/close ownership: if the engine owns it, a mod cannot inherit that ownership, and the
-  mod's panel needs a script lifecycle owner instead (the verified mod route has one).
-- Its content bindings to its faction's data.
-
-## Related mechanism owners
-
-- [static-hud-entry-to-persistent-panel-lifecycle](../records/static-hud-entry-to-persistent-panel-lifecycle.md)
-  — the mod route; it records formal engine panel registration as unresearched
+- Its open/close ownership, if the engine owns it; its bindings to its faction's data.
 
 ## Explicitly not authorized
 
@@ -49,4 +42,4 @@ requests mean. This is a current vanilla example of that archetype's layout.
 
 ## Provenance
 
-File listing of the current UI pack; the feature's current campaign script, searched for UI calls.
+Current UI pack listing; the feature's current campaign script.

@@ -8,8 +8,8 @@ After non-trivial runtime work, answer both:
 
 1. Did this result establish reusable mechanism knowledge that another agent could otherwise
    rediscover or get wrong?
-2. Did it change a capability map's coverage, owner routing, status boundary or cross-capability
-   exclusion?
+2. Did it change a Blueprint's or capability map's coverage, owner routing, status boundary or
+   cross-capability exclusion?
 
 If the answer to (1) is no, record `No new reusable mechanism knowledge.` and do not create a record
 just to log a test.
@@ -39,8 +39,8 @@ happened to be present.
 - Record negative knowledge under the mechanism it constrains, with its attempt, observation, bounded
   conclusion, and what it does not prove. Create a standalone negative record only when no positive
   owner exists.
-- Update a capability map only after its owner is updated, and only for coverage, routing or boundary
-  changes. A map never absorbs the owner's implementation or evidence narrative.
+- Update a Blueprint or capability map only after its owner is updated, and only for coverage,
+  routing or boundary changes. Neither absorbs the owner's implementation or evidence narrative.
 
 ## Capture the environment baseline at observation time
 

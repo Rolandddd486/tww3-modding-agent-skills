@@ -155,3 +155,145 @@ defined resource.
 | Formal Blueprint schema now? | **NOT YET** — the shape converged, but variants and group requiredness are still expressed three ways. |
 | Pattern layer now? | **NOT YET** — five candidates, none tested against the promotion rules. |
 | Task Skills now? | **NO** — the generic workflow plus a Blueprint handled all three goals. |
+
+## Blueprint model refinement
+
+Round of 2026-09-29, starting from `7ebd85d`. It addressed the four problems the prototype exposed
+and nothing else. No mechanism record, mechanism schema, provenance or runtime record changed; no
+new donor research was done beyond re-reading the current resource-bar layout to settle one existing
+donor classification.
+
+### Requiredness
+
+The matrix semantics now live once, in [`knowledge/blueprints/README.md`](knowledge/blueprints/README.md),
+and all three Blueprints follow them.
+
+- **Requirement** is judged per goal variant: `REQUIRED`, `CONDITIONAL — <written condition>`,
+  `OPTIONAL`, `REQUIREMENT_UNKNOWN`, or `—` (not part of the variant). A Blueprint with several
+  variants has one requirement column per variant.
+- **Exactly one** and **at least one** are relations over a named group of rows —
+  `EXACTLY_ONE_OF(group)`, `AT_LEAST_ONE_OF(group)` — declared once per Blueprint. Members carry
+  `IN GROUP <group>`; the group says when it applies.
+
+| Blueprint | Variants | Rows | Groups |
+|---|---|---|---|
+| Campaign UI Panel | Standalone, Resource-bar widget | 14 | none |
+| Unique Lord | one | 20 | `acquisition` — `EXACTLY_ONE_OF` starting lord, recruitable legendary lord, unlocked or rewarded, scripted spawn |
+| Pooled Resource | Internal, Player-facing, With consumers | 22 | `change_source` — `AT_LEAST_ONE_OF` script-driven, effect-driven (every variant); `consumers` — `AT_LEAST_ONE_OF` six consumer rows (with consumers only) |
+
+What the re-expression changed, beyond notation:
+
+- The Unique Lord's four acquisition "variants" became one group, and the meta-row "acquisition route
+  (exactly one)" disappeared into it. The recruitment category was split out of identity as its own
+  row, `REQUIREMENT_UNKNOWN`: every inspected legendary lord uses `legendary_lords`, but the evidence
+  does not say whether a new lord's goal is incomplete without it.
+- "AI use of the lord" had `UNKNOWN` as its requiredness. It is now `CONDITIONAL — if AI factions can
+  acquire the lord`, with `UNKNOWN` coverage — the uncertainty was about knowledge, not composition.
+- The Pooled Resource's "at least one change source" meta-row became the `change_source` group.
+- Genuine composition uncertainty is now visible as `REQUIREMENT_UNKNOWN`: the widget's lifecycle,
+  engine panel registration, the lord's recruitment category, other engine resource systems.
+
+Remaining strain: variants are not always mutually exclusive. A resource that is both shown and
+consumed uses the with-consumers column, where presentation is `CONDITIONAL — if the player sees the
+resource`. That works here, but the README does not yet say how to combine two variant columns in
+general.
+
+### Coverage
+
+Coverage is a separate axis: `COVERED`, `PARTIAL`, `DONOR_ONLY` (needs at least one
+`VERIFIED_REFERENCE`), `UNKNOWN` (no owner and no verified donor — knowledge missing, nothing else).
+Known failed routes sit in their own column and link to the owner's negative knowledge; they are no
+longer a coverage level. A `CANDIDATE_REFERENCE` alone never lifts a row out of `UNKNOWN`.
+
+| Blueprint | `COVERED` | `PARTIAL` | `DONOR_ONLY` | `UNKNOWN` |
+|---|---|---|---|---|
+| Campaign UI Panel | 3 | 6 | 0 | 5 |
+| Unique Lord | 5 | 4 | 5 | 6 |
+| Pooled Resource | 4 | 4 | 5 | 9 |
+
+The rule bit where intended: the lord's faction availability and recruitable route, and the
+resource's value on the HUD, stay `UNKNOWN` even though a candidate donor is named for each.
+
+### Donor boundary
+
+- **Status is per use.** The file-level `inspected` / `candidate` status recorded above is replaced
+  by a status for each Blueprint capability a donor is cited for: 31 uses across 11 donors — 20
+  `VERIFIED_REFERENCE`, 9 `CANDIDATE_REFERENCE`, 2 `CONTRAST_REFERENCE`. Each Blueprint donor cell and
+  the donor's own use row carry the same status (checked once for this round, not a standing check).
+- **Rechecked uses.** The Hunters panel stays a candidate for both its uses (shell, engine
+  registration): its button-to-panel link is still not found. The unique-agent registry is a
+  **contrast** for lord identity — none of five legendary lords is in it — and a **candidate** for a
+  resource-gated character (one junction, not examined). Ogre meat is verified for upkeep, a
+  **contrast** for recruitment cost (no vanilla unit has one), a candidate for other costs. Cathay
+  harmony is verified for faction-province scope but only a **candidate** for resource-bar placement,
+  shell and HUD value: the current WH3 resource-bar layout contains no mention of it, so its
+  placement could not be confirmed. The legendary-lord profile is verified for identity and
+  recruitment category, a candidate for faction availability and the recruitable route.
+- **No restating.** Each use now names its `Mechanism authority` (or `none`). Three entries had
+  restated an owner's negative knowledge — the dormant-identity and double-click failures (HUD round
+  buttons), the dropped template relationship (Great Game counter), the capped fallback of a cloned
+  callback (Imperial Supplies). Each now points at the owner and says only what to inspect.
+- **Where vanilla facts live.** Donor-specific facts stay in the donor; reusable relationships go to
+  a mechanism record, recorded meanwhile as a `MECHANISM CANDIDATE`; cross-donor structures are future
+  pattern candidates. Three mechanism candidates were recorded, no records created: a legendary lord
+  is a non-generated recruitable `legendary_lords` subtype and not a unique agent; a pooled-resource
+  cost debits a factor through resource costs, which many tables consume; no vanilla unit has a
+  pooled-resource recruitment cost on 9.0.1. Every inspected fact fitted one of those homes, so **no
+  separate vanilla-facts layer** is needed.
+
+### Routing
+
+Composite goal → Blueprint → capabilities → reuse or Discovery. Narrow mechanism goal → owner
+directly. Edits were one step or one line each: the reuse Skill's routing step, the reuse decision
+record's `Route` line, the INDEX header and its Characters note, the top-level README's model and
+layout, the two capability maps' headers, one phrase in the Discovery Skill ("the parent Blueprint or
+capability map"), and the knowledge-closure rule that keeps a Blueprint's coverage current after its
+owner changes.
+
+| Test | Result | Route followed |
+|---|---|---|
+| A. "Make a new campaign panel" | **PASS** | README model → INDEX header → Blueprint README → Campaign UI Panel, Standalone → required rows route to the panel owner (entry, placement, shell, lifecycle — all `PARTIAL`) and the text owner; state ownership `UNKNOWN` → Discovery; conditional rows asked of the design. The legacy panel map is not opened. |
+| B. "Make a new legendary lord" | **PASS** | INDEX header → Unique Lord (the hero map's header redirects a lord goal) → choose one `acquisition` member → identity is `DONOR_ONLY` with a verified profile and a **contrast** registry, so the hero route is not reused → battle representation and faction availability `UNKNOWN` → Discovery; skills, card, text, traits, items reuse owners. |
+| C. "A resource the player sees and armies pay upkeep in" | **PASS** | INDEX header → Pooled Resource, with consumers → presentation required through its written condition → core `DONOR_ONLY` (emp_progress) → script change `COVERED` → HUD value `UNKNOWN` (harmony only a candidate) → Discovery → `consumers` group: upkeep `DONOR_ONLY` (Ogre meat verified); a recruitment cost would hit the contrast and go to Discovery. |
+| D. "Make this Hero skill give its army an ability" | **PASS** | Narrow: the reuse Skill says go to the owner and not open a Blueprint → INDEX row → [agent-skill-to-parent-army-ability-or-attribute](knowledge/records/agent-skill-to-parent-army-ability-or-attribute.md). No Blueprint, no map. |
+
+The routing issue common to all three earlier walkthroughs is closed: an agent following the
+workflow now reaches the Blueprint without being told to.
+
+### Capability maps
+
+- **Campaign panel map**: marked legacy precursor; the Blueprint is the composition authority and the
+  map is not maintained alongside it.
+- **Hero map**: kept, since no Unique Hero Blueprint exists. Its header now sends lord goals to the
+  Unique Lord Blueprint, which cites the hero map for comparison only.
+- So for the panel family the answer to "do maps become Blueprints?" is yes. For heroes it is open
+  until a Unique Hero Blueprint is tried.
+
+### Schema decision
+
+**NOT YET.** The semantic contract is now fixed in one place, and all three Blueprints follow it.
+A formal template would mostly transcribe the README. Two things are still unsettled: how variants
+combine, and whether shared character composition (lord and hero) wants a shared section. One more
+Blueprint in an adjacent family should test both before the shape is frozen.
+
+### Pattern decision
+
+**NOT YET.** The five candidates above are unchanged; this round added no cross-donor evidence. The
+donor rule now names where such evidence would go.
+
+### Task Skill decision
+
+**NO.** One routing step in the generic reuse Skill was enough for composite goals, and test D
+shows narrow goals are untouched.
+
+### Refinement verdicts
+
+| Question | Answer |
+|---|---|
+| Blueprint composition | **STABLE** — three Blueprints re-expressed without changing an evidence-backed claim |
+| Requiredness model | **STABLE**, with one open rule: combining variant columns |
+| Coverage model | **STABLE** |
+| Donor model | **STABLE** |
+| Donor/mechanism authority | **STABLE** |
+| Routing | **STABLE** — four walkthroughs pass |
+| Capability-map relationship | **NEEDS MORE PROTOTYPING** — settled for panels, open for heroes |

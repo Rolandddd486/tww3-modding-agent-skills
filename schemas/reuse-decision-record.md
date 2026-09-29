@@ -5,7 +5,7 @@ published artifact.
 
 ```text
 Request (observable behaviour):
-Route: capability map / direct owner
+Route: Blueprint <name>, variant <variant> / capability map / direct owner
 
 Capability 1: <name>
 - Causal dimensions that matter (source, target, scope/context, registration/identity, ownership,
