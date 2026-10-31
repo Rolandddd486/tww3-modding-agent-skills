@@ -48,10 +48,14 @@ only vanilla user of that route for units.
 
 ## Mechanism candidates
 
-- **`MECHANISM CANDIDATE`**: in current data a pooled-resource cost is a resource cost that debits a
-  pooled-resource **factor**, and resource costs are referenced by many consumer tables.
-- **`MECHANISM CANDIDATE`** (negative): no vanilla unit has a pooled-resource recruitment cost through
-  `main_unit_resource_costs_junctions` on 9.0.1.
+- **`MECHANISM CANDIDATE`**: the one inspected cost, `wh3_main_ogr_meat_upkeep`, debits a
+  pooled-resource **factor** through `resource_cost_pooled_resource_junctions`, and the 9.0.1 schema
+  lets about 35 tables reference resource costs. Scope: that cost and that junction, plus schema
+  references; whether other pooled-resource costs, or those consumer tables, work the same way was
+  not inspected.
+- **`MECHANISM CANDIDATE`** (negative): on 9.0.1, no vanilla unit carries a pooled-resource
+  recruitment cost through `main_unit_resource_costs_junctions`. Scope: that table and that version.
+  It says nothing about whether the engine can support one.
 
 ## Provenance
 

@@ -8,15 +8,19 @@ decomposes the goal by variant and routes each capability here or marks it unkno
 - [blueprints/campaign-ui-panel.md](blueprints/campaign-ui-panel.md) — a campaign panel the player
   opens, reads, uses and closes
 - [blueprints/unique-lord.md](blueprints/unique-lord.md) — a named, unique legendary lord
+- [blueprints/unique-hero.md](blueprints/unique-hero.md) — a named, unique hero with campaign-map
+  actions
 - [blueprints/pooled-resource.md](blueprints/pooled-resource.md) — a campaign resource, optionally
   shown to the player and consumed by other systems
 
-Where no Blueprint exists, a capability map routes the goal:
-
-- [capability-maps/hero.md](../capability-maps/hero.md) — create or change a campaign hero
+Where no Blueprint exists, a capability map would route the goal. Both current maps,
+[hero](../capability-maps/hero.md) and [campaign panel](../capability-maps/campaign-panel.md), are
+precursors of their Blueprints and are not maintained.
 
 **A narrow request whose capability is already explicit goes straight to its record below**, without
-opening a Blueprint.
+opening a Blueprint. A goal about one concern of a Blueprint feature that itself spans several
+capabilities — how a unique hero is obtained, for example — starts at that Blueprint's row or group,
+not at a single record.
 
 ## How to read a row
 
@@ -52,9 +56,10 @@ and diplomacy.
 
 ## Characters
 
-Lords and heroes are both characters; a broad "create a hero" goal starts at the hero capability map
-above, and a broad "create a legendary lord" goal at the Unique Lord Blueprint; each decomposes it
-into these capabilities and the ones nothing here covers. Rows are grouped
+Lords and heroes are both characters; a broad "create a unique hero" goal starts at the Unique Hero
+Blueprint above, and a broad "create a legendary lord" goal at the Unique Lord Blueprint; each
+decomposes it into these capabilities and the ones nothing here covers. Sharing a row here does not
+make an owner apply to both: see each record's applicability boundary. Rows are grouped
 in order: identity and appearance, the skill tree, traits, then items.
 
 | Capability | Observable behaviour | Status | Record |

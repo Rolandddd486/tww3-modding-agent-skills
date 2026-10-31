@@ -8,7 +8,9 @@ not proof that a custom implementation will work.
 
 Every entry here was inspected on game **9.0.1.0** (Steam build 25546563), 2026-09-28, reading the
 installed data read-only with the `rpfm_cli` bundle labelled 4.7.109 (binary reports 4.7.4) and
-schema `5d841c5`. Donor facts are version-sensitive; re-inspect current data before relying on one.
+schema `5d841c5`. Three character entries were re-read on **9.0.4.0** (Steam build 25961564),
+2026-10-31, with the same tool and schema; each says which facts carry which version. Donor facts
+are version-sensitive; re-inspect current data before relying on one.
 Nothing vanilla is reproduced — only keys, column names, counts and structural relationships.
 
 ## Status is per use, not per donor
@@ -46,12 +48,13 @@ authority` column and says only why the donor helps an agent inspect that mechan
 | a variable structure supported by several donors or mechanisms | a future pattern candidate |
 
 When a donor inspection turns up a fact that looks reusable beyond the donor, the entry records it as
-a **`MECHANISM CANDIDATE`** for future knowledge closure. The donor entry does not grow into a
-mechanism owner, and no separate "vanilla facts" layer exists.
+a **`MECHANISM CANDIDATE`** for future knowledge closure, worded to the inspected scope — the
+sample, the table and the game version — and never as a rule beyond it. The donor entry does not
+grow into a mechanism owner, and no separate "vanilla facts" layer exists.
 
 ## Entries
 
-Only donors used by the first Blueprints exist here. There is no donor taxonomy.
+Only donors used by the Blueprints exist here. There is no donor taxonomy.
 
 | Donor | Uses (status) |
 |---|---|
@@ -63,6 +66,6 @@ Only donors used by the first Blueprints exist here. There is no donor taxonomy.
 | [emp-progress-script-driven-resource](emp-progress-script-driven-resource.md) | resource core, factors, script change, reading, script thresholds (verified) |
 | [daemon-prince-god-points-threshold-unlocks](daemon-prince-god-points-threshold-unlocks.md) | resource threshold unlocks (verified) |
 | [ogre-meat-unit-upkeep-cost](ogre-meat-unit-upkeep-cost.md) | upkeep cost (verified); recruitment cost (contrast); other costs (candidate) |
-| [legendary-lord-subtype-profile](legendary-lord-subtype-profile.md) | lord identity, recruitment category (verified); faction availability, recruitable route (candidate) |
-| [legendary-character-unlock-framework](legendary-character-unlock-framework.md) | lord unlock route, scripted spawn, army leadership (verified) |
-| [unique-agents-registry](unique-agents-registry.md) | lord identity (contrast); resource-gated character (candidate) |
+| [legendary-lord-subtype-profile](legendary-lord-subtype-profile.md) | lord identity, recruitment category (verified); faction availability, recruitable route (candidate); hero identity (contrast) |
+| [legendary-character-unlock-framework](legendary-character-unlock-framework.md) | hero creation, availability, duplicate guard, entry routes, AI path, save/load, rank, items, paid content (verified); lord unlock, spawn, army leadership, name (verified — one handler) |
+| [unique-agents-registry](unique-agents-registry.md) | hero identity, availability, name (verified); hero UI recruitment (candidate); lord identity (contrast); resource-gated character (candidate) |

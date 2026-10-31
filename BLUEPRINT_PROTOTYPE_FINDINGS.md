@@ -297,3 +297,168 @@ shows narrow goals are untouched.
 | Donor/mechanism authority | **STABLE** |
 | Routing | **STABLE** — four walkthroughs pass |
 | Capability-map relationship | **NEEDS MORE PROTOTYPING** — settled for panels, open for heroes |
+
+## Unique Hero and the Lord/Hero comparison
+
+Round of 2026-10-31, starting from `55b4edf`. It composed a Unique Hero Blueprint and compared it
+with the Unique Lord Blueprint. No hero was implemented, no mechanism record changed, nothing ran in
+game.
+
+**Baseline.** The game had updated to **9.0.4.0** (Steam build 25961564) since the 9.0.1 donor
+inspection. This round's vanilla reads — `agent_subtypes`, `unique_agents`, campaign groups,
+permitted subtypes and the legendary-character script — were made on 9.0.4 with the same
+`rpfm_cli` bundle and schema `5d841c5`, and are tagged 9.0.4 where recorded. The Total War Modding
+wiki refused connections on 2026-10-31, so the wiki character guide is cited from the earlier
+reading only.
+
+### Mechanism candidates bounded first
+
+The three candidates from the last round were re-worded to their inspected scope before use:
+
+- **Legendary lord identity**: now "the five inspected legendary lords are not unique agents", with
+  its scope stated. 9.0.4 data shows why the narrower wording matters: one of 128
+  `legendary_lords` subtypes **is** a registered unique agent.
+- **Pooled-resource cost and factor**: now bound to the one inspected cost and its junction, plus
+  schema references.
+- **No pooled-resource recruitment cost**: now bound to one table and 9.0.1, and states that it says
+  nothing about what the engine supports.
+
+### Unique Hero Blueprint
+
+[`knowledge/blueprints/unique-hero.md`](knowledge/blueprints/unique-hero.md) — 25 capabilities.
+Its rows came from the hero capability map, the hero owners, the 9.0.4 vanilla reads and the donors.
+The Lord Blueprint was read with the other authorities at the start, but no row was taken from it:
+the Hero Blueprint has rows the Lord lacks (unique creation, duplicate prevention, embed, map
+actions, acquisition state, competing unlock paths, starting rank), drops the Lord's recruitment
+category, and uses a different group relation.
+
+| Axis | Values |
+|---|---|
+| Requirement | 11 `REQUIRED`, 4 `IN GROUP player_entry`, 5 `CONDITIONAL`, 5 `OPTIONAL`, 0 `REQUIREMENT_UNKNOWN` |
+| Coverage | 9 `COVERED`, 8 `PARTIAL`, 6 `DONOR_ONLY`, 2 `UNKNOWN` |
+| Group | `player_entry` — `AT_LEAST_ONE_OF` start presence, unlock chain, direct grant, UI recruitment |
+
+It links 23 existing records — owners, chain building blocks and one record cited only for its
+negative knowledge — without restating any of them. Donor uses: 14 verified, 1 candidate,
+1 contrast, all in three existing donors. No new donor was needed.
+
+**Acquisition is Hero-derived.** The owner routes every entry point through one creation function,
+and the vanilla framework gives one character a primary unlock condition, an alternate mission, a
+dilemma grant and an AI path; a human starting owner pre-empts them. So the members combine (`AT_LEAST_ONE_OF`), and unique creation and duplicate prevention
+are their own required rows. Uniqueness does not depend on the entry chosen. UI recruitment is an
+entry member whose only evidence is one flagged registry row, so it stays `UNKNOWN`.
+
+### Variant composition
+
+- **Overlapping goal dimensions: found.** One vanilla definition carries starting presence, an
+  unlock chain with alternates, an AI path and a content-ownership filter, with starting presence
+  pre-empting the unlocks when its owner is human. Survival after defeat combines with any of them.
+- **Expressed without variant columns.** Each dimension changes only a few rows, so each became a
+  written condition and every condition is evaluated on its own. Requirements accumulate without any
+  merge rule.
+- **The candidate rule — accumulate every applicable dimension's requirements except where a group
+  defines alternatives — was tested on all three earlier Blueprints and does not hold for every
+  one:**
+  - *Unique Hero*: holds trivially; there are no variant columns.
+  - *Pooled Resource*: internal and player-facing exclude each other by definition, so accumulating
+    them contradicts. With consumers combines with either, and gives the same answer as its own
+    column. The rule would need an exclusivity declaration and an order between requirement values,
+    and the README defines neither.
+  - *Campaign UI Panel*: a feature with both a widget and a standalone panel is two components.
+    Merging their columns would lose which component needs what — the panel's lifecycle is
+    `REQUIRED`, the widget's `REQUIREMENT_UNKNOWN`.
+- **Decision: the merge rule stays OPEN**; the README is unchanged. Observed guidance, not adopted:
+  use variant columns only when a dimension changes many rows at once and the variants exclude each
+  other; otherwise write the dimension as a condition.
+
+### Lord/Hero comparison
+
+[`knowledge/blueprints/LORD_HERO_COMPOSITION_COMPARISON.md`](knowledge/blueprints/LORD_HERO_COMPOSITION_COMPARISON.md)
+— 32 concerns. Analysis, not authority.
+
+| Category | Count |
+|---|---|
+| `SHARED_CONCERN_SHARED_MECHANISM` | 8 |
+| `SHARED_CONCERN_DIFFERENT_MECHANISM` | 10 |
+| `LORD_SPECIFIC` | 3 |
+| `HERO_SPECIFIC` | 5 |
+| `UNKNOWN` | 6 |
+
+The migration manifest's source names show which agent type each owner was proven on: most
+character owners on heroes, three on a faction leader. None of the 8 shared mechanisms is
+runtime-proven on both sides. The unique-agent registry stays verified for hero identity and a
+contrast for lord identity.
+
+**Shared Character Core: PARTIALLY.** The vocabulary is largely shared; mechanisms diverge on
+identity, availability data, creation, the acquisition relation, the node-set foundation, name
+fixing, army scope, map actions and army leadership. A shared core is not created.
+
+### Corrections to the Unique Lord Blueprint
+
+Each fixes an evidence-boundary error that the comparison exposed; no row was added for symmetry.
+
+| Row | Was | Now | Why |
+|---|---|---|---|
+| Abilities and army effects | `COVERED` | `PARTIAL` | the parent-army owner requires an embedded agent and calls any other scope a material delta |
+| Traits | `COVERED` | `PARTIAL` | the native-trait owner covers a character in the start data only (same fix in the Hero Blueprint) |
+| Name, title and description | `COVERED` | `PARTIAL` | the fixed name came from the hero's registry route, which the inspected lords do not use |
+| Unlock, spawn, army leadership | donor verified | verified, bounded | 28 of the framework's 29 entries are unique heroes; its lord case is one dilemma handler |
+| Identity and spawn negatives | hero negatives | marked as observed for a hero | negative knowledge is also bounded by agent type |
+
+Lord coverage is now 2 `COVERED`, 7 `PARTIAL`, 5 `DONOR_ONLY`, 6 `UNKNOWN`.
+
+### Hero capability map
+
+The map's rows are all expressed by the Blueprint. The static many-hero spawn bridge and the
+explicit list of uncovered skill consumers were the only details to absorb. The Blueprint adds
+requirements, the entry group, donors, Discovery triggers, dependencies, completeness and traps.
+Its one over-claim — crediting the hero owner with faction permission — is reported, not repeated.
+Map rows for editing an existing hero, such as faction-scoped branch substitution, are narrow goals
+the INDEX already routes. **The map is now a legacy precursor** and is kept. Both capability maps
+are now precursors.
+
+### Routing walkthrough
+
+| Test | Result | Route |
+|---|---|---|
+| 1. "Create a unique Hero." | **PASS** | INDEX header → Unique Hero → conditions and `player_entry` → owners, two donors, two `UNKNOWN`s to Discovery. The hero map's header redirects as well. |
+| 2. "Create a unique Legendary Lord." | **PASS** | INDEX header → Unique Lord; the hero map's header also redirects a lord goal. |
+| 3. "Give a Hero skill an army-wide ability." | **PASS** | Narrow: INDEX Effects row → [agent-skill-to-parent-army-ability-or-attribute](knowledge/records/agent-skill-to-parent-army-ability-or-attribute.md); no Blueprint. The owner's boundary then separates a unit ability on every unit (covered) from a single army ability (a material delta). |
+| 4. "Make this unique Hero obtainable through a dilemma after a battle." | **ISSUE → fixed** | The request read as narrow, which would have skipped creation, duplicate prevention and saved state. One INDEX sentence now sends a goal about one Blueprint concern that spans several capabilities to that Blueprint's group. Route: Unique Hero → `player_entry` → the unlock-chain member (`DONOR_ONLY`, with the dilemma, post-battle and mission building blocks) plus the creation, duplicate and save-state rows. No acquisition architecture is chosen for the user. |
+
+### Blueprint maturity
+
+- **Structure converged.** All four Blueprints share one section order — goal, variants or
+  dimensions, groups, matrix, dependencies, completeness, traps, UNKNOWNs, non-claims, sources — and
+  the same matrix columns apart from the requirement column or columns.
+- **Canonical Markdown template: YES, justified.** It would carry the variant-combination rule as an
+  explicit open item.
+- **Formal schema or validator: NO.**
+- **Pattern layer: NOT YET.** Two candidates gained cross-source evidence: several entries over one
+  guarded creation function, and identity fixed at creation. Neither has been tested against §10.
+- **Task Skills: NO.** Four goals routed through the generic workflow, the Blueprints and the
+  knowledge.
+
+### Verdicts
+
+| Area | Verdict |
+|---|---|
+| Unique Hero Blueprint | **STABLE** |
+| Lord/Hero separation | **STABLE** |
+| Variant semantics | **NEEDS MORE PROTOTYPING** — the merge rule is open |
+| Blueprint model | **STABLE** |
+| Donor model | **STABLE** |
+| Routing | **STABLE** — one ambiguity found and closed with one INDEX sentence |
+| Capability-map transition | **STABLE** — both maps are precursors |
+
+### Residuals
+
+- The top-level README's layout line still describes the capability maps as routing maps; it was
+  outside this round's allowed files.
+- The Lord's `EXACTLY_ONE_OF(acquisition)` is not drawn from inspected lord data. It was left
+  unchanged: no lord evidence contradicts it.
+- 9.0.4 shows per-faction permitted rows for the five inspected lords, which could lift the Lord's
+  faction-availability donor from candidate to verified. Not applied: it is new evidence, not an
+  error fix.
+- The Lord Blueprint has no duplicate-prevention row; adding one for symmetry was out of scope.
+- The reuse Skill's wording was not edited; the concern-level routing rule lives in the INDEX.

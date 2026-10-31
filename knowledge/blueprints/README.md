@@ -14,8 +14,10 @@ one mechanism. Go straight to its owner through the [knowledge index](../INDEX.m
 | [campaign-ui-panel](campaign-ui-panel.md) | a campaign panel the player opens, reads, uses and closes |
 | [unique-lord](unique-lord.md) | a named, unique legendary lord the player commands |
 | [pooled-resource](pooled-resource.md) | a campaign resource, optionally shown to the player and consumed by other systems |
+| [unique-hero](unique-hero.md) | a named, unique hero the player obtains, moves, embeds and uses for map actions |
 
-No Blueprint exists for a unique **hero**; use the [hero capability map](../../capability-maps/hero.md).
+[LORD_HERO_COMPOSITION_COMPARISON](LORD_HERO_COMPOSITION_COMPARISON.md) compares the two character
+Blueprints. It is analysis, not a Blueprint.
 
 Blueprints own **composition** only. Mechanism facts live in the [mechanism records](../records/);
 vanilla exemplars live in the [donor entries](../donors/README.md). See
