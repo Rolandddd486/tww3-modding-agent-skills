@@ -13,18 +13,20 @@ A named hero the player actually uses: it exists at most once, reaches the playe
 intended routes, moves on the campaign map, embeds in armies, performs campaign-map hero actions,
 fights as its own unit in battle, and shows its own identity, appearance and skills.
 
-**Not this Blueprint**: a generic, recruitable hero type; a legendary **lord**, which leads armies
+## Not this Blueprint
+
+A generic, recruitable hero type; a legendary **lord**, which leads armies
 rather than embedding in them (see [Unique Lord](unique-lord.md)); a battle unit with no campaign
 agent; editing one capability of an existing hero — a narrow goal goes straight to its owner in the
 [knowledge index](../INDEX.md).
 
-## Goal dimensions
+## Goal variants and dimensions
 
-A real unique-hero goal combines several of these at once. In the vanilla unlock framework, one
-character definition can carry a starting owner, one primary unlock condition with an alternate
-mission and a dilemma grant, an AI path and a content-ownership filter. The unlock paths are set up
-only when a human starting owner has not already received the hero. None of them is a variant column: each changes only a few rows, so each is
-written as the condition on those rows, and every condition is evaluated on its own.
+Kind: **independently applicable dimensions**. A real unique-hero goal combines several of these at
+once. In the vanilla unlock framework, one character definition can carry a starting owner, one
+primary unlock condition with an alternate mission and a dilemma grant, an AI path and a
+content-ownership filter. The unlock paths are set up only when a human starting owner has not
+already received the hero. None of them is a variant column: each changes only a few rows.
 
 | Dimension | Expressed as | Rows it changes |
 |---|---|---|
@@ -40,11 +42,15 @@ written as the condition on those rows, and every condition is evaluated on its 
 action to execute, and a hero without them is the owner's first failure. Uniqueness is the premise of
 this Blueprint. Embedding and independent movement are both part of one owned capability.
 
-## Composition groups
+**Composition interpretation**: each dimension is the written condition on the rows it changes, and
+every condition is evaluated on its own, so requirements add up row by row. How the entry members
+combine is stated by the `player_entry` relation below.
 
-| Group | Relation | Members | When it applies |
-|---|---|---|---|
-| `player_entry` | `AT_LEAST_ONE_OF` | present from the campaign start · unlocked through a condition and a chain · direct scripted grant · recruitable from the recruitment UI | always — the player can obtain the hero |
+## Composition relations
+
+| Group | Relation | Members | When it applies | Basis | Completion meaning |
+|---|---|---|---|---|---|
+| `player_entry` | `AT_LEAST_ONE_OF` | present from the campaign start · unlocked through a condition and a chain · direct scripted grant · recruitable from the recruitment UI | always | the goal's own definition (the player obtains the hero), and evidence that entries combine: the owner's one creation function behind every entry point, and the vanilla framework's combined unlock paths | each chosen member delivers the hero, once |
 
 Members combine: the owner routes every entry point through one creation function, and the vanilla
 framework gives one character a primary unlock condition plus an alternate mission and a dilemma
@@ -54,7 +60,7 @@ rows, required whichever members are chosen.
 
 ## Composition matrix
 
-| Capability | Role in the complete feature | Requirement | Mechanism owner | Known negative routes | Donor reference (status) | Coverage | Discovery trigger |
+| Capability | Role in the complete feature | Requirement | Mechanism authority | Known negative routes | Donor reference (status) | Coverage | Discovery trigger |
 |---|---|---|---|---|---|---|---|
 | Campaign identity | a hero subtype registered as a unique agent, with its fixed name, created rather than patched | `REQUIRED` | [unique-hero-foundation…](../records/unique-hero-foundation-and-map-actions.md) A | [same record](../records/unique-hero-foundation-and-map-actions.md) negative 2 | [unique-agents-registry](../donors/unique-agents-registry.md) — `VERIFIED_REFERENCE`; [legendary-lord-subtype-profile](../donors/legendary-lord-subtype-profile.md) — `CONTRAST_REFERENCE` | `COVERED` | an identity fixed by any route other than unique registration |
 | Unique creation | one creation function that every entry point calls | `REQUIRED` | [unique-hero-foundation…](../records/unique-hero-foundation-and-map-actions.md) A — a mandatory companion | — | [legendary-character-unlock-framework](../donors/legendary-character-unlock-framework.md) — `VERIFIED_REFERENCE` | `COVERED` | a creation route other than the unique spawn, or one creation function shared by several heroes ([unique-hero-foundation…](../records/unique-hero-foundation-and-map-actions.md) B, static only) |
@@ -128,10 +134,11 @@ spawn; a portrait; skill tables that load; a unique registration.
 
 ## Important UNKNOWNs
 
-Coverage `UNKNOWN`: battle representation; recruitment from the UI.
-Central `PARTIAL` gaps: wound and recovery of the same hero; a skill tree from empty; availability
-beyond the verified faction, including what per-faction permission rows do.
-Requirement unknown: none found.
+- Coverage `UNKNOWN`: battle representation; recruitment from the UI.
+- Central `PARTIAL` gaps: wound and recovery of the same hero; a skill tree from empty;
+  availability beyond the verified faction, including what per-faction permission rows do.
+- Requirement unknown: none found.
+- Open relations and dimensions: none.
 
 ## What this Blueprint does not claim
 

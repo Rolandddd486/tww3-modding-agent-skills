@@ -462,3 +462,136 @@ are now precursors.
   error fix.
 - The Lord Blueprint has no duplicate-prevention row; adding one for symmetry was out of scope.
 - The reuse Skill's wording was not edited; the concern-level routing rule lives in the INDEX.
+
+## Canonical Blueprint Markdown template
+
+Round of 2026-10-31, starting from `c52a9b7`. It turned the structure the four Blueprints had
+converged on into an authoring template,
+[`knowledge/blueprints/TEMPLATE.md`](knowledge/blueprints/TEMPLATE.md). It is a Markdown document
+shape, not a machine schema: no schema, validator, parser, linter or generator exists. No WH3
+research was done, and no mechanism record, donor evidence or provenance changed.
+
+### The Lord acquisition relation — audited first
+
+`EXACTLY_ONE_OF(acquisition)` was an **architectural assumption**. Its first version (`7ebd85d`)
+said "exactly one is chosen per lord" and cited evidence only that each route exists. The
+architecture direction's §13 example listed creation routes as "required (one of)" as an
+illustration, not as evidence. No existing record or donor shows that lord routes exclude each
+other, and none shows that they combine. No bounded inspection could settle that without opening a
+lord-system investigation, so none was started.
+
+The group was withdrawn. The four routes now carry
+`CONDITIONAL — if the design acquires the lord this way`, the Blueprint's relations section says
+"None established" and why, and Important UNKNOWNs lists the open relation. `AT_LEAST_ONE_OF` was
+not substituted: whether these four routes are even the complete list is not established. Coverage
+did not change.
+
+### Template structure
+
+| Section | Status | Notes |
+|---|---|---|
+| header note | required | composition knowledge, not a recipe; which goal it is composition authority for |
+| Goal | required | the player-facing feature |
+| Not this Blueprint | required | now its own heading in all four; it was a bold paragraph inside Goal |
+| Goal variants and dimensions | required | states its kind and a composition interpretation, or "one goal" |
+| Composition relations | required | `None.` allowed; each group gives basis and completion meaning |
+| Composition matrix | required | the eight fields; one requirement column per variant where needed |
+| Cross-capability dependencies | required | composition order only |
+| Feature completeness criteria | required | whole-feature outcomes; per-variant lists allowed |
+| Common incomplete-implementation traps | required | evidence-backed only; `None evidenced yet.` allowed |
+| Important UNKNOWNs | required | coverage gaps, requirement unknowns, open relations and dimensions |
+| What this Blueprint does not claim | required | |
+| Sources | required | with the game version of any vanilla inspection |
+
+**Optional elements** the Blueprints actually use: bold grouping rows in the matrix (Pooled
+Resource); a note after the matrix for a concern left out on purpose (Unique Lord); per-variant
+completeness lists (Campaign UI Panel, Pooled Resource); a "not dimensions" paragraph and a
+central-`PARTIAL` line (Unique Hero).
+
+**Intentionally not standardized**: the number of requirement columns; the columns of the variants
+table — the Hero's "Expressed as / Rows it changes" table is legitimately different from a variant
+list; abbreviated variant labels with a legend (Pooled Resource). No "Related pattern candidates"
+section was added: none of the four needs to route to a pattern candidate.
+
+### Semantics
+
+- **Requirement and coverage**: unchanged values. Clarified that requirement is a property of
+  capability × concrete goal and never an evidence status, that coverage answers whether knowledge
+  can route a capability, not whether it is required, and that `REQUIRED` + `UNKNOWN` is where
+  Discovery starts.
+- **Variants and dimensions**: five kinds — none, mutually exclusive, independently applicable,
+  component-specific, unresolved. Each Blueprint now states its kind and how it reads a goal to
+  which several apply: Panel is component-specific (columns are never merged); Lord has one goal;
+  Pooled Resource has two exclusive variants plus one that applies with either (read the
+  with-consumers column, with its presentation conditions true or false); Hero has independently
+  applicable dimensions written as conditions. **The universal merge rule stays open**: "define when
+  needed; no universal merge rule is currently established".
+- **Relations**: `EXACTLY_ONE_OF` now means using two members is wrong or impossible, and it needs
+  evidence that members exclude each other. `AT_LEAST_ONE_OF` means the feature is incomplete with
+  none, and claims no tested combination. Every group states a basis and a completion meaning. A
+  list of alternatives is not a cardinality.
+- **Mechanism authority**: citing the same owner in two Blueprints means that it applies within its
+  stated boundary. It does not mean equal evidence strength, runtime verification on both kinds of
+  target, the same implementation target, or universal applicability. The same clarification is in
+  the Lord/Hero comparison's definition of `SHARED_CONCERN_SHARED_MECHANISM`.
+- **Ownership**: the README now states what a Blueprint owns (composition, requirement, relations,
+  completeness, routing) and what it does not (mechanism truth, DB, Lua, UI hierarchy, runtime
+  contracts, donor internals, evidence history), and that Blueprints are flat documents.
+- **Zero-knowledge and partial Blueprints** are explicitly valid, with maturity and coverage kept as
+  separate dimensions.
+
+### Alignment of the four Blueprints
+
+| Blueprint | Maps cleanly | Feature-specific extras kept | Changes made |
+|---|---|---|---|
+| Campaign UI Panel | yes | per-variant completeness lists | heading normalization; kind and interpretation; `Composition relations: None.`; open-state line |
+| Unique Lord | yes | note that map actions are a hero concern | relation withdrawn and declared OPEN; four routes made `CONDITIONAL`; heading normalization; authority line |
+| Pooled Resource | yes | bold grouping rows; abbreviated variant columns | kind and interpretation; group basis and completion meaning; column labels; authority line; one overbroad dependency bounded |
+| Unique Hero | yes | dimension table; "not dimensions" paragraph | heading normalization; kind and interpretation; group basis and completion meaning |
+
+All four now have the template's eleven sections in its order, and the same matrix fields. The
+matrix column "Mechanism owner" became "Mechanism authority", matching the donor entries.
+
+**One content issue surfaced while aligning**: Pooled Resource's dependencies said that in current
+data "a resource cost points at a pooled-resource factor", restating as general the mechanism
+candidate that the last round bounded to one inspected cost. It now says the one inspected cost does
+so, and links the donor. No section resisted normalization.
+
+### Routing walkthrough
+
+| Goal | Result | Route |
+|---|---|---|
+| "I want a new campaign UI panel." | **PASS** | INDEX header → Blueprint README table → Campaign UI Panel (component-specific; the standalone column) |
+| "I want a unique Hero." | **PASS** | INDEX header → Unique Hero |
+| "I want a unique Lord." | **PASS** | INDEX header → Unique Lord; acquisition routes are conditions the design picks, and the open relation is visible |
+| "A pooled resource shown on the UI and consumed by recruitment." | **PASS** | Pooled Resource → with-consumers column with "the player sees it" true → name and HUD value required (HUD value `UNKNOWN`) → `consumers` group → recruitment cost `UNKNOWN`, with the Ogre upkeep donor as a contrast → Discovery |
+| "Give a Hero skill an army-wide ability." | **PASS** | narrow → INDEX Effects row → owner; no Blueprint |
+
+No route reaches `TEMPLATE.md`: the README's Blueprint table lists only real Blueprints, and the
+template appears only under "Writing a new Blueprint".
+
+### Documentation drift fixed
+
+The root README now describes Blueprints as the composition authority, the capability maps as legacy
+precursors not used for routing, and lists the direction and findings documents. Both maps' first
+header line no longer says "Routing only".
+
+### Verdicts
+
+| Area | Verdict |
+|---|---|
+| Blueprint template | **STABLE** |
+| Requirement semantics | **STABLE** |
+| Coverage semantics | **STABLE** |
+| Variant semantics | **NEEDS MORE PROTOTYPING** — per-Blueprint interpretation works for four; no universal rule |
+| Cardinality semantics | **STABLE** — basis now required; one unsupported relation withdrawn |
+| Donor boundary | **STABLE** |
+| Routing | **STABLE** |
+| Capability-map transition | **STABLE** |
+
+### Residuals
+
+- The Lord acquisition relation is open, and so is whether its four routes are the complete list.
+- The architecture direction's §13 still shows creation routes as "required (one of)". It is an
+  illustrative example in a decision document, outside this round's allowed files.
+- No universal variant-merge rule; each Blueprint interprets its own.

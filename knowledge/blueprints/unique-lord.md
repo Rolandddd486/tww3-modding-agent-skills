@@ -3,6 +3,7 @@
 > Composition knowledge, not an implementation recipe. Mechanism facts live in the linked records;
 > vanilla structure lives in the linked donor entries. How to read the matrix:
 > [README](README.md). Architecture: [`../../ARCHITECTURE_DIRECTION.md`](../../ARCHITECTURE_DIRECTION.md) §8.
+> Composition authority for a broad unique-lord goal.
 
 ## Goal
 
@@ -10,36 +11,42 @@ A named, unique legendary lord that the player actually commands: it exists once
 the intended route, leads an army on the campaign map, fights as its own unit in battle, and shows
 its own identity, appearance and skills.
 
-**Not this Blueprint**: a generic, generated lord type; a unique **hero** — heroes add campaign-map
+## Not this Blueprint
+
+A generic, generated lord type; a unique **hero** — heroes add campaign-map
 actions, and the library's verified unique-character route is a hero route (see the
 [Unique Hero Blueprint](unique-hero.md), used here for comparison only); a battle unit with no
 campaign presence.
 
-## Goal variants
+## Goal variants and dimensions
 
-One variant. How the lord is acquired is a **choice inside** the Blueprint, expressed as a
-composition group below, not as separate variants.
+One goal; no variants or dimensions. How the lord is acquired is a choice among the four
+acquisition rows of the matrix, not a variant.
 
-## Composition groups
+**Composition interpretation**: not needed: one goal.
 
-| Group | Relation | Members | When it applies |
-|---|---|---|---|
-| `acquisition` | `EXACTLY_ONE_OF` | starting lord · recruitable legendary lord · unlocked or rewarded · scripted spawn | always — a lord arrives by one route |
+## Composition relations
 
-A hero-to-lord promotion route has no source support here and is not a member.
+None established. The four acquisition rows — starting lord, recruitable legendary lord, unlocked
+or rewarded, scripted spawn — are alternatives the design chooses among. Whether a lord must arrive
+by exactly one of them, or may arrive by several, is **OPEN**: an earlier version declared
+`EXACTLY_ONE_OF(acquisition)` without any lord evidence for exclusivity, and that relation was
+withdrawn on 2026-10-31. Each route carries its own written condition instead, and the open relation
+is listed under Important UNKNOWNs. A hero-to-lord promotion route has no source support here and is
+not listed.
 
 ## Composition matrix
 
-| Capability | Role in the complete feature | Requirement | Mechanism owner | Known negative routes | Donor reference (status) | Coverage | Discovery trigger |
+| Capability | Role in the complete feature | Requirement | Mechanism authority | Known negative routes | Donor reference (status) | Coverage | Discovery trigger |
 |---|---|---|---|---|---|---|---|
 | Battle-side representation | the lord's own unit, model, variants, animation and voice in battle | `REQUIRED` | none | — | — | `UNKNOWN` | always, for a new character body |
 | Campaign identity | a unique, non-generated subtype | `REQUIRED` | none for lords — [unique-hero-foundation…](../records/unique-hero-foundation-and-map-actions.md) is a hero route | [unique-hero-foundation…](../records/unique-hero-foundation-and-map-actions.md) negative 2 (observed for a hero) | [legendary-lord-subtype-profile](../donors/legendary-lord-subtype-profile.md) — `VERIFIED_REFERENCE`; [unique-agents-registry](../donors/unique-agents-registry.md) — `CONTRAST_REFERENCE` | `DONOR_ONLY` | always, until a lord identity owner exists |
 | Recruitment category | how the lord is sorted among recruitable lords | `REQUIREMENT_UNKNOWN` | none | — | [legendary-lord-subtype-profile](../donors/legendary-lord-subtype-profile.md) — `VERIFIED_REFERENCE` | `DONOR_ONLY` | the design depends on how the lord is sorted |
 | Faction availability | which factions may have this lord | `REQUIRED` | none | — | [legendary-lord-subtype-profile](../donors/legendary-lord-subtype-profile.md) — `CANDIDATE_REFERENCE` (its per-faction rows were not inspected) | `UNKNOWN` | always, until an owner exists |
-| Starting lord | leads a faction from turn one | `IN GROUP acquisition` | none | [faction-scoped-skill-node-substitution](../records/faction-scoped-skill-node-substitution.md) C; [raw-startpos-byte-override](../records/raw-startpos-byte-override.md) B | — (vanilla start positions were not inspected) | `UNKNOWN` | this member is chosen |
-| Recruitable legendary lord | appears among the faction's recruitable lords | `IN GROUP acquisition` | none | — | [legendary-lord-subtype-profile](../donors/legendary-lord-subtype-profile.md) — `CANDIDATE_REFERENCE` (subtypes are recruitable; how one enters the pool was not closed) | `UNKNOWN` | this member is chosen |
-| Unlocked or rewarded | becomes available after a condition and a mission or dilemma chain | `IN GROUP acquisition` | none for lords; building blocks: [true-recruitment-mission-objective](../records/true-recruitment-mission-objective.md), [forced-vassal-with-narrative-confirmation](../records/forced-vassal-with-narrative-confirmation.md) | — | [legendary-character-unlock-framework](../donors/legendary-character-unlock-framework.md) — `VERIFIED_REFERENCE` (one dilemma handler; the framework's entries are heroes) | `DONOR_ONLY` | this member is chosen |
-| Scripted spawn | appears through a direct script call | `IN GROUP acquisition` | none for lords — the verified spawn is a hero's | [unique-hero-foundation…](../records/unique-hero-foundation-and-map-actions.md) negative 4 (observed for a hero) | [legendary-character-unlock-framework](../donors/legendary-character-unlock-framework.md) — `VERIFIED_REFERENCE` (one dilemma handler) | `DONOR_ONLY` | this member is chosen |
+| Starting lord | leads a faction from turn one | `CONDITIONAL — if the design acquires the lord this way` | none | [faction-scoped-skill-node-substitution](../records/faction-scoped-skill-node-substitution.md) C; [raw-startpos-byte-override](../records/raw-startpos-byte-override.md) B | — (vanilla start positions were not inspected) | `UNKNOWN` | this route is chosen |
+| Recruitable legendary lord | appears among the faction's recruitable lords | `CONDITIONAL — if the design acquires the lord this way` | none | — | [legendary-lord-subtype-profile](../donors/legendary-lord-subtype-profile.md) — `CANDIDATE_REFERENCE` (subtypes are recruitable; how one enters the pool was not closed) | `UNKNOWN` | this route is chosen |
+| Unlocked or rewarded | becomes available after a condition and a mission or dilemma chain | `CONDITIONAL — if the design acquires the lord this way` | none for lords; building blocks: [true-recruitment-mission-objective](../records/true-recruitment-mission-objective.md), [forced-vassal-with-narrative-confirmation](../records/forced-vassal-with-narrative-confirmation.md) | — | [legendary-character-unlock-framework](../donors/legendary-character-unlock-framework.md) — `VERIFIED_REFERENCE` (one dilemma handler; the framework's entries are heroes) | `DONOR_ONLY` | this route is chosen |
+| Scripted spawn | appears through a direct script call | `CONDITIONAL — if the design acquires the lord this way` | none for lords — the verified spawn is a hero's | [unique-hero-foundation…](../records/unique-hero-foundation-and-map-actions.md) negative 4 (observed for a hero) | [legendary-character-unlock-framework](../donors/legendary-character-unlock-framework.md) — `VERIFIED_REFERENCE` (one dilemma handler) | `DONOR_ONLY` | this route is chosen |
 | Army leadership | the lord arrives with, or can raise and command, an army | `REQUIRED` | none | — | [legendary-character-unlock-framework](../donors/legendary-character-unlock-framework.md) — `VERIFIED_REFERENCE` (one handler: a general created with a force) | `DONOR_ONLY` | always, until an owner exists |
 | Campaign appearance | map model and art sets, fixed before the lord is created | `REQUIRED` | [unique-hero-foundation…](../records/unique-hero-foundation-and-map-actions.md) — identity fixed before creation, for heroes | — | — | `PARTIAL` | an appearance route the hero owner does not cover |
 | Card and porthole | the lord's own army-bar card and portrait | `REQUIRED` | [character-card-portrait-by-art-set](../records/character-card-portrait-by-art-set.md) | [same record](../records/character-card-portrait-by-art-set.md), negatives 1–5 | — | `COVERED` | a game update that changes the portrait format |
@@ -62,15 +69,15 @@ this Blueprint.
 - Identity, appearance and text must exist **before** the lord is created; they are not patched on
   afterwards (verified for heroes).
 - The skill system depends on identity (a node set is bound to a subtype) and on the acquisition
-  member chosen: a start-position lord resolved a different skill set from recruited ones.
-- Army leadership depends on the acquisition member chosen.
+  route chosen: a start-position lord resolved a different skill set from recruited ones.
+- Army leadership depends on the acquisition route chosen.
 - Battle representation is independent work that the campaign layers assume exists.
 
 ## Feature completeness criteria
 
 A tester observes, in the running game:
 
-1. the lord arrives through the chosen acquisition member, once;
+1. the lord arrives through each acquisition route the design chose, once;
 2. it leads an army on the campaign map and in battle, as its own unit;
 3. its name, title, appearance, card and portrait are its own;
 4. its skill tree opens, and skills can be learned as designed;
@@ -93,9 +100,11 @@ A battle unit, a subtype record, or a successful spawn call on its own is not co
 
 ## Important UNKNOWNs
 
-Coverage `UNKNOWN`: battle representation; faction availability; the starting and recruitable
-acquisition members; legendary-specific systems; AI use.
-Requirement unknown: whether the recruitment category matters for completeness.
+- Coverage `UNKNOWN`: battle representation; faction availability; the starting and recruitable
+  acquisition routes; legendary-specific systems; AI use.
+- Requirement unknown: whether the recruitment category matters for completeness.
+- Open relations and dimensions: whether the acquisition routes exclude each other or can combine
+  for one lord.
 
 ## What this Blueprint does not claim
 
@@ -104,6 +113,7 @@ Requirement unknown: whether the recruitment category matters for completeness.
 
 ## Sources
 
-Mechanism records and donor entries linked above; the [Unique Hero Blueprint](unique-hero.md) and the
-[Lord/Hero comparison](LORD_HERO_COMPOSITION_COMPARISON.md) (comparison, not authority); Total War Modding wiki *Tutorial:Custom Lords & Heroes* (tagged
-Unfinished, Outdated, Warhammer 2 — composition concerns only).
+Mechanism records and donor entries linked above; the [Unique Hero Blueprint](unique-hero.md) and
+the [Lord/Hero comparison](LORD_HERO_COMPOSITION_COMPARISON.md) (comparison, not authority); Total
+War Modding wiki *Tutorial:Custom Lords & Heroes* (tagged Unfinished, Outdated, Warhammer 2 —
+composition concerns only).

@@ -3,6 +3,7 @@
 > Composition knowledge, not an implementation recipe. Mechanism facts live in the linked records;
 > vanilla structure lives in the linked donor entries. How to read the matrix:
 > [README](README.md). Architecture: [`../../ARCHITECTURE_DIRECTION.md`](../../ARCHITECTURE_DIRECTION.md) §8.
+> Composition authority for a broad pooled-resource goal.
 
 ## Goal
 
@@ -10,11 +11,16 @@ A resource that exists in the intended campaign context, changes the way the des
 can be read correctly by whatever depends on it, and survives saving and loading — and, only when the
 goal asks for it, is shown to the player or consumed by other systems.
 
-**Not this Blueprint**: the campaign panel that might show the resource (see
+## Not this Blueprint
+
+The campaign panel that might show the resource (see
 [Campaign UI Panel](campaign-ui-panel.md)); battle resources such as Winds of Magic, except where a
 campaign resource converts into one.
 
-## Goal variants
+## Goal variants and dimensions
+
+Kind: **Internal** and **Player-facing** are mutually exclusive by their definitions; **With
+consumers** is independently applicable with either.
 
 | Variant | Meaning |
 |---|---|
@@ -22,18 +28,25 @@ campaign resource converts into one.
 | **Player-facing** | the player sees the value and understands why it changes |
 | **With consumers** | something spends it, costs it, or unlocks at thresholds of it; it may or may not also be shown |
 
-## Composition groups
+**Composition interpretation**: a resource with consumers reads the With consumers column. Its
+presentation rows carry the condition "if the player sees the resource", which is true for a
+resource that is also player-facing and false for an internal one. This reading follows from this
+Blueprint's own column definitions; it is not a general merge rule.
 
-| Group | Relation | Members | When it applies |
-|---|---|---|---|
-| `change_source` | `AT_LEAST_ONE_OF` | script-driven change · effect-driven change | every variant — the goal requires the resource to change |
-| `consumers` | `AT_LEAST_ONE_OF` | upkeep costs · recruitment costs · other costs · threshold unlocks · a character gated by the resource · mission objectives | the with-consumers variant only |
+## Composition relations
+
+| Group | Relation | Members | When it applies | Basis | Completion meaning |
+|---|---|---|---|---|---|
+| `change_source` | `AT_LEAST_ONE_OF` | script-driven change · effect-driven change | every variant | the goal's own definition: the resource changes the way the design says | every chosen source moves the resource as designed |
+| `consumers` | `AT_LEAST_ONE_OF` | upkeep costs · recruitment costs · other costs · threshold unlocks · a character gated by the resource · mission objectives | the with-consumers variant only | that variant's own definition: something spends, costs or unlocks | every chosen consumer behaves as designed |
+
+Neither group claims that any combination of its members was tested.
 
 ## Composition matrix
 
 Requirement columns: **Int** = internal, **PF** = player-facing, **WC** = with consumers.
 
-| Capability | Role | Int | PF | WC | Mechanism owner | Known negative routes | Donor reference (status) | Coverage | Discovery trigger |
+| Capability | Role in the complete feature | Requirement: Int | Requirement: PF | Requirement: WC | Mechanism authority | Known negative routes | Donor reference (status) | Coverage | Discovery trigger |
 |---|---|---|---|---|---|---|---|---|---|
 | **Core** | | | | | | | | | |
 | Definition | scope, bounds, income policy, whether factors persist, whether the AI ignores it | `REQUIRED` | `REQUIRED` | `REQUIRED` | none | — | [emp-progress-script-driven-resource](../donors/emp-progress-script-driven-resource.md) — `VERIFIED_REFERENCE` | `DONOR_ONLY` | always, until an owner exists |
@@ -66,8 +79,9 @@ Requirement columns: **Int** = internal, **PF** = player-facing, **WC** = with c
 
 ## Cross-capability dependencies
 
-- Consumers debit **factors**, not the resource directly — in current data a resource cost points at
-  a pooled-resource factor. Design factors before costs.
+- Consumers may debit **factors** rather than the resource directly — the one inspected resource
+  cost does so ([ogre-meat-unit-upkeep-cost](../donors/ogre-meat-unit-upkeep-cost.md), a mechanism
+  candidate). Design factors before costs.
 - A display of state owned elsewhere depends on the truth/view separation being in place.
 - Scope decides almost everything downstream: who has the resource, how it is read, how it resets.
 
@@ -99,10 +113,11 @@ One definition row, a pack that loads, or a number in a debug log is not complet
 
 ## Important UNKNOWNs
 
-Coverage `UNKNOWN`: effect-driven change; a plain HUD display; recruitment and other costs; a
-resource-gated character; mission objectives; feedback; AI handling; the other engine resource
-systems.
-Requirement unknown: whether the other engine resource systems matter for a given resource.
+- Coverage `UNKNOWN`: effect-driven change; a plain HUD display; recruitment and other costs; a
+  resource-gated character; mission objectives; feedback; AI handling; the other engine resource
+  systems.
+- Requirement unknown: whether the other engine resource systems matter for a given resource.
+- Open relations and dimensions: none.
 
 ## What this Blueprint does not claim
 

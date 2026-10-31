@@ -1,8 +1,8 @@
 # TWW3 agent workflow and mechanism knowledge — prototype
 
 A small, evidence-driven prototype: an agent workflow for Total War: WARHAMMER III modding, a set of
-bounded mechanism knowledge records, and capability maps that route goals to owners and say plainly
-where nothing is known.
+bounded mechanism knowledge records, and Composition Blueprints that decompose composite goals,
+route each capability to an owner and say plainly where nothing is known.
 
 ## What this prototype tests
 
@@ -40,17 +40,19 @@ workflow/shared/     rules both skills use: evidence and status, validation mode
                      knowledge closure, external evidence and donors
 schemas/             knowledge-record shape, reuse-decision record
 knowledge/           routing INDEX.md plus records/ (65 records), blueprints/ (composition
-                     for composite goals) and donors/ (vanilla reference entries)
-capability-maps/     routing-only maps: hero; campaign panel (precursor of its Blueprint)
+                     for composite goals, plus an authoring TEMPLATE.md) and donors/
+                     (vanilla reference entries)
+capability-maps/     legacy precursors of the hero and campaign-panel Blueprints; not used
+                     for routing
 provenance/          migration manifest
-PROTOTYPE_FINDINGS.md
+ARCHITECTURE_DIRECTION.md, PROTOTYPE_FINDINGS.md, BLUEPRINT_PROTOTYPE_FINDINGS.md
 ```
 
 ## What it is not
 
 - not a complete modding encyclopedia;
 - not a complete hero, building or unit recipe library — creating a hero end to end is **not**
-  covered, and the hero map says so;
+  covered, and the Unique Hero Blueprint says so;
 - not a bundled toolchain: no tool implementations are included, and no particular tool is required;
 - not a validator framework: agents must not create persistent feature-specific validators;
 - not a final public release.
@@ -61,7 +63,8 @@ PROTOTYPE_FINDINGS.md
   actually made.
 - Static evidence — source closure, schema conversion, structural diagnostics, packing, readback,
   generator self-checks, no crash — proves only itself.
-- Capability maps route; they own no authority. Knowledge records own it.
+- Blueprints own composition for the feature types they cover, and the capability maps are their
+  legacy precursors. Neither owns mechanism authority: knowledge records own it.
 - UNKNOWN is expected, explicit and preferable to a guess.
 - Every runtime claim names who produced the observation.
 - Evidence status (what was observed) and authority state (whether a record is still the active

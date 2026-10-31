@@ -12,13 +12,17 @@ The player can reach the panel from the intended entry, sees the intended conten
 controls where the design has any, and can close it — repeatedly, without leaving the UI in a wrong
 state.
 
-**Not this Blueprint**: changing what a *vanilla* panel shows
+## Not this Blueprint
+
+Changing what a *vanilla* panel shows
 ([native-panel-card-hiding-by-exact-component-id](../records/native-panel-card-hiding-by-exact-component-id.md));
 a number or milestone display of a resource with no panel of its own (see the
 [Pooled Resource](pooled-resource.md) Blueprint's presentation capabilities); campaign-select or
 other front-end screens.
 
-## Goal variants
+## Goal variants and dimensions
+
+Kind: **component-specific variants**.
 
 | Variant | What it is | Evidence |
 |---|---|---|
@@ -27,9 +31,17 @@ other front-end screens.
 
 Modal pop-ups, selection screens and list or card panels have no evidence here yet.
 
+**Composition interpretation**: the two variants are different components. A feature that has both
+a resource-bar widget and a standalone panel evaluates each component in its own column; the
+columns are not merged into one (prototype finding, 2026-10-31).
+
+## Composition relations
+
+None.
+
 ## Composition matrix
 
-| Capability | Role in the complete feature | Requirement: Standalone | Requirement: Widget | Mechanism owner | Known negative routes | Donor reference (status) | Coverage | Discovery trigger |
+| Capability | Role in the complete feature | Requirement: Standalone | Requirement: Widget | Mechanism authority | Known negative routes | Donor reference (status) | Coverage | Discovery trigger |
 |---|---|---|---|---|---|---|---|---|
 | Purpose and state ownership | what the panel shows or changes, and which system owns that state | `REQUIRED` | `REQUIRED` | none — the panel owner records content and meaning as target-specific | — | — | `UNKNOWN` | always, for a new panel's state |
 | Entry / invocation | how the player opens it | `REQUIRED` | — | [static-hud-entry…](../records/static-hud-entry-to-persistent-panel-lifecycle.md) A | [same record](../records/static-hud-entry-to-persistent-panel-lifecycle.md), negative 1–3 | [hud-management-round-buttons](../donors/hud-management-round-buttons.md) — `VERIFIED_REFERENCE` | `PARTIAL` — a static round-button entry in the management group only | any other entry: dynamic creation, another HUD region, a key, an event |
@@ -89,10 +101,11 @@ A built pack, no crash, a visible button or a created component is not completio
 
 ## Important UNKNOWNs
 
-Coverage `UNKNOWN`: a new panel's state ownership and interaction; overlap with native panels; state
-across save/load; engine panel registration.
-Requirement unknown: whether a resource-bar widget needs a lifecycle of its own; whether a panel
-needs engine registration.
+- Coverage `UNKNOWN`: a new panel's state ownership and interaction; overlap with native panels;
+  state across save/load; engine panel registration.
+- Requirement unknown: whether a resource-bar widget needs a lifecycle of its own; whether a panel
+  needs engine registration.
+- Open relations and dimensions: none.
 
 ## What this Blueprint does not claim
 

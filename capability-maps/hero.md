@@ -1,6 +1,7 @@
 # Capability map: campaign hero
 
-> Routing only. This capability map contains no mechanism authority.
+> Legacy routing view, kept for history; not used for routing. This capability map contains no
+> mechanism authority.
 
 > **Legacy precursor.** Composition authority for a unique hero is now the
 > [Unique Hero Blueprint](../knowledge/blueprints/unique-hero.md); route a composite hero goal there.

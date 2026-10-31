@@ -13,7 +13,7 @@ uniqueness mechanism. Each shared mechanism below has its own evidence.
 
 | Category | Meaning here |
 |---|---|
-| `SHARED_CONCERN_SHARED_MECHANISM` | both need it, and the owner's own applicability boundary covers both kinds of character |
+| `SHARED_CONCERN_SHARED_MECHANISM` | both need it, and the same canonical mechanism owner is applicable to both concerns within its stated applicability boundary |
 | `SHARED_CONCERN_DIFFERENT_MECHANISM` | both need it, but the owner, its applicability or the route differs, with evidence |
 | `LORD_SPECIFIC` | material only to the Lord Blueprint on current evidence |
 | `HERO_SPECIFIC` | material only to the Hero Blueprint on current evidence |
@@ -25,6 +25,12 @@ and those names show the agent type: hero sources for most character records, a 
 source for three. A shared mechanism here is therefore usually runtime-proven on **one** side only;
 using it on the other side is a new target with its own acceptance test.
 
+**What a shared mechanism does not mean.** `SHARED_CONCERN_SHARED_MECHANISM` says that one owner
+applies to both concerns within its stated boundary. It does **not** say that the evidence is
+equally strong for both, that the owner was runtime-verified on both lords and heroes, that the
+implementation target is the same, or that the owner applies to every lord or hero. The mechanism
+evidence itself is unchanged by this classification.
+
 ## Comparison
 
 | Composition concern | Unique Lord | Unique Hero | Concern relationship | Mechanism relationship | Evidence | Future abstraction candidate |
@@ -33,11 +39,11 @@ using it on the other side is a new target with its own acceptance test.
 | Campaign identity | `REQUIRED`, `DONOR_ONLY` | `REQUIRED`, `COVERED` | shared | `SHARED_CONCERN_DIFFERENT_MECHANISM` | hero: unique registration ([unique-hero-foundation…](../records/unique-hero-foundation-and-map-actions.md), two heroes); none of five inspected lords is registered; 1 of 128 `legendary_lords` subtypes is ([unique-agents-registry](../donors/unique-agents-registry.md), 9.0.4) | vocabulary only; the routes must stay separate |
 | Recruitment category | `REQUIREMENT_UNKNOWN`, `DONOR_ONLY` | not a row | Lord only | `LORD_SPECIFIC` | the inspected lords use `legendary_lords`; the 59 registered non-general unique heroes have none (9.0.4) | — |
 | Faction availability | `REQUIRED`, `UNKNOWN` | `REQUIRED`, `PARTIAL` | shared | `SHARED_CONCERN_DIFFERENT_MECHANISM` | hero: the owner's chain includes campaign-group registration, which unregistered lords cannot have; both sides carry per-faction permitted-subtype rows in vanilla (five lords: 3–12 rows; 61 of 63 unique agents) | `MECHANISM CANDIDATE` for the permitted-subtype rows |
-| Acquisition structure | `EXACTLY_ONE_OF(acquisition)`, four members | `AT_LEAST_ONE_OF(player_entry)`, four members over one creation function | shared | `SHARED_CONCERN_DIFFERENT_MECHANISM` | hero: one creation function behind every entry (owner), one character combines a primary unlock condition, an alternate mission, a dilemma grant and an AI path, with a starting owner that pre-empts them when human ([unlock framework](../donors/legendary-character-unlock-framework.md)); lord: the exclusivity is the Blueprint's own composition claim, not drawn from inspected lord data | `PATTERN CANDIDATE` — several entries over one guarded creation (hero evidence only) |
-| Starting presence | `IN GROUP`, `UNKNOWN` | `IN GROUP`, `DONOR_ONLY` | shared | `SHARED_CONCERN_DIFFERENT_MECHANISM` | hero: spawned at a new game for its starting owner (framework); lord: a start-position character resolved a different skill set ([faction-scoped-skill-node-substitution](../records/faction-scoped-skill-node-substitution.md) C); a start-position file route meets [raw-startpos-byte-override](../records/raw-startpos-byte-override.md) B on either side | the start-position negative is shared; the routes are not |
-| Unlock through a condition and a chain | `IN GROUP`, `DONOR_ONLY` | `IN GROUP`, `DONOR_ONLY` | shared | `SHARED_CONCERN_DIFFERENT_MECHANISM` | the chain building blocks are agent-neutral mission and dilemma owners; the delivery differs — unique spawn for 28 framework entries, a general created with a force in one lord handler | `PATTERN CANDIDATE` — staged acquisition (existing candidate 5) |
-| Scripted creation | `IN GROUP`, `DONOR_ONLY` | `REQUIRED`, `COVERED` | shared | `SHARED_CONCERN_DIFFERENT_MECHANISM` | hero: `cm:spawn_unique_agent`, runtime-verified; lord: `cm:create_force_with_general`, one vanilla handler, static | — |
-| Recruitment through the UI | `IN GROUP`, `UNKNOWN` | `IN GROUP`, `UNKNOWN` | shared | `UNKNOWN` | lord: subtypes flagged recruitable; hero: one registered agent flagged spawnable from the UI; neither route closed | — |
+| Acquisition structure | no relation established (OPEN); four conditional routes | `AT_LEAST_ONE_OF(player_entry)`, four members over one creation function | shared | `SHARED_CONCERN_DIFFERENT_MECHANISM` | hero: one creation function behind every entry (owner), one character combines a primary unlock condition, an alternate mission, a dilemma grant and an AI path, with a starting owner that pre-empts them when human ([unlock framework](../donors/legendary-character-unlock-framework.md)); lord: an earlier `EXACTLY_ONE_OF` had no lord evidence and was withdrawn on 2026-10-31; the relation is open, and the lord's creation call differs (row below) | `PATTERN CANDIDATE` — several entries over one guarded creation (hero evidence only) |
+| Starting presence | `CONDITIONAL`, `UNKNOWN` | `IN GROUP`, `DONOR_ONLY` | shared | `SHARED_CONCERN_DIFFERENT_MECHANISM` | hero: spawned at a new game for its starting owner (framework); lord: a start-position character resolved a different skill set ([faction-scoped-skill-node-substitution](../records/faction-scoped-skill-node-substitution.md) C); a start-position file route meets [raw-startpos-byte-override](../records/raw-startpos-byte-override.md) B on either side | the start-position negative is shared; the routes are not |
+| Unlock through a condition and a chain | `CONDITIONAL`, `DONOR_ONLY` | `IN GROUP`, `DONOR_ONLY` | shared | `SHARED_CONCERN_DIFFERENT_MECHANISM` | the chain building blocks are agent-neutral mission and dilemma owners; the delivery differs — unique spawn for 28 framework entries, a general created with a force in one lord handler | `PATTERN CANDIDATE` — staged acquisition (existing candidate 5) |
+| Scripted creation | `CONDITIONAL`, `DONOR_ONLY` | `REQUIRED`, `COVERED` | shared | `SHARED_CONCERN_DIFFERENT_MECHANISM` | hero: `cm:spawn_unique_agent`, runtime-verified; lord: `cm:create_force_with_general`, one vanilla handler, static | — |
+| Recruitment through the UI | `CONDITIONAL`, `UNKNOWN` | `IN GROUP`, `UNKNOWN` | shared | `UNKNOWN` | lord: subtypes flagged recruitable; hero: one registered agent flagged spawnable from the UI; neither route closed | — |
 | Duplicate prevention | a completeness criterion only, no row | `REQUIRED`, `PARTIAL` | shared | `SHARED_CONCERN_DIFFERENT_MECHANISM` | hero: a second spawn of the same unique key fails (owner negative 4), plus the framework's spawned flag; the registry route does not apply to the inspected lords | — |
 | Army leadership | `REQUIRED`, `DONOR_ONLY` | not a row | Lord only | `LORD_SPECIFIC` | one framework handler creates a lord with a force | — |
 | Movement and army embed | not a row | `REQUIRED`, `COVERED` | Hero only | `HERO_SPECIFIC` | [unique-hero-foundation…](../records/unique-hero-foundation-and-map-actions.md) A | — |
@@ -81,9 +87,9 @@ two — loc text and the paid-content gate — have no step that depends on the 
   `CONTRAST_REFERENCE` for lord identity. A shared "character identity" row would hide that.
 - **The unlock framework** is the main vanilla hero example and holds one lord handler. For lords
   it is bounded to that handler.
-- **Acquisition relations differ**: the hero's members combine, over one guarded creation function;
-  the lord's are declared exclusive. The lord's exclusivity is not drawn from inspected lord data,
-  so it is an open question, not a confirmed difference.
+- **Acquisition relations are not known to match**: the hero's members combine, over one guarded
+  creation function; the lord's relation is open, because the exclusivity once declared for it had
+  no lord evidence.
 - **Army relationship**: a lord leads an army; a hero embeds in one. Effects scoped to an embedded
   agent's parent army do not carry over to a lord.
 
@@ -101,8 +107,8 @@ two — loc text and the paid-content gate — have no step that depends on the 
   the acquisition relation, the node-set foundation, how the name is fixed, army scope, map actions,
   army leadership.
 - **Abstraction risks**: one shared identity row would erase the registry asymmetry; one
-  acquisition group would force either the hero's combinable members or the lord's exclusive ones on
-  the other; "shared mechanism" would read as runtime-proven on both sides when it is proven on one.
+  acquisition group would force the hero's evidenced relation onto lord routes whose relation is
+  open; "shared mechanism" would read as runtime-proven on both sides when it is proven on one.
 
 No shared core, character Blueprint, inheritance or schema fragment is created.
 

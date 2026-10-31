@@ -1,6 +1,7 @@
 # Capability map: campaign panel opened from a HUD entry
 
-> Routing only. This capability map contains no mechanism authority.
+> Legacy routing view, kept for history; not used for routing. This capability map contains no
+> mechanism authority.
 
 > **Legacy precursor.** Composition authority for a campaign panel is now the
 > [Campaign UI Panel Blueprint](../knowledge/blueprints/campaign-ui-panel.md); route a composite panel
