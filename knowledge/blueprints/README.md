@@ -6,8 +6,9 @@ version of that feature must consider, which parts are already covered by knowle
 structures are worth inspecting, and which parts are unknown. Only then does each capability go
 through the ordinary reuse or Discovery workflow.
 
-**Do not start here for a narrow mechanism goal** — "make this skill give the army an ability" names
-one mechanism. Go straight to its owner through the [knowledge index](../INDEX.md).
+**Do not start here for a narrow mechanism goal** — "make this skill give the army an ability" or
+"add this unit to a garrison" names one mechanism. Go straight to its owner through the
+[knowledge index](../INDEX.md).
 
 | Blueprint | Composite goal |
 |---|---|
@@ -15,6 +16,14 @@ one mechanism. Go straight to its owner through the [knowledge index](../INDEX.m
 | [unique-lord](unique-lord.md) | a named, unique legendary lord the player commands |
 | [pooled-resource](pooled-resource.md) | a campaign resource, optionally shown to the player and consumed by other systems |
 | [unique-hero](unique-hero.md) | a named, unique hero the player obtains, moves, embeds and uses for map actions |
+| [custom-unit](custom-unit.md) | a new land unit the player fields in battle and, when asked, obtains in campaign |
+| [building-chain](building-chain.md) | a new building the player constructs, upgrades and uses |
+| [technology-tree](technology-tree.md) | technologies the intended factions research, with their effects |
+| [mission](mission.md) | a campaign mission, alone or in a chain |
+| [character-skill-tree](character-skill-tree.md) | a new skill tree, or a changed branch of an existing one |
+| [battle-ability](battle-ability.md) | a new battle ability and the routes that put it on its carriers |
+| [special-recruitment-pool](special-recruitment-pool.md) | a faction's special recruitment button, panel and stock |
+| [playable-faction-start](playable-faction-start.md) | a faction the player can choose, and how its campaign opens |
 
 [LORD_HERO_COMPOSITION_COMPARISON](LORD_HERO_COMPOSITION_COMPARISON.md) compares the two character
 Blueprints. It is analysis, not a Blueprint.

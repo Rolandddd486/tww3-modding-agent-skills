@@ -9,8 +9,10 @@ not proof that a custom implementation will work.
 Every entry here was inspected on game **9.0.1.0** (Steam build 25546563), 2026-09-28, reading the
 installed data read-only with the `rpfm_cli` bundle labelled 4.7.109 (binary reports 4.7.4) and
 schema `5d841c5`. Three character entries were re-read on **9.0.4.0** (Steam build 25961564),
-2026-10-31, with the same tool and schema; each says which facts carry which version. Donor facts
-are version-sensitive; re-inspect current data before relying on one.
+2026-10-31, with the same tool and schema; each says which facts carry which version. The seven
+entries added for the 2026-10-31 Blueprints were inspected on **9.0.4.0** only, from the shipped
+database, loc, UI and script packs. Donor facts are version-sensitive; re-inspect current data before
+relying on one.
 Nothing vanilla is reproduced — only keys, column names, counts and structural relationships.
 
 ## Status is per use, not per donor
@@ -69,3 +71,10 @@ Only donors used by the Blueprints exist here. There is no donor taxonomy.
 | [legendary-lord-subtype-profile](legendary-lord-subtype-profile.md) | lord identity, recruitment category (verified); faction availability, recruitable route (candidate); hero identity (contrast) |
 | [legendary-character-unlock-framework](legendary-character-unlock-framework.md) | hero creation, availability, duplicate guard, entry routes, AI path, save/load, rank, items, paid content (verified); lord unlock, spawn, army leadership, name (verified — one handler) |
 | [unique-agents-registry](unique-agents-registry.md) | hero identity, availability, name (verified); hero UI recruitment (candidate); lord identity (contrast); resource-gated character (candidate) |
+| [daemonettes-unit-footprint](daemonettes-unit-footprint.md) | unit identity, entity, card, text, military eligibility, building recruitment, costs, recruitment lock, Custom Battle, paid content, intrinsic abilities (verified); AI use (candidate) |
+| [slaanesh-barracks-chain](slaanesh-barracks-chain.md) | chain, edges, browser, availability, slot, presentation, cost, tier requirement, recruitment, AI construction (verified); pooled-resource cost (candidate) |
+| [slaanesh-technology-tree](slaanesh-technology-tree.md) | tree scoping, tab visibility, links, cost, building gate, effects, icons (verified); script lock (candidate) |
+| [mission-data-and-mission-manager](mission-data-and-mission-manager.md) | definition, objective, script construction, scripted condition, reward, failure, wording, issuer (verified); save and load (candidate) |
+| [azazel-skill-node-set](azazel-skill-node-set.md) | node set, cells, links, rank gate, character and own-army effects, hidden skills (verified) |
+| [mercenary-pool-structure](mercenary-pool-structure.md) | pool data, registration, stock, rank restrictions, replenishment, unit acquisition (verified); panel text (candidate) |
+| [playable-faction-footprint](playable-faction-footprint.md) | faction identity, leader card, description and effects, paid content (verified); selectable (candidate) |

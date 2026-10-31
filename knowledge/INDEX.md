@@ -12,6 +12,23 @@ decomposes the goal by variant and routes each capability here or marks it unkno
   actions
 - [blueprints/pooled-resource.md](blueprints/pooled-resource.md) — a campaign resource, optionally
   shown to the player and consumed by other systems
+- [blueprints/custom-unit.md](blueprints/custom-unit.md) — a new land unit the player fields
+- [blueprints/building-chain.md](blueprints/building-chain.md) — a new building or building chain
+- [blueprints/technology-tree.md](blueprints/technology-tree.md) — new technologies or a technology
+  tree
+- [blueprints/mission.md](blueprints/mission.md) — a campaign mission or mission chain
+- [blueprints/character-skill-tree.md](blueprints/character-skill-tree.md) — a new skill tree, or a
+  changed branch of one
+- [blueprints/battle-ability.md](blueprints/battle-ability.md) — a new battle ability and how it
+  reaches its carriers
+- [blueprints/special-recruitment-pool.md](blueprints/special-recruitment-pool.md) — a faction's
+  special recruitment button, panel and stock
+- [blueprints/playable-faction-start.md](blueprints/playable-faction-start.md) — a faction the
+  player can choose, and its campaign start
+
+What the 65 records below can help build, feature by feature, is in
+[`../KNOWLEDGE_COVERAGE_MAP.md`](../KNOWLEDGE_COVERAGE_MAP.md); the gaps that matter most are in
+[`../KNOWLEDGE_GAPS.md`](../KNOWLEDGE_GAPS.md).
 
 Where no Blueprint exists, a capability map would route the goal. Both current maps,
 [hero](../capability-maps/hero.md) and [campaign panel](../capability-maps/campaign-panel.md), are

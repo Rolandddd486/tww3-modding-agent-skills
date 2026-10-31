@@ -39,20 +39,32 @@ workflow/skills/     two skills: validated-path reuse, mechanism discovery
 workflow/shared/     rules both skills use: evidence and status, validation model,
                      knowledge closure, external evidence and donors
 schemas/             knowledge-record shape, reuse-decision record
-knowledge/           routing INDEX.md plus records/ (65 records), blueprints/ (composition
+knowledge/           routing INDEX.md plus records/ (65 records), blueprints/ (12 Blueprints
                      for composite goals, plus an authoring TEMPLATE.md) and donors/
                      (vanilla reference entries)
 capability-maps/     legacy precursors of the hero and campaign-panel Blueprints; not used
                      for routing
 provenance/          migration manifest
-ARCHITECTURE_DIRECTION.md, PROTOTYPE_FINDINGS.md, BLUEPRINT_PROTOTYPE_FINDINGS.md
+KNOWLEDGE_COVERAGE_MAP.md   what each record helps build, feature by feature
+KNOWLEDGE_GAPS.md           the gameplay knowledge gaps that limit the most features
+ARCHITECTURE_DIRECTION.md, PROTOTYPE_FINDINGS.md, BLUEPRINT_PROTOTYPE_FINDINGS.md,
+KNOWLEDGE_COVERAGE_EXPANSION_FINDINGS.md
 ```
+
+## Feature coverage
+
+Twelve Composition Blueprints route broad goals: campaign UI panel, pooled resource, unique lord,
+unique hero, custom unit, building chain, technology tree, mission, character skill tree, battle
+ability, special recruitment pool and playable faction start. Each says which capabilities existing
+records cover, which only a vanilla donor shows, and which are unknown. None is complete. The largest
+gaps are listed in [`KNOWLEDGE_GAPS.md`](KNOWLEDGE_GAPS.md): a mod unit recruited from a building,
+what researching a technology does, building and skill stat effects, and making a faction selectable.
 
 ## What it is not
 
 - not a complete modding encyclopedia;
-- not a complete hero, building or unit recipe library — creating a hero end to end is **not**
-  covered, and the Unique Hero Blueprint says so;
+- not a complete hero, building or unit recipe library — no Blueprint is fully covered, and each
+  says where knowledge stops;
 - not a bundled toolchain: no tool implementations are included, and no particular tool is required;
 - not a validator framework: agents must not create persistent feature-specific validators;
 - not a final public release.
