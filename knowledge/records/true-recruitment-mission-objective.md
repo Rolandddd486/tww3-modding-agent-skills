@@ -56,7 +56,7 @@
 - Single-player campaign, one unit key per objective, a donor mission type that exists in the
   current game data.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Other mission types: a new type does not inherit this result and must be re-checked for option
   compatibility and objective semantics.

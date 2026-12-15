@@ -49,7 +49,7 @@
 
 - Two settlements in one start-position context, single-player.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Treating the region cap, the preallocated slot records or slot-template routing as proof of current
   capacity.

@@ -61,7 +61,7 @@
 - Single-player campaign, direct grants to the human player's faction, on an account entitled to
   everything covered.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - The non-entitled runtime path (component B).
 - AI-only content, passive references, art, voice or UI, and engine-granted items that carry their

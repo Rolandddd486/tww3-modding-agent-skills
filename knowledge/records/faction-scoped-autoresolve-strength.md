@@ -51,7 +51,7 @@
 
 - One faction, single-player, new campaign.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - A measured ratio, per-unit or foreign-faction exclusions tested one by one, or old-save behaviour.
 - New consumers or other scopes.

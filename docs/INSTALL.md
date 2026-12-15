@@ -56,6 +56,7 @@ What it writes, all inside the project:
 | `AGENTS.md` | a marked `tww3-kit` block; the rest of the file is untouched | block replaced | block removed |
 | `CLAUDE.md` | if there is none: a new one that only imports `@AGENTS.md`. If one exists without that import: the same block as `AGENTS.md`. If it already imports `AGENTS.md`: nothing | block replaced | block removed (a file left empty is deleted) |
 | `tww3-knowledge/INDEX.md`, `PROJECT.md`, `records/` | your project's own knowledge and profile | never touched | kept |
+| `tww3-project.json`, `source/` | the builder's settings (pack name from the folder name; game folder and RPFM schema found if present) and your mod's source folder | never touched | kept |
 
 Why `CLAUDE.md` gets an import rather than a copy: recent Claude Code versions read `AGENTS.md`
 only when there is no `CLAUDE.md`, and older ones do not read it at all. A `CLAUDE.md` that imports

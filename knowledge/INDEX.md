@@ -1,12 +1,24 @@
 # Knowledge index
 
-Routing only: no mechanism content. Authority lives in the record.
+Where to look for anything this kit knows. A mod project that uses the kit keeps its own records in
+the same format, indexed in `tww3-knowledge/INDEX.md`: read that index too.
 
-A mod project that uses this kit may keep its own records in the same format, with their own index —
-by default `tww3-knowledge/INDEX.md` at the project root. Read that index as well as this one.
+**One kind of thing — the general routes.** Start at a [pattern](patterns/README.md):
 
-**A composite feature goal starts at a [Composition Blueprint](blueprints/README.md)**, which
-decomposes the goal by variant and routes each capability here or marks it unknown:
+- [new-object-from-vanilla](patterns/new-object-from-vanilla.md) — any new unit, building,
+  technology, skill, ability, item, trait, mission or character
+- [effect-delivery](patterns/effect-delivery.md) — any effect from a building, technology, skill,
+  trait, item or bundle
+- [unit-payload-delivery](patterns/unit-payload-delivery.md) — any ability, attribute, on-hit state or
+  stat given to units
+- [node-trees](patterns/node-trees.md) — skill trees and technology trees
+- [campaign-script-lifecycle](patterns/campaign-script-lifecycle.md) — campaign scripts
+- [battle-script-routines](patterns/battle-script-routines.md) — battle scripts
+
+A new payload, unit, building, carrier or value for a pattern is a parameter, not an unknown.
+
+**A whole feature** starts at its [Composition Blueprint](blueprints/README.md), which lists the parts
+a complete version needs and routes each one to a pattern, a record, a vanilla donor or "unknown":
 
 - [blueprints/campaign-ui-panel.md](blueprints/campaign-ui-panel.md) — a campaign panel the player
   opens, reads, uses and closes
@@ -37,11 +49,8 @@ Where no Blueprint exists, a capability map would route the goal. Both current m
 [hero](../capability-maps/hero.md) and [campaign panel](../capability-maps/campaign-panel.md), are
 precursors of their Blueprints and are not maintained.
 
-**Giving units an ability, an attribute, an on-hit state or a stat through an effect** — whatever the
-payload — starts at the [unit payload delivery pattern](patterns/unit-payload-delivery.md). It says which
-records prove which route, and which parts of a proven route you may change: the payload, the unit set,
-the carrier. [Patterns](patterns/README.md) generalize across records; they hold no mechanism facts of
-their own.
+**The records below** are where each route was proven, with its failures. Open one for the detail of
+a step.
 
 **A narrow request whose capability is already explicit goes straight to its record below**, without
 opening a Blueprint. A goal about one concern of a Blueprint feature that itself spans several

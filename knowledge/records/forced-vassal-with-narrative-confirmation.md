@@ -64,7 +64,7 @@
 
 - One faction pair in single-player; the target is alive when drained.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Several masters, forced peace, revival, or territory transfer.
 - Other faction pairs without their own check of cross-race diplomacy, war cleanup and the destroyed

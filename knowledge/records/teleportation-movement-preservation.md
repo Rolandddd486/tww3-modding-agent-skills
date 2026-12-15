@@ -63,7 +63,7 @@
 
 - One character, one network, single-player.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Full replenishment, other networks, generic teleport systems, and every case in component C.
 

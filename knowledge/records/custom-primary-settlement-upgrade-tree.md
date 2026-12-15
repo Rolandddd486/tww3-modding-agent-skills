@@ -45,7 +45,7 @@
 
 - One faction's settlements in the source project's start-position context, single-player.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Other cultures, alternate primary lines, or native start-position assignment.
 - Save/load of the tree binding.

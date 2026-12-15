@@ -64,7 +64,7 @@
 
 - New single-player campaigns only; old saves without the enabling flag skip.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Multiplayer, wrong-enemy or loss gameplay, save/reload no-repeat and treasury delta (component C).
 - The other client language for the ordering (component B).

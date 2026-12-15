@@ -73,7 +73,7 @@
   were generated.
 - The hierarchy path is part of the applicability condition and is patch-sensitive.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Any lifecycle claim beyond the first observed open (component B is pending).
 - Inferring DLC ownership or entitlement from a card's absence.

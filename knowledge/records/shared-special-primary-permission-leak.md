@@ -48,7 +48,7 @@
 
 - Two special-settlement families in one start-position context.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Deleting leaked units region by region.
 

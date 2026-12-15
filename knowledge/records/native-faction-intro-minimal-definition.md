@@ -56,7 +56,7 @@
 
 - Local single-player, one campaign, one faction, one installed unlocker.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Other factions or campaigns, a different unlocker, camera ownership, multiplayer, or any added
   presentation.

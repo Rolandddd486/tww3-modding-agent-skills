@@ -47,7 +47,7 @@ permissions, AI and presentation.
 
 - The leader, its loading screens, videos and front-end group.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Assuming that setting a `playable` value in data makes a faction selectable: nothing here tests it,
   and the start-position owner shows that a re-encoded start position crashed

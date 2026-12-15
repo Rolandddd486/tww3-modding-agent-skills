@@ -65,7 +65,7 @@ not isolated one by one.
 
 - Single-player campaign, one character's army, one attribute behind one health condition.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Unit-set filtered delivery, numerical stat effects, multi-phase abilities, enemy auras, and
   non-health condition flags.

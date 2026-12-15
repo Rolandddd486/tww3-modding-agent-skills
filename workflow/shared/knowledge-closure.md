@@ -86,7 +86,7 @@ an evidence downgrade, and neither means the mechanism was disproven.
 
 When updating a record, preserve: observed outcome, causal edges actually proven, which edges are
 runtime-supported versus static-supported, compensation or workarounds, unproven ownership or
-lifecycle, mandatory companions, applicability boundary, explicitly not-authorized conclusions, and
+lifecycle, mandatory companions, applicability boundary, what the evidence does not show, and
 the acceptance test a new target must pass.
 
 Never widen a boundary because the mechanism "should" generalize, and never convert static evidence

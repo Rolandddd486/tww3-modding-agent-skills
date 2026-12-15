@@ -64,7 +64,7 @@
 
 - Single-player campaign HUD; one badge, one button, one resource.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - New button lifecycles, arbitrary donor templates, gameplay resource grants, or the untested
   lifecycle matrices in component B.

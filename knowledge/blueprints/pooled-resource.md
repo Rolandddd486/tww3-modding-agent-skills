@@ -74,7 +74,6 @@ Requirement columns: **Int** = internal, **PF** = player-facing, **WC** = with c
 | A character gated by the resource | a unique character tied to the resource | — | — | `IN GROUP consumers` | none | — | [unique-agents-registry](../donors/unique-agents-registry.md) — `CANDIDATE_REFERENCE` (one junction; what it does was not examined) | `UNKNOWN` | this member is chosen |
 | Mission objectives | a mission counts the resource | — | — | `IN GROUP consumers` | none | — | — (wiki excerpt only) | `UNKNOWN` | this member is chosen |
 | **Other** | | | | | | | | | |
-| AI handling | whether and how AI factions value it | `CONDITIONAL — if AI factions have the resource` | `CONDITIONAL — if AI factions have the resource` | `CONDITIONAL — if AI factions have the resource` | none | — | — | `UNKNOWN` | this condition holds |
 | Other engine resource systems | constraints, conditions, distributions, scaled effects, transfers | `REQUIREMENT_UNKNOWN` | `REQUIREMENT_UNKNOWN` | `REQUIREMENT_UNKNOWN` | none | — | — (current data has these tables; roles not inspected) | `UNKNOWN` | the design touches any of them |
 
 ## Cross-capability dependencies
@@ -114,7 +113,7 @@ One definition row, a pack that loads, or a number in a debug log is not complet
 ## Important UNKNOWNs
 
 - Coverage `UNKNOWN`: effect-driven change; a plain HUD display; recruitment and other costs; a
-  resource-gated character; mission objectives; feedback; AI handling; the other engine resource
+  resource-gated character; mission objectives; feedback; the other engine resource
   systems.
 - Requirement unknown: whether the other engine resource systems matter for a given resource.
 - Open relations and dimensions: none.

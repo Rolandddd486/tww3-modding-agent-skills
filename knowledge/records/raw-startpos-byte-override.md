@@ -55,7 +55,7 @@
 
 - One payload, one path, one load order, single-player new campaigns.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Editing start-position values, any re-encoding, compression or semantic patch.
 - Using a raw-override pass as evidence that custom references inside a start position work: the raw

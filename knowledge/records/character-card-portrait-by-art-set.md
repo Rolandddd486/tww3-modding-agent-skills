@@ -58,7 +58,7 @@ instance — was taken from the donor structure and never isolated.
 - Character campaign cards and portholes for one verified character, on the binary format version
   recorded above.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Regiment unit cards, 3D variants, the skill panel or the entity foundation.
 - Any other portrait-settings format version: a game update that changes it invalidates the route.

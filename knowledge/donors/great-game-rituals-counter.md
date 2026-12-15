@@ -37,7 +37,7 @@ It is the vanilla form of "show a number on the button that opens the feature".
 
 - The ritual query, category and event the label listens to; the feature's own button.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Reusing the ritual context or events for a different resource without rebinding.
 

@@ -170,23 +170,22 @@ def remove_block(path, dry_run):
 
 
 def agent_block(kit, knowledge):
-    return f"""## Total War: WARHAMMER III modding workflow (tww3-kit)
+    return f"""## Total War: WARHAMMER III modding (tww3-kit)
 
-This project uses the TWW3 modding kit in `{kit}/`.
+This project uses the TWW3 modding kit in `{kit}/`. The user asks for what they want in game terms;
+you build it.
 
-- For non-trivial TWW3 mechanic work, read and follow
-  `{kit}/workflow/skills/twwh3-validated-path-reuse/SKILL.md` before editing. Escalate to
-  `{kit}/workflow/skills/twwh3-mechanism-discovery/SKILL.md` only for an unresolved causal edge,
-  conflicting evidence or unexplained runtime behaviour.
-- A broad feature goal (a unit, building, technology tree, mission, skill tree, battle ability,
-  recruitment pool, playable faction, lord, hero, panel or pooled resource) starts at its Composition
-  Blueprint: `{kit}/knowledge/blueprints/README.md`. A narrow goal goes straight to its owner record
-  through `{kit}/knowledge/INDEX.md`.
-- This project's own knowledge is in `{knowledge}/`: read `{knowledge}/INDEX.md` as well as the kit's
-  index, and write new or updated records there, never inside `{kit}/`.
-- Paths, tools, naming rules and who tests in game: `{knowledge}/PROJECT.md`.
-- Behaviour is accepted only from an observation in the running game, naming who made it. Builds,
-  diagnostics and "no crash" prove only themselves."""
+- For any WH3 modding request, follow `{kit}/workflow/skills/twwh3-validated-path-reuse/SKILL.md`:
+  set up the project once, route the wish, build it with the kit's routes, build the pack with
+  `python {kit}/tools/build_pack.py --project .`, and give the user a short in-game test.
+- A whole feature starts at its Blueprint (`{kit}/knowledge/blueprints/README.md`); one kind of thing
+  (an effect, something given to units, a tree, a script) at its pattern
+  (`{kit}/knowledge/patterns/README.md`). New values of a covered route are parameters, not unknowns.
+- A project with no mod yet: `{kit}/docs/FIRST_MOD.md`.
+- This project's own knowledge and rules: `{knowledge}/INDEX.md` and `{knowledge}/PROJECT.md`; builder
+  settings: `tww3-project.json`. Write new knowledge there, never inside `{kit}/`.
+- Only the user's in-game test proves a feature works. Never invent table, column or API names, never
+  edit vanilla rows, never download other authors' mods."""
 
 
 # --- project templates --------------------------------------------------------------------------
@@ -220,6 +219,7 @@ never overwrites it.
 |---|---|
 | Mod name and pack file | unknown |
 | Prefix for new keys | unknown |
+| Languages the mod ships | unknown |
 | Numeric id range for new rows | unknown |
 | Game version you test on | unknown |
 | Game `data` folder | unknown |
@@ -241,6 +241,27 @@ never overwrites it.
 
 
 # --- project install ----------------------------------------------------------------------------
+
+def builder_settings(project):
+    """Starting settings for tools/build_pack.py, with whatever can be found on this machine."""
+    name = re.sub(r'[^a-z0-9_]+', '_', project.name.lower()).strip('_') or 'my_mod'
+    settings = {'pack_name': name, 'source_dir': 'source', 'rpfm_cli': '', 'schema': '', 'game_data': '',
+                'deps_cache': ''}
+    schema = Path(os.environ.get('APPDATA', '')) / 'FrodoWazEre' / 'rpfm' / 'config' / 'schemas' / 'schema_wh3.ron'
+    if os.environ.get('APPDATA') and schema.is_file():
+        settings['schema'] = schema.as_posix()
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('tww3_build_pack', str(KIT_ROOT / 'tools' / 'build_pack.py'))
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        data = module.find_game_data()
+        if data:
+            settings['game_data'] = data.as_posix()
+    except Exception:
+        pass
+    return settings
+
 
 def kit_commit():
     try:
@@ -330,6 +351,8 @@ def verify_project(L, skills, expect_agent_files, expect_knowledge):
         for f in ('INDEX.md', 'PROJECT.md'):
             if not (L['knowledge'] / f).is_file():
                 problems.append(f'project knowledge file missing: {L["knowledge"] / f}')
+        if not (L['project'] / 'tww3-project.json').is_file():
+            problems.append(f'builder settings missing: {L["project"] / "tww3-project.json"}')
         problems += [f'project knowledge link: {x}' for x in broken_links(L['knowledge'])]
     return problems
 
@@ -376,7 +399,15 @@ def install_project(args):
             if not f.exists():
                 write_text(f, text, dry)
 
-    # 4. instruction blocks: AGENTS.md (Codex, other agents, and Claude Code when there is no
+    # 4. builder settings and the source folder: created once, never overwritten
+    if not args.no_project_knowledge:
+        conf = L['project'] / 'tww3-project.json'
+        if not conf.exists():
+            write_text(conf, json.dumps(builder_settings(L['project']), indent=2, ensure_ascii=False) + '\n', dry)
+        if not (L['project'] / 'source').exists():
+            write_text(L['project'] / 'source' / '.gitkeep', '', dry)
+
+    # 5. instruction blocks: AGENTS.md (Codex, other agents, and Claude Code when there is no
     #    CLAUDE.md), and CLAUDE.md for Claude Code (see claude_md_plan)
     if not args.no_agent_files:
         body = agent_block(L['kit_rel'], L['knowledge_rel'])
@@ -398,6 +429,7 @@ def install_project(args):
     say(f'  Claude Code skills: {", ".join(n for n, _ in skills)} in {L["skills"]}')
     if not args.no_project_knowledge:
         say(f'  project knowledge:  {L["knowledge"]} (fill in PROJECT.md)')
+        say(f'  builder settings:   {L["project"] / "tww3-project.json"} (set rpfm_cli; see docs/FIRST_MOD.md)')
     if not args.no_agent_files:
         say('  agent instructions: a tww3-kit block in AGENTS.md; CLAUDE.md imports it or carries the block')
     say('Next: open the project in your agent and describe a modding goal (see docs/USING.md in the kit).')

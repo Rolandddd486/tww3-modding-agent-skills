@@ -42,7 +42,7 @@
 
 - One character on a shared subtype's node set, single-player.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Assuming the skill alone makes a character immortal, or that the scripted call alone displays
   anything.

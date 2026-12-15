@@ -62,7 +62,6 @@ None.
 | **Panel content** | | | | | | | |
 | Hiding inherited entries | inherited cards do not show, the mod's cards do | `CONDITIONAL — if the faction inherits entries it must not show` | [native-panel-card-hiding…](../records/native-panel-card-hiding-by-exact-component-id.md) A, C | [same record](../records/native-panel-card-hiding-by-exact-component-id.md) negatives 1–5 | — | `PARTIAL` — the first panel open; later lifecycle pending | close and reopen, refresh, save and load |
 | Paid content | paid units are offered only to owners | `CONDITIONAL — if entries come from paid content` | [paid-content-entitlement-gate](../records/paid-content-entitlement-gate.md) A | [same record](../records/paid-content-entitlement-gate.md) negatives 1, 2 | — | `PARTIAL` — the entitled path | the refusal path |
-| AI use | AI factions recruit from the pool | `CONDITIONAL — if AI factions use it` | none | — | — | `UNKNOWN` | this condition holds |
 
 **Community guidance, for composition only.** CA's WH3 episodic-scripting documentation (C3 in
 Sources) gives the full argument list of the singular registration call. It also says the plural call
@@ -108,13 +107,11 @@ Not completion on its own: pool rows that load, a visible card, or a stock numbe
 
 ## Important UNKNOWNs
 
-- Coverage `UNKNOWN`: removing an entry; AI use.
-- Central `PARTIAL` gaps: the pool before its first entry, and its save and load; hiding beyond the
-  first panel open.
-- Requirement unknown: none found.
-- Open relations and dimensions: why vanilla pools exist for vanilla factions while data rows alone
-  gave a mod faction none — the panel-hiding owner records a start-position-dependent pool state, and
-  this was not isolated.
+Only what could stop the feature working is listed.
+
+- Removing an entry: no route is known. A zero stock still shows the card
+  ([pool](../records/faction-mercenary-pool-entry-registration-and-stock.md) C).
+- The pool before its first entry, across save and load, is still pending.
 
 ## What this Blueprint does not claim
 

@@ -46,7 +46,7 @@
 
 - Two regions in one start-position context, while owned by the faction.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Suppressing recruitment by editing vanilla grants.
 

@@ -52,7 +52,7 @@
 
 - Single-player battle, one army, one contact phase, the characters unit set.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Other phases, unit sets, scopes or lifecycles.
 - Any claim about a mod-authored **ability** wrapper pair: this record's junction table is the

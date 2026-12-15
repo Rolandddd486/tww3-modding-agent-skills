@@ -59,7 +59,7 @@
 - One faction's own armies, measured on remote (out-of-province) armies.
 - Increasing counts 0 → 1 → 2 only.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Decreasing counts through demolition or region loss, save/load reconciliation, or stacking with
   other effect sources (component B).

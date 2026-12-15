@@ -83,7 +83,7 @@ the mod.
 - The agent must be embedded in the army under test.
 - Verified on two agents, one per branch, by battle observation.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Numerical stat effects, army abilities, auras, scripted bundles, faction-wide effects, a different
   unit set, a mod-authored wrapper pair, or any other scope — each is a material delta.

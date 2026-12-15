@@ -107,7 +107,7 @@
 - One faction's own special recruitment pool, seeded with positive stock, in single-player.
 - Cross-culture units worked, but each unit's permissions were confirmed individually.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Province pools, raise-dead style features, or other recruitment sources.
 - Claiming the button appears before any award (component D is pending).

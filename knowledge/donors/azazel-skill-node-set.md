@@ -54,7 +54,7 @@ types, rank gates and effect scopes — so an agent does not reduce "make a skil
 
 - The lord's own skills, lines and effect values.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Copying the tree as a base for a new character without the owners' load and save rules
   ([character-skill-table-db-load-closure](../records/character-skill-table-db-load-closure.md)).

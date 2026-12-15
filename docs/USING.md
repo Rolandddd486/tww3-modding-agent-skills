@@ -1,101 +1,52 @@
 # Using the TWW3 Modding Kit
 
-## The loop
+## How a wish becomes a mod
 
 | Step | Who | What happens |
 |---|---|---|
-| 1. Goal | you | describe what the player should see |
-| 2. Route | agent | a broad goal opens its [Composition Blueprint](../knowledge/blueprints/README.md); a narrow one goes to its record in the [index](../knowledge/INDEX.md) |
-| 3. Reuse | agent | proven mechanisms are reused with every part they need, within their stated limits |
-| 4. Donors | agent | vanilla examples are inspected for parts that only a donor covers |
-| 5. Discovery | agent | real unknowns are researched first: current game data, guides, then a small probe if needed |
-| 6. Build | agent | the smallest change that keeps everything proven, written into your mod project |
-| 7. Checks | agent | your pack tool's structural diagnostics; a review of exactly what changed |
-| 8. Test | **you** | run the game and report what you saw |
-| 9. Closure | agent | what was learned is written to `tww3-knowledge/`, including what failed |
-
-The agent reports two separate results:
-
-- **mechanism match**: whether a proven mechanism applies;
-- **target acceptance**: whether *your* version passed in game.
-
-"Exact, runtime pending" means the route is proven, but your target still needs your test.
+| 1. Wish | you | say what you want in game terms |
+| 2. Route | agent | a whole feature opens its [Blueprint](../knowledge/blueprints/README.md); one kind of thing opens its [pattern](../knowledge/patterns/README.md) |
+| 3. Build | agent | writes the tables, text and scripts into `source/`, copying the game's own structures |
+| 4. Pack | agent | `tools/build_pack.py` builds the pack, checks it and runs diagnostics |
+| 5. Test | **you** | play, and report what you saw |
+| 6. Learn | agent | anything new and reusable goes into your project's `tww3-knowledge/` |
 
 ## Things to ask
 
-**Broad goals** start at a Blueprint:
+- "Make a unit like Daemonettes but tougher, recruitable from my barracks."
+- "Add a three-level building that gives my armies more armour."
+- "Add a technology tab with four technologies that cut upkeep and speed up recruitment."
+- "Give my lord's army 渐亡毒 attacks through one of his skills."
+- "Give my hero a passive that makes his army regenerate in battle."
+- "Make a mission chain that ends with a hero joining me."
+- "My new technology flashes and disappears — fix it."
 
-- "Create a custom unit for my faction, recruitable from its barracks."
-- "Make a three-level building chain that gives my armies more armour."
-- "Add a technology tree tab for my faction."
-- "Build a mission chain that ends with a hero joining me."
-- "Give my faction a renown-style recruitment pool."
-- "Make this faction playable."
+The agent asks only what it cannot decide, such as which faction or which lord. For everything else
+it picks a sensible default and tells you which one.
 
-Expect a first answer that lists the feature's parts and marks each one:
+## Your test
 
-- **COVERED**: a record proves it;
-- **PARTIAL**: proven only for some forms;
-- **DONOR_ONLY**: only a vanilla example exists;
-- **UNKNOWN**: nothing is known yet.
+The agent tells you how to reach the feature and what should and should not happen. Report what you
+saw, step by step, including what did not happen. Add the game version and any other mods that were
+enabled.
 
-It then proposes what to investigate first. A good answer names the gap ("no record covers
-recruitment from a mod building") rather than guessing an implementation.
+"It works" is enough when it works. When it does not, the detail lets the agent find the cause,
+rather than guessing.
 
-**Narrow goals** go straight to one record:
+## Where things are kept
 
-- "Add this unit to a settlement garrison."
-- "Give the army of this hero frenzy through a hidden skill."
-- "Give my hero's army Slow Death (渐亡毒) attacks instead." This is the same route with a different
-  payload: the agent should follow the
-  [unit payload delivery pattern](../knowledge/patterns/unit-payload-delivery.md), not start from
-  scratch.
-- "My custom technology nodes flash and disappear — why?"
+- `source/` — your mod, the only thing that goes into the pack.
+- `tww3-knowledge/PROJECT.md` — your mod's facts and rules: prefix, id range, where the game is, and
+  whether the agent may copy the pack into the game.
+- `tww3-project.json` — the builder's settings.
+- `tww3-knowledge/records/` — what this project learned, in the same format as the kit's records.
+  Anything useful to everyone can go back into the kit: [CONTRIBUTING.md](../CONTRIBUTING.md).
+- `tww3-kit/` — the kit itself. An update replaces it, so never edit it.
 
-**Diagnosing** a failure: describe exactly what happened in game. After the first unexplained
-failure, the agent stops guessing. It names what the failure disproved and investigates that edge
-instead of trying variants.
+## What the agent will not do
 
-## Reading a Blueprint
-
-Each row of a Blueprint's matrix is one part of the feature and carries two independent judgements:
-
-- **Requirement**: is this part needed for *your* goal? `REQUIRED`, `CONDITIONAL — <when>`,
-  `OPTIONAL`, or a member of a group such as "at least one way to obtain the unit".
-- **Coverage**: is it already known how to build it? COVERED, PARTIAL, DONOR_ONLY or UNKNOWN, as
-  defined above.
-
-A `REQUIRED` + `UNKNOWN` row is the most useful one: the feature needs it and nobody knows how yet,
-so that is where research starts. The full reading guide is
-[knowledge/blueprints/README.md](../knowledge/blueprints/README.md).
-
-## Your in-game tests
-
-When the agent asks you to test, it says what to look for. Report:
-
-- what you saw, step by step, including anything that did not happen;
-- the game version, and any other mods that were enabled;
-- screenshots or log lines if you have them.
-
-"It works" is not a test report. "The unit appears in the barracks at level 2, recruits, and fights
-with its own ability" is. The agent never treats your silence or a new request as a pass. A failure
-is useful too: it becomes negative knowledge, so nobody repeats it.
-
-## Where knowledge goes
-
-- The kit's library is read-only from your project's point of view; an update replaces it.
-- Your project's findings go into `tww3-knowledge/records/`, listed in `tww3-knowledge/INDEX.md`, in
-  the same [format](../schemas/knowledge-record.md). The agent writes them after each meaningful
-  result, and only for knowledge another person could reuse or get wrong.
-- If a finding would help everyone, it can be contributed back to the kit:
-  [CONTRIBUTING.md](../CONTRIBUTING.md).
-
-## What the kit will not do
-
-- Claim a behaviour works without an in-game observation.
-- Invent tables, keys, events, UI paths or engine behaviour. It says "unknown" and investigates.
-- Copy another author's mod or the game's own files into your project, or download mods for you.
-- Create persistent feature-specific validators. Structural checks belong to your pack tool;
-  behaviour belongs to the game.
-- Launch the game, or build and deploy packs on its own. It does those only with the tools and
-  permissions you give it in `PROJECT.md`.
+- Say something works before you have seen it work.
+- Invent table, column, key, event or UI names.
+- Edit the game's files or vanilla rows, or name a table file `data__`.
+- Download or copy other people's mods.
+- Create checker scripts for single features. The game and RPFM's diagnostics are the checks.

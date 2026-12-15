@@ -45,7 +45,7 @@
 
 - One named starting character that exists in the campaign start data, in single-player.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Traits acquired through gameplay events rather than a scripted grant.
 - Any claim about characters whose identity cannot be pinned to a persistent family-member CQI.

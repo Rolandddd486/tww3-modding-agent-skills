@@ -58,7 +58,7 @@
 
 - One building line, single-player; measured on remote armies and different unit types.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Stage, technology or skill delivery of the same stat (component B and beyond).
 - Damaged or ruined building behaviour, and stacking across several buildings.

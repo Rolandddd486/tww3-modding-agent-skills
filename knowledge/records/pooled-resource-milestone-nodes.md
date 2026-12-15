@@ -52,7 +52,7 @@
 
 - Single-player campaign top bar, one faction anchor, one 0–100 resource with five milestones.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Scales other than 0–100: the position expression is derived from that scale and was not retested.
 - A different UI host or context path.

@@ -70,7 +70,7 @@ Everything here is static. The underlying parent-army delivery mechanism has its
 
 - Static structure only, in the source project's data at one point in time.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Any claim that a tooltip, icon frame or ability classification renders correctly. Nothing here was
   observed in game.

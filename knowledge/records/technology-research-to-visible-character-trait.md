@@ -76,7 +76,7 @@
 - Player-faction characters of the listed subtypes, in single-player. A character spawned later gets
   the trait at the next reconcile.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - AI factions, multiplayer, and traits that must later be removed again.
 - Treating this as a general replacement for skill-carried effects: it replaced hidden carrier skills

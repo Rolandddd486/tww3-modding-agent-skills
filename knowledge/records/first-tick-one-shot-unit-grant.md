@@ -42,7 +42,7 @@
 
 - Single-player campaign start, a faction that already has a character and army at turn one.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Cross-culture units, factions with no existing character, or delivery into a recruitment pool
   instead of an army — each was left for separate investigation.

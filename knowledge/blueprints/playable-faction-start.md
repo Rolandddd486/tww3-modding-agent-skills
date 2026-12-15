@@ -67,7 +67,6 @@ None.
 | Other or third-party campaigns | the faction's campaign-bound content works under another campaign key | `CONDITIONAL — if the faction must work in another campaign` | `CONDITIONAL — same` | [two-node-teleportation-route](../records/two-node-teleportation-route.md) B — campaign-bound rows, the model's campaign key | [same record](../records/two-node-teleportation-route.md) negatives 3, 4 | — | `PARTIAL` — one feature's campaign-bound rows | any other campaign-bound content |
 | Diplomacy at the start | starting relations behave as designed | `OPTIONAL` | `OPTIONAL` | [pre-contact-diplomatic-attitude-observability](../records/pre-contact-diplomatic-attitude-observability.md) A | [same record](../records/pre-contact-diplomatic-attitude-observability.md) negative 1; [ai-stance-promotion…](../records/ai-stance-promotion-does-not-recruit-allies.md) negative 1 | — | `PARTIAL` — reading attitude; one rejected support route | setting starting relations |
 | AI personality | the AI runs the faction when the player does not | — | `REQUIREMENT_UNKNOWN` | none | — | — | `UNKNOWN` | a new faction key's AI setup |
-| Multiplayer | the faction works in a multiplayer campaign | `CONDITIONAL — if multiplayer is in scope` | `CONDITIONAL — same` | none | — | — | `UNKNOWN` | this condition holds |
 
 **Community guidance, for composition only.** The following are source claims, not mechanism
 authority:

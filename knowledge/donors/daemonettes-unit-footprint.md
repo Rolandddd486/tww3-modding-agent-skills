@@ -41,7 +41,10 @@ unit touches before deciding which ones its own goal needs.
 - `land_units` names the man entity, primary melee weapon, armour, category and class, and the short
   and long description text keys.
 - `unit_variants.unit_card` equals the key; images with that name exist under `ui/units/icons/`,
-  `ui/units/infopics/`, `ui/units/minspec_portholes/` and the daemonic progression icon folder.
+  `ui/units/infopics/` and the daemonic progression icon folder. The image under
+  `ui/units/minspec_portholes/` is named after the **main unit key**, not the card: the vanilla
+  summoned Daemonettes reuse this card but ship their own porthole under their own key, and RPFM
+  diagnostics expect `ui/units/minspec_portholes/<unit>.png`.
 - English loc carries `land_units_onscreen_name_<key>` and `land_units_concealed_name_<key>`.
 - `units_to_groupings_military_permissions`: seven military groups — the culture's own, the daemon
   culture's, and several characters' and factions' groups.
@@ -70,7 +73,7 @@ unit touches before deciding which ones its own goal needs.
 - The daemon-prince, character and faction military groups, the rebellion and set-piece rows, and
   the culture's own building levels.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Treating the 41 surfaces as a recipe. Most are optional for a new unit, and which ones a goal needs
   is the Blueprint's question.

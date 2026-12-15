@@ -60,7 +60,7 @@
 
 - One HUD element's script-set tooltip, single-player.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Mixed font sizes in a script tooltip: no route here achieved them.
 - The literal-text repair as a pass (component D).

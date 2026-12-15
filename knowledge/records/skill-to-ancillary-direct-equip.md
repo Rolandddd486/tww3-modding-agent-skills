@@ -86,7 +86,7 @@
 
 - Personal character items only, in single-player, for characters acquiring the skill anew.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Banners, followers, mounts, faction resources, traits, technologies and set effects. These may use
   the same junction table but are separate terminal systems.

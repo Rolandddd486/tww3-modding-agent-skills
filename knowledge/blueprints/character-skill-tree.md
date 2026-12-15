@@ -49,8 +49,8 @@ None.
 | Prerequisite links | a node stays locked until its parents are learned | `CONDITIONAL — if nodes are gated` | `CONDITIONAL — same` | [skill-node-prerequisite-links](../records/skill-node-prerequisite-links.md) B | [same record](../records/skill-node-prerequisite-links.md) A | [azazel-skill-node-set](../donors/azazel-skill-node-set.md) — `VERIFIED_REFERENCE` | `COVERED` — later-tier rows and any-N parents | other link types or topologies |
 | Rank gate | a skill opens at a character rank | `CONDITIONAL — if a skill opens at a rank` | `CONDITIONAL — same` | [lord-mount-on-custom-subtype](../records/lord-mount-on-custom-subtype.md) A — the level-details rank is the enforced gate | [same record](../records/lord-mount-on-custom-subtype.md) negative 3 | [azazel-skill-node-set](../donors/azazel-skill-node-set.md) — `VERIFIED_REFERENCE` | `PARTIAL` — rank-gated mount skills learned by a reconcile | ordinary rank-gated skills bought with points |
 | **What skills do** | | | | | | | | |
-| Effects on the character | the skill changes the character | `REQUIRED` | `REQUIRED` | [character-ability-clone…](../records/character-ability-clone-vortex-and-summon.md) — an enable effect at the character's own scope | — | [azazel-skill-node-set](../donors/azazel-skill-node-set.md) — `VERIFIED_REFERENCE` | `PARTIAL` — enabling an ability | stat and other character effects have no owner |
-| Effects on a lord's own army | a lord's skill changes the army he leads | `CONDITIONAL — if a lord's skill affects his army` | `CONDITIONAL — same` | none | — | [azazel-skill-node-set](../donors/azazel-skill-node-set.md) — `VERIFIED_REFERENCE` | `DONOR_ONLY` | no owner covers a lord's own-army effect |
+| Effects on the character | the skill changes the character | `REQUIRED` | `REQUIRED` | [effect-delivery](../patterns/effect-delivery.md); [clone](../records/character-ability-clone-vortex-and-summon.md) for abilities | — | [azazel-skill-node-set](../donors/azazel-skill-node-set.md) — `VERIFIED_REFERENCE` | `COVERED` — the released mod ships it (1,376 rows at the character's own scope) | — |
+| Effects on a lord's own army | a lord's skill changes the army he leads | `CONDITIONAL — if a lord's skill affects his army` | `CONDITIONAL — same` | [effect-delivery](../patterns/effect-delivery.md) at `general_to_force_own`; [unit-payload-delivery](../patterns/unit-payload-delivery.md) for abilities and states | — | [azazel-skill-node-set](../donors/azazel-skill-node-set.md) — `VERIFIED_REFERENCE` | `COVERED` — the released mod ships it (147 rows at `general_to_force_own`) | — |
 | Effects on a hero's parent army | a hero's skill changes the army the hero joins | `CONDITIONAL — if a hero's skill affects its army` | `CONDITIONAL — same` | [agent-skill-to-parent-army…](../records/agent-skill-to-parent-army-ability-or-attribute.md) A, B | [same record](../records/agent-skill-to-parent-army-ability-or-attribute.md) negatives 1, 2 | — | `PARTIAL` — one ability branch and one attribute branch | other effects or consumers |
 | Faction-level effects | a skill changes a faction value | `CONDITIONAL — if a skill changes faction values` | `CONDITIONAL — same` | [skill-seduction-budget-and-capacity](../records/skill-seduction-budget-and-capacity.md) A | [same record](../records/skill-seduction-budget-and-capacity.md) negative 1 | — | `PARTIAL` — seduction budget and capacity | other faction values |
 | Item-granting skills | a skill gives and equips an item | `CONDITIONAL — if a skill gives an item` | `CONDITIONAL — same` | [item-skill-display-grant…](../records/item-skill-display-grant-and-tooltip-layers.md) A, D; [skill-to-ancillary-direct-equip](../records/skill-to-ancillary-direct-equip.md) A, D | [item owner](../records/item-skill-display-grant-and-tooltip-layers.md) negatives 1–5; [equip owner](../records/skill-to-ancillary-direct-equip.md) negatives 1–4 | — | `PARTIAL` — personal items, with an unisolated equip confound | characters who already own the skill; banners for other agent types |
@@ -64,7 +64,6 @@ None.
 | Icons and text | each skill shows its icon, name and description | `REQUIRED` | `REQUIRED` | [skill-and-technology-presentation-candidate](../records/skill-and-technology-presentation-candidate.md) (static only); [mod-loc-precedence…](../records/mod-loc-precedence-and-language-neutral-text.md) | [presentation owner](../records/skill-and-technology-presentation-candidate.md) negative 2 | — | `PARTIAL` — static findings and text resolution | how skill icons and text actually render |
 | Immortality shown and enforced | the character is immortal and the panel shows it | `OPTIONAL` | `OPTIONAL` | [character-immortality-ui…](../records/character-immortality-ui-and-authority-layers.md) A | [same record](../records/character-immortality-ui-and-authority-layers.md) negative 1 | — | `COVERED` | — |
 | **AI** | | | | | | | | |
-| AI skill choices | AI characters spend points in the tree sensibly | `CONDITIONAL — if AI characters use the tree` | `CONDITIONAL — same` | none | — | — | `UNKNOWN` | this condition holds |
 
 **Other payloads.** The rows above are proven for particular abilities, attributes and states. To
 give units a different one through the same routes, follow the
@@ -126,12 +125,10 @@ Not completion on its own: a clean static check or readback, a tooltip line, or 
 
 ## Important UNKNOWNs
 
-- Coverage `UNKNOWN`: AI skill choices.
-- Central `PARTIAL` gaps: a tree built from empty; stat effects on the character; a lord's own-army
-  effects (donor-only); rendering of icons and text.
-- Requirement unknown: none found.
-- Open relations and dimensions: whether a WH3 faction leader's node set must come from the start
-  data (a WH2 guide claim; the owners cover a start-position character by same-cell gating only).
+Only what could stop the feature working is listed.
+
+- None beyond "Common incomplete-implementation traps". A tree built from scratch follows
+  [node-trees](../patterns/node-trees.md) and copies a vanilla tree's shape.
 
 ## What this Blueprint does not claim
 

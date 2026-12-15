@@ -58,7 +58,6 @@ not listed.
 | Items and mounts | the lord's items and mount | `OPTIONAL` | [lord-mount-on-custom-subtype](../records/lord-mount-on-custom-subtype.md), [item-skill-display-grant-and-tooltip-layers](../records/item-skill-display-grant-and-tooltip-layers.md), [skill-to-ancillary-direct-equip](../records/skill-to-ancillary-direct-equip.md) | [lord-mount-on-custom-subtype](../records/lord-mount-on-custom-subtype.md) negative 1; [item-skill-display…](../records/item-skill-display-grant-and-tooltip-layers.md) negatives | — | `COVERED` | an item class none of them covers |
 | Abilities and army effects | abilities and effects the lord brings to battle | `OPTIONAL` | [character-ability-clone-vortex-and-summon](../records/character-ability-clone-vortex-and-summon.md), [technology-carrier-skill-conditional-army-attribute](../records/technology-carrier-skill-conditional-army-attribute.md); [agent-skill-to-parent-army-ability-or-attribute](../records/agent-skill-to-parent-army-ability-or-attribute.md) covers an agent embedded in the army, not the army's own lord | — | — | `PARTIAL` — an army effect from the lord's own scope is not covered | an army effect from the lord's own scope, or a consumer none of them covers |
 | Paid-content dependency | the lord builds on paid content | `CONDITIONAL — if the lord builds on paid content` | [paid-content-entitlement-gate](../records/paid-content-entitlement-gate.md) | [same record](../records/paid-content-entitlement-gate.md) negatives | — | `PARTIAL` — the refusal path is static only | a non-owning player must be handled |
-| AI use of the lord | AI factions acquiring and using it sensibly | `CONDITIONAL — if AI factions can acquire the lord` | none | — | — | `UNKNOWN` | this condition holds |
 
 Campaign-map actions are a hero concern
 ([unique-hero-foundation…](../records/unique-hero-foundation-and-map-actions.md)) and are not part of
@@ -101,7 +100,7 @@ A battle unit, a subtype record, or a successful spawn call on its own is not co
 ## Important UNKNOWNs
 
 - Coverage `UNKNOWN`: battle representation; faction availability; the starting and recruitable
-  acquisition routes; legendary-specific systems; AI use.
+  acquisition routes; legendary-specific systems.
 - Requirement unknown: whether the recruitment category matters for completeness.
 - Open relations and dimensions: whether the acquisition routes exclude each other or can combine
   for one lord.

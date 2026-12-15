@@ -47,7 +47,7 @@
 
 - An ordinary secondary slot in one faction's existing settlements, single-player.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Custom primaries, special, resource or port slots, other cultures or start-position templates.
 - Calling the building set the only construction permission: it is shown here only as the browser

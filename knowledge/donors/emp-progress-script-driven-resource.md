@@ -45,7 +45,7 @@ chain is small enough to read completely.
 
 - Its factor names, thresholds and rewards.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Concluding that effect hooks are never needed: this donor simply has none.
 

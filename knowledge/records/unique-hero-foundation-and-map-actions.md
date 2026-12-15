@@ -68,7 +68,7 @@
 
 - Single-player campaign; two verified heroes, each built on a close vanilla hero archetype.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - A complete hero: portraits, items, arbitrary skill effects, a complete from-scratch tree, battle
   assets, and the wound/recovery lifecycle are all outside this record.

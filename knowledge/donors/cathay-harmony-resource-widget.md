@@ -45,7 +45,7 @@ from faction resources.
 - Its faction-province scope and per-province reset; Cathay's own resource and effect names; layout
   callbacks the wiki guide notes are poorly understood.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Treating a successful port as a working resource — the wiki guide says the result still needs
   script and database work.

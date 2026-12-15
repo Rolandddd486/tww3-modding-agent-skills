@@ -53,7 +53,7 @@
 
 - One character, single-player, one replaced ability.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - A matching learn-time tooltip: the tooltip still reflects the original skill key.
 - Removing abilities that are not delivered through an effect that `disable` can override.

@@ -26,7 +26,6 @@ Kind: **independently applicable dimensions**, each written as the condition on 
 | Activation kind | player-cast, passive with a condition, a toggle, or fired by script | independently applicable | activation rows below |
 | Delivery | who carries the ability and how it reaches them | independently applicable | the `delivery` relation |
 | Replaces an ability | the new ability replaces one players already have | independently applicable | [replacing-a-visible-skills-ability…](../records/replacing-a-visible-skills-ability-save-safely.md) |
-| AI use | AI armies cast it | independently applicable | none |
 
 **Composition interpretation**: each condition is evaluated on its own and the rows it makes
 required add up. How delivery routes combine is stated by `delivery` below.
@@ -64,8 +63,6 @@ No combination of members is claimed to have been tested together.
 | Name and description | the player reads what the ability is | `REQUIRED` | [mod-loc-precedence…](../records/mod-loc-precedence-and-language-neutral-text.md) | — | — | `PARTIAL` — text resolution only | which text keys an ability needs |
 | **Context** | | | | | | | |
 | Removing the ability it replaces | the old ability is gone | `CONDITIONAL — if the ability replaces one` | [replacing-a-visible-skills-ability…](../records/replacing-a-visible-skills-ability-save-safely.md) B — a disable effect; [unit-set-ability-swap-by-effect](../records/unit-set-ability-swap-by-effect.md) A — a unit's built-in passive, from a bundle on an army | — | — | `COVERED` — abilities delivered through an effect, and a built-in passive replaced for a set-piece army | a built-in ability replaced in another context, such as a campaign army or a skill |
-| AI use and autoresolve | AI armies use it, and autoresolve counts it | `CONDITIONAL — if AI should use it` | none | — | — | `UNKNOWN` | this condition holds |
-| Visual effect scale | what the player sees matches the area | `OPTIONAL` | none — [character-ability-clone…](../records/character-ability-clone-vortex-and-summon.md) excludes visual scaling | — | — | `UNKNOWN` | this capability is chosen |
 
 **Other payloads.** The rows above are proven for particular abilities, attributes and states. To
 give units a different one through the same routes, follow the
@@ -122,11 +119,11 @@ Not completion on its own: an ability row, a tooltip line, or a visible button.
 
 ## Important UNKNOWNs
 
-- Coverage `UNKNOWN`: AI use and autoresolve; visual effect scale.
-- Central `PARTIAL` gaps: ability kinds beyond a cloned explosion and summon (projectiles,
-  bombardments, lore spells); delivery from an item in battle; icon and text rendering.
-- Requirement unknown: none found.
-- Open relations and dimensions: combinations of delivery members are not claimed as tested.
+Only what could stop the feature working is listed.
+
+- Ability kinds with no cloned precedent in this kit, such as projectile spells and bombardments:
+  copy a vanilla ability of that kind. Guide G5 says a projectile spell on a unit with no casting
+  animation casts nothing.
 
 ## What this Blueprint does not claim
 

@@ -62,7 +62,7 @@
 
 - Local single-player, one faction, the stock presentation for that faction's race.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - A private selector, different artwork registration, a blank image, multiplayer, or altered event
   ownership: each is a material delta, and component B does not say which one fails.

@@ -40,7 +40,7 @@ Only the end result was observed; the two effect edges were not tested separatel
 
 - Factions that have the seduction mechanic, single-player, one verified skill.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Stacking from several characters, other faction resources, army-local seduction, or effect
   semantics after a later game update.

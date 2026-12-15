@@ -58,7 +58,7 @@
 
 - One faction's technology panel, single-player.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Technology effects, costs, research gates or completion listeners: visibility and layout only.
 - The pixel offset and added links (component C).

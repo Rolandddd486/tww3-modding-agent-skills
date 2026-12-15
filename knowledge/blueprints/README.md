@@ -110,10 +110,10 @@ whether the capability is required.
 
 | Value | Meaning |
 |---|---|
-| `COVERED` | a mechanism owner covers the capability as this Blueprint states it (a new target still needs its own acceptance test) |
-| `PARTIAL` | a mechanism owner covers some forms, targets or variants; the Discovery trigger names what is not covered |
-| `DONOR_ONLY` | no mechanism owner, but at least one donor is a `VERIFIED_REFERENCE` for this capability |
-| `UNKNOWN` | no mechanism owner and no verified donor; a `CANDIDATE_REFERENCE` alone does not lift a row out of `UNKNOWN` |
+| `COVERED` | a record or an established [pattern](../patterns/README.md) covers it, or the released mod the kit comes from ships the route. Build it; a new target still needs its in-game test |
+| `PARTIAL` | a record or pattern covers some forms; for the rest, copy a vanilla object that does it |
+| `DONOR_ONLY` | no record or pattern, but a vanilla donor shows the structure: copy it ([new-object-from-vanilla](../patterns/new-object-from-vanilla.md)) |
+| `UNKNOWN` | nothing in the kit covers it: find a vanilla object that does it, or use the discovery skill for that part |
 
 Requirement and coverage are independent: `REQUIRED` with `UNKNOWN` coverage, and
 `REQUIREMENT_UNKNOWN` with `DONOR_ONLY` coverage, are both legitimate. `REQUIRED` with `UNKNOWN` is

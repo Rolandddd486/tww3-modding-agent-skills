@@ -78,7 +78,7 @@
 
 - Single-player battle, the human player's own army, one character, fixed targets at activation time.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Allied AI armies, and units arriving after activation — expected not to inherit the buff, but not
   tested.

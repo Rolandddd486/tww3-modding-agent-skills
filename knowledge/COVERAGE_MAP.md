@@ -22,8 +22,8 @@
 
 - 66 of 66 records inventoried. 64 are cited by at least one Blueprint, 57 by at least one
   of the eight Blueprints added on 2026-10-31.
-- The [unit payload delivery pattern](patterns/unit-payload-delivery.md) generalizes ten of these
-  records: it tells an agent how to give units any ability, attribute, on-hit state or stat.
+- Six [patterns](patterns/README.md) turn these records into general routes: new objects, effects from
+  any carrier, payloads for units, skill and technology trees, campaign scripts and battle scripts.
 - Two records are cited by no Blueprint: `teleportation-movement-preservation`, a narrow standalone
   mechanism, and `pack-tool-service-resource-pressure`, a retired environment workaround. Both stay
   reachable through the [knowledge index](INDEX.md).

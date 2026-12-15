@@ -60,7 +60,7 @@ one place, without the extra shapes of primaries, landmarks or ports.
 
 - The culture's own sets and availability ids, and its pooled resource.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Treating membership in these exact sets as what a new chain needs; the owners say which layers
   were proven for a mod chain.

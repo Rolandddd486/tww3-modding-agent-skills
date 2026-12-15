@@ -99,7 +99,7 @@ Banner items (a different terminal)
 
 - Single-player campaign, personal items and banners of the tested characters.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - The unseen-scope display repair (component C) and the wizard banner registration (component F),
   both static only.

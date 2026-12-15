@@ -63,7 +63,7 @@
 
 - One unit type in one culture, single-player battle.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Stacking of the same phase on several carriers (component B).
 - Culture-filtered delivery for other unit and culture pairs.

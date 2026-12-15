@@ -36,7 +36,7 @@ home of exactly that kind of entry.
 - Each vanilla button's own identity and click routing; what goes wrong when they are reused is owned
   by the mechanism authority above.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Reusing a vanilla button's identity or click routing.
 - Assuming a vanilla button opens its panel through script a mod can copy (see

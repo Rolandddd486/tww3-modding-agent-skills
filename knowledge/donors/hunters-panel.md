@@ -35,7 +35,7 @@ is a current vanilla layout of that archetype.
 
 - Its open/close ownership, if the engine owns it; its bindings to its faction's data.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Treating the name pairing as proof that the button opens this panel.
 - Treating engine panel registration as available to mods.

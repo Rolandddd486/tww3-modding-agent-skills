@@ -55,7 +55,7 @@ an agent should read in vanilla before building one.
 
 - The renown pools' unit lists, rank restrictions and the factions bound to them.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Treating the data rows as what creates a mod faction's pool: the owner's negative 1 shows they did
   not.

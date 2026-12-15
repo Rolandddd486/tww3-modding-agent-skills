@@ -45,11 +45,11 @@ None.
 | Nodes visible on a tab | the technologies appear and stay | `REQUIRED` | [technology-node-tab-junction-visibility](../records/technology-node-tab-junction-visibility.md) A | [same record](../records/technology-node-tab-junction-visibility.md) negative 1 | [slaanesh-technology-tree](../donors/slaanesh-technology-tree.md) — `VERIFIED_REFERENCE` | `COVERED` | — |
 | Layout | rows, columns and groups read as designed | `REQUIRED` | [technology-node-tab-junction-visibility](../records/technology-node-tab-junction-visibility.md) B | [same record](../records/technology-node-tab-junction-visibility.md) negative 2 | — | `COVERED` — axes and a compact group; the pixel offset is static only | a uniform pixel offset or extra parent links (component C) |
 | Own tab | the tree has its own selectable tab | `CONDITIONAL — if the tree gets its own tab` | [technology-node-tab-junction-visibility](../records/technology-node-tab-junction-visibility.md) A | — | — | `COVERED` | — |
-| Prerequisite links | a technology opens only after earlier ones | `CONDITIONAL — if a technology needs earlier ones` | none | — | [slaanesh-technology-tree](../donors/slaanesh-technology-tree.md) — `VERIFIED_REFERENCE` | `DONOR_ONLY` | no owner covers technology prerequisites |
-| Research cost and time | research takes the intended effort | `REQUIRED` | none | — | [slaanesh-technology-tree](../donors/slaanesh-technology-tree.md) — `VERIFIED_REFERENCE` | `DONOR_ONLY` | no owner covers research cost |
-| Research gated by a building, a technology or script | research opens only when a condition holds | `CONDITIONAL — if research is gated` | none | — | [slaanesh-technology-tree](../donors/slaanesh-technology-tree.md) — `VERIFIED_REFERENCE` (building gate), `CANDIDATE_REFERENCE` (script lock) | `DONOR_ONLY` — the building gate | a script or technology gate |
+| Prerequisite links | a technology opens only after earlier ones | `CONDITIONAL — if a technology needs earlier ones` | [node-trees](../patterns/node-trees.md) | — | [slaanesh-technology-tree](../donors/slaanesh-technology-tree.md) — `VERIFIED_REFERENCE` | `COVERED` — the released mod ships it | — |
+| Research cost and time | research takes the intended effort | `REQUIRED` | [node-trees](../patterns/node-trees.md) | — | [slaanesh-technology-tree](../donors/slaanesh-technology-tree.md) — `VERIFIED_REFERENCE` | `COVERED` — the released mod ships it | — |
+| Research gated by a building, a technology or script | research opens only when a condition holds | `CONDITIONAL — if research is gated` | [node-trees](../patterns/node-trees.md) — `technology_required_building_levels_junctions` | — | [slaanesh-technology-tree](../donors/slaanesh-technology-tree.md) — `VERIFIED_REFERENCE` (building gate), `CANDIDATE_REFERENCE` (script lock) | `COVERED` — the building gate; the released mod ships it | a script lock: copy a vanilla script-locked technology |
 | **What research delivers** | | | | | | | |
-| Faction-wide effects | the technology's bonuses apply | `CONDITIONAL — if the technology gives faction effects` | none | [technology-node-tab-junction-visibility](../records/technology-node-tab-junction-visibility.md) negative 3 | [slaanesh-technology-tree](../donors/slaanesh-technology-tree.md) — `VERIFIED_REFERENCE` | `DONOR_ONLY` | no owner verifies that a mod technology's effects apply |
+| Faction-wide effects | the technology's bonuses apply | `CONDITIONAL — if the technology gives faction effects` | [effect-delivery](../patterns/effect-delivery.md) | [technology-node-tab-junction-visibility](../records/technology-node-tab-junction-visibility.md) negative 3 | [slaanesh-technology-tree](../donors/slaanesh-technology-tree.md) — `VERIFIED_REFERENCE` | `COVERED` — the released mod ships it (110 technology effect rows, mostly at `faction_to_force_own_unseen`) | — |
 | A trait for a named character | research gives one character a visible trait | `CONDITIONAL — if the technology gives a character a trait` | [technology-research-to-visible-character-trait](../records/technology-research-to-visible-character-trait.md) A | [same record](../records/technology-research-to-visible-character-trait.md) negative 1 | — | `COVERED` — the trait's own-character effects; its army-scoped branch is static only | army-scoped trait effects (component B) |
 | An attribute or ability for an army | research gives one character's army a battle payload | `CONDITIONAL — if the technology gives an army a battle payload` | [technology-carrier-skill-conditional-army-attribute](../records/technology-carrier-skill-conditional-army-attribute.md) A; [army-characters-contact-phase…](../records/army-characters-contact-phase-via-unit-set-wrapper.md) A | [carrier owner](../records/technology-carrier-skill-conditional-army-attribute.md) negative 1 | — | `PARTIAL` — one army, one attribute behind one health condition; one contact phase | other payloads; the character leaving, changing hands or being wounded |
 | Research as a script trigger | research starts something in script | `CONDITIONAL — if research must start something else` | [technology-research-to-visible-character-trait](../records/technology-research-to-visible-character-trait.md) — reconcile on completion and on load; [carrier owner](../records/technology-carrier-skill-conditional-army-attribute.md) — research check | [technology-node-tab-junction-visibility](../records/technology-node-tab-junction-visibility.md) negative 3 | — | `PARTIAL` — the two owners' reconcile shapes | any other consumer |
@@ -58,7 +58,6 @@ None.
 | Icons and text | each technology shows its icon, name and description | `REQUIRED` | [skill-and-technology-presentation-candidate](../records/skill-and-technology-presentation-candidate.md) (static only); [mod-loc-precedence…](../records/mod-loc-precedence-and-language-neutral-text.md) | [presentation owner](../records/skill-and-technology-presentation-candidate.md) negative 1 | [slaanesh-technology-tree](../donors/slaanesh-technology-tree.md) — `VERIFIED_REFERENCE` | `PARTIAL` — static findings and text resolution | how a technology's icon and text actually render |
 | The payload shown in the tooltip | the tooltip says what research gives | `CONDITIONAL — if the payload must show in the tooltip` | [technology-research-to-visible-character-trait](../records/technology-research-to-visible-character-trait.md) A — a display-only effect line | — | — | `PARTIAL` — for a trait payload | any other payload |
 | **Campaign context** | | | | | | | |
-| AI research | AI factions research it | `CONDITIONAL — if AI factions research it` | none | — | — | `UNKNOWN` | this condition holds |
 | Changing a released technology | existing saves keep working | `CONDITIONAL — if players may already have researched it` | [technology-research-to-visible-character-trait](../records/technology-research-to-visible-character-trait.md) — its migration rule | [same record](../records/technology-research-to-visible-character-trait.md) negative 2 | — | `PARTIAL` — moving a payload from carrier skills to a trait | other changes to a released technology |
 
 **Other payloads.** The rows above are proven for particular abilities, attributes and states. To
@@ -112,12 +111,10 @@ Not completion on its own: a visible, researchable technology; a tooltip line; r
 
 ## Important UNKNOWNs
 
-- Coverage `UNKNOWN`: an item granted on research; AI research.
-- Central `PARTIAL` gaps: faction-wide effects, prerequisites and research cost have no owner
-  (donor-only); presentation is static only.
-- Requirement unknown: none found.
-- Open relations and dimensions: whether adding nodes to a shared culture tree reaches every faction
-  of that culture — the donor tree is culture-keyed, and the owner covers one faction's panel only.
+Only what could stop the feature working is listed.
+
+- An item granted on research: a community report says such an item showed in the UI but never reached
+  the item pool. Grant it by script instead, or test it first.
 
 ## What this Blueprint does not claim
 

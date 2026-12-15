@@ -50,19 +50,19 @@ isolated.
 
 ## 5. Parameterizable dimensions
 
-Only what the evidence actually allows to vary — typically keys, target objects, values, text, or an
-explicitly interchangeable donor dimension. A field that looks like a parameter is not one until the
-evidence says so.
+What may change while the route stays the same — typically keys, target objects, values, text. The
+[patterns](../knowledge/patterns/README.md) widen this for whole families of records: a payload,
+carrier or unit a pattern lists as a parameter is one, here too.
 
 ## 6. Applicability boundary
 
-Verified context: target type, scope and context dependencies, DLC/tool/third-party context where
-material, save/load assumptions where material, single-player versus multiplayer.
+Where the route was observed: target type, scope, context. This is where it was proven, not a fence.
+Reusing the route for another target is ordinary work: build it and have it tested in game.
 
-## 7. Explicitly not authorized
+## 7. Not shown by this evidence (does not block reuse)
 
-The conclusions this record does **not** support. This is the main guard against over-generalization,
-and it is written from the source evidence, not from imagination.
+What this record's evidence does not cover, so that nobody claims it as proven. It is information, not
+a prohibition: only the negative knowledge below lists what is known to break.
 
 ## 8. Negative knowledge
 

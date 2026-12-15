@@ -66,7 +66,7 @@ tooltips:
 - **Observed with a third-party campaign-select overhaul active**, which owns the front-end leader row
   and the campaign-select layout.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Generalizing the result to an unmodified game front end: the dependency below was never removed
   during testing.

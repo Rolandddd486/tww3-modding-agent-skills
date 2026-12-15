@@ -64,7 +64,7 @@ Structural diagnostics cover reference-level problems. Neither is load acceptanc
 - Mod-added or mod-changed character-skill tables for a campaign character.
 - One verified repair on one build.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Any downstream claim: effects, scopes, abilities, item delivery, UI or battle behaviour.
 - Attributing the crash to duplicate node-set membership alone: the duplicate was introduced in the

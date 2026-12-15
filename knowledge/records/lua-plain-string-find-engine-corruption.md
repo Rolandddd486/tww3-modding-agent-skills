@@ -77,7 +77,7 @@
 - Observed in one project's battle scripts. The avoidance rule is stated broadly because the game's
   own scripts avoid the same call, but only this project's observations are evidence.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Any claim about *why* the engine behaves this way, or about which Lua version or binding is
   responsible.

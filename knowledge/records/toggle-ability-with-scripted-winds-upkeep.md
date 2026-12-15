@@ -72,7 +72,7 @@
 - One character in the local player's army, single-player. The upkeep is script behaviour: without
   the battle script the ability would run for free.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Allied armies, reinforcements, AI use, autoresolve and multiplayer.
 - Enemy units arriving after activation (expected to be picked up by every-frame retargeting, not

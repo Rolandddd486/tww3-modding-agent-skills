@@ -82,7 +82,7 @@ start-position character (component B):
 - The characters share vanilla subtypes; this is data-level faction scoping, not per-character
   ownership.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Per-character exclusivity on a shared subtype: gating is by faction, so another character of the
   same subtype recruited by the same faction also sees the substitution.

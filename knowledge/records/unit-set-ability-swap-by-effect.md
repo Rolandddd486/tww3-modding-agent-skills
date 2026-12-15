@@ -66,7 +66,7 @@ The individual edges were not isolated one by one. Only the end result was obser
 - Units of an army that receives a hidden force bundle at `force_to_force_own`; observed in enemy
   set-piece battle armies, single-player.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Delivery to a campaign army, or from any other carrier or scope (a skill, a technology, a hero's
   parent army): not observed.

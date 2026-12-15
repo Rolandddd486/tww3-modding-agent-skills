@@ -39,7 +39,7 @@ route started from this shell.
 
 - Its progress-entry callback, bound to the donor faction.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Keeping the donor's callback on a clone for another faction.
 

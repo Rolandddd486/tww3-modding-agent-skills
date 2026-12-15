@@ -60,7 +60,7 @@ carries.
 
 - The culture key on the node set, and the tab keys.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Reading node visibility as proof of effects: the owner's negative 3 shows a visible, researchable
   technology that did not trigger its route.

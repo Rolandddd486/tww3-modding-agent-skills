@@ -98,7 +98,7 @@
 
 - One caster in the local player's army, one trial at a time, single-player.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Allied or AI casters, reinforcements, multiplayer, autoresolve and save/load inside a battle.
 - The formal target's failure and invalid-target paths (component C).

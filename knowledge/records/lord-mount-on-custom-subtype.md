@@ -84,7 +84,7 @@ Mounted size and mass for one form
 - Single-player campaign, custom subtypes in a faction the vanilla mounts are not restricted to.
 - Proven behaviour is grant plus manual equip.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Battle model, voice, mounted combat performance and save/load of an equipped mount.
 - Which entity decides the size class (component B).

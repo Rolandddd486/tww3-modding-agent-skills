@@ -99,7 +99,7 @@
 - Battle passive abilities. This record owns the semantics only; any mod target using them has its
   own runtime acceptance.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Any runtime claim about a mod ability built from these rows: component A is not a runtime PASS.
 - The untested combination in component C.

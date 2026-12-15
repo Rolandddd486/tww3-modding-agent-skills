@@ -102,7 +102,7 @@
 - Single-player campaign HUD; two verified mod targets.
 - Requires the pinned HUD provider and the exact parent hierarchy that was observed.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - A different HUD provider, parent hierarchy, donor template, panel parent, event type, or
   visibility/state ownership model. Each is a material delta.

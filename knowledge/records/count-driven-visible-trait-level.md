@@ -61,7 +61,7 @@
 
 - One character in single-player; the count is maintained by script and reconciled on events.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Separately observed downward changes, wound/convalescence behaviour and save/load (component A
   bounds).

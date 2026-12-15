@@ -67,7 +67,7 @@
 
 - Battle ability tooltips; one custom ability observed.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Any claim that models actually revive (component B).
 - Treating a tooltip line as evidence of a mechanic.

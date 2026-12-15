@@ -35,7 +35,7 @@ than script — the other shape next to script-evaluated thresholds.
 
 - The Daemon Prince's devotion design and operation sets.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Any claim that this route works for a new resource.
 

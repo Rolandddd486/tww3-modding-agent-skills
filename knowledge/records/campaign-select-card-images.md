@@ -52,7 +52,7 @@ Race card
 
 - One faction card, in the observed front-end context.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Race-card geometry as runtime fact (component B).
 - Other front-end layouts: the active layout was the third-party mod's.

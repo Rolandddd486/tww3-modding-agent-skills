@@ -76,7 +76,7 @@ Another campaign key
 - Single-player. Coordinates were reusable under the third-party campaign because it keeps the vanilla
   map origin and only widens the map; a different map mod needs its own check.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - New template visuals, single-node special behaviour, or other campaigns without their own sibling
   and test.

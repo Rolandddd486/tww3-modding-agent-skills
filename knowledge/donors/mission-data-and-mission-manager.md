@@ -60,7 +60,7 @@ and what happens on failure.
 
 - Each mission's own targets, unit sets, text and reward values.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Assuming an objective type means what its name suggests: the recruitment owner's negative 1 shows
   `OWN_N_UNITS` completing at once.

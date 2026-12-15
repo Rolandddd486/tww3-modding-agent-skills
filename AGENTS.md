@@ -14,8 +14,8 @@ this copy, because an update replaces it.
   `workflow/skills/twwh3-mechanism-discovery/SKILL.md` only for an unresolved causal edge, conflicting
   evidence or unexplained runtime behaviour. Claude Code also finds both as pointer skills under
   `.claude/skills/`.
-- A broad feature goal starts at its Composition Blueprint (`knowledge/blueprints/README.md`); a
-  narrow goal goes straight to its owner record through `knowledge/INDEX.md`.
+- A whole feature starts at its Blueprint (`knowledge/blueprints/README.md`); one kind of thing at its
+  pattern (`knowledge/patterns/README.md`). `knowledge/INDEX.md` lists both.
 - Mod files belong in the user's mod project, not in this repository. If the user has not said where
   that project is, ask. The kit can be installed there with `python install.py --project PATH`
   (`docs/INSTALL.md`).

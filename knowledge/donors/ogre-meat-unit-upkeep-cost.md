@@ -41,7 +41,7 @@ only vanilla user of that route for units.
 
 - The meat resource's military-force scope and its army economy.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Assuming the same table gives a recruitment cost.
 - Assuming a faction-scope resource behaves like this military-force one.

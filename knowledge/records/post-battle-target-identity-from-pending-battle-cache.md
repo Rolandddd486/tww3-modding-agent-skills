@@ -77,7 +77,7 @@ enemy-subtype query in a DLC script), which is how the route was identified.
 - Single-player campaign.
 - Targets in the verified set were immortal legendary lords.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Third-party, ally or AI-versus-AI defeats counting as the player's defeat.
 - Siege, ambush and night battles — explicitly UNKNOWN in the source evidence, which notes that

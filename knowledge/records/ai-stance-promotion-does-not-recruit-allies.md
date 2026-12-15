@@ -44,7 +44,7 @@
 - Two runs, one faction triple, one stance change. The protected faction's collapse cut both runs
   short of any late-game effect.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - A general claim about AI diplomacy, or about stance changes in other contexts.
 - Strengthening this into forced war, alliance or global hostility without renewed investigation.

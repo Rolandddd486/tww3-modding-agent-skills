@@ -81,7 +81,7 @@
   (path precedence predicts independence, but it was not tested); every remaining surface of the
   project's own release checklist; multiplayer.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Claiming load-order independence, or precedence behaviour for surfaces that were not observed.
 - Treating this as a general statement about every text consumer in the game.

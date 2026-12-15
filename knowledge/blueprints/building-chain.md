@@ -53,14 +53,13 @@ None.
 | Slot and location context | the chain is offered in the intended kind of slot | `REQUIRED` | `REQUIRED` | [custom-secondary-building-in-browser](../records/custom-secondary-building-in-browser.md); [multi-level-building-chain…](../records/multi-level-building-chain-entry-and-upgrade-edges.md) — location routing is presence only | [multi-level…](../records/multi-level-building-chain-entry-and-upgrade-edges.md) negative 3 | [slaanesh-barracks-chain](../donors/slaanesh-barracks-chain.md) — `VERIFIED_REFERENCE` | `PARTIAL` — ordinary secondary slots | landmark, port or resource slots (one landmark sentinel only) |
 | **Presentation** | | | | | | | | |
 | Name, icon and description per level | the player can tell what each level is | `REQUIRED` | `REQUIRED` | [custom-secondary-building-in-browser](../records/custom-secondary-building-in-browser.md) — a culture-keyed variant with full UI fields; [mod-loc-precedence…](../records/mod-loc-precedence-and-language-neutral-text.md) | — | [slaanesh-barracks-chain](../donors/slaanesh-barracks-chain.md) — `VERIFIED_REFERENCE` | `PARTIAL` — the browser's variant row; the level's text keys are donor- and guide-only | which text keys each level needs |
-| Campaign-map appearance | the settlement or building looks right on the map | `OPTIONAL` | `OPTIONAL` | none | [custom-primary-settlement…](../records/custom-primary-settlement-upgrade-tree.md) negative 2 (presentation variants are appearance only) | — | `UNKNOWN` | this capability is chosen |
 | **Economy** | | | | | | | | |
 | Construction cost, time and upkeep | what building and keeping it costs | `REQUIRED` | `REQUIRED` | [multi-level-building-chain…](../records/multi-level-building-chain-entry-and-upgrade-edges.md) — cost and build time are parameters of the verified chains | — | [slaanesh-barracks-chain](../donors/slaanesh-barracks-chain.md) — `VERIFIED_REFERENCE` | `PARTIAL` — as parameters of the verified chains | a pooled-resource cost (row below) |
 | Settlement tier required by a level | a level waits for a settlement tier | `CONDITIONAL — if a level needs a settlement tier` | — | none | — | [slaanesh-barracks-chain](../donors/slaanesh-barracks-chain.md) — `VERIFIED_REFERENCE` | `DONOR_ONLY` | this condition holds |
 | Pooled-resource cost or effect | the building costs or produces a pooled resource | `CONDITIONAL — if the building costs or produces a pooled resource` | `CONDITIONAL — same` | none | — | [slaanesh-barracks-chain](../donors/slaanesh-barracks-chain.md) — `CANDIDATE_REFERENCE` | `UNKNOWN` | this condition holds; see [Pooled Resource](pooled-resource.md) |
 | **What it does** | | | | | | | | |
-| Effects | the building's bonuses apply | `CONDITIONAL — if the building gives effects` | `CONDITIONAL — same` | [building-level-factionwide-force-stat](../records/building-level-factionwide-force-stat.md) A; [scripted-factionwide-effect-bundle-reconcile](../records/scripted-factionwide-effect-bundle-reconcile.md) A | [reconcile owner](../records/scripted-factionwide-effect-bundle-reconcile.md) negatives 1, 3; [force-stat owner](../records/building-level-factionwide-force-stat.md) negative 2 | — | `PARTIAL` — one generic stat at the faction-wide scope; one count-derived scripted bundle | any other effect or scope |
-| Unit recruitment | the building makes units recruitable | `CONDITIONAL — if the building recruits units` | `CONDITIONAL — same` | none | [hidden-inherited-buildings-still-recruit](../records/hidden-inherited-buildings-still-recruit.md) negative 1 | [slaanesh-barracks-chain](../donors/slaanesh-barracks-chain.md) — `VERIFIED_REFERENCE`; [daemonettes-unit-footprint](../donors/daemonettes-unit-footprint.md) — `VERIFIED_REFERENCE` | `DONOR_ONLY` | no owner covers recruitment granted by a mod building |
+| Effects | the building's bonuses apply | `CONDITIONAL — if the building gives effects` | `CONDITIONAL — same` | [effect-delivery](../patterns/effect-delivery.md); [building stat](../records/building-level-factionwide-force-stat.md) A; [bundle reconcile](../records/scripted-factionwide-effect-bundle-reconcile.md) A for count-based values | [reconcile owner](../records/scripted-factionwide-effect-bundle-reconcile.md) negatives 1, 3; [force-stat owner](../records/building-level-factionwide-force-stat.md) negative 2 | — | `COVERED` — the released mod ships it (934 building effect rows over region, province, faction and building scopes) | — |
+| Unit recruitment | the building makes units recruitable | `CONDITIONAL — if the building recruits units` | `CONDITIONAL — same` | [new-object-from-vanilla](../patterns/new-object-from-vanilla.md): one `building_units_allowed` row per level, plus the unit's military-group permission | [hidden-inherited-buildings-still-recruit](../records/hidden-inherited-buildings-still-recruit.md) negative 1 | [slaanesh-barracks-chain](../donors/slaanesh-barracks-chain.md) — `VERIFIED_REFERENCE`; [daemonettes-unit-footprint](../donors/daemonettes-unit-footprint.md) — `VERIFIED_REFERENCE` | `COVERED` — the released mod ships it | — |
 | Garrison contribution | the building adds garrison units | `CONDITIONAL — if the building adds garrison units` | `CONDITIONAL — same` | [custom-unit-to-settlement-garrison…](../records/custom-unit-to-settlement-garrison-delivery.md) A | [shared-special-primary-permission-leak](../records/shared-special-primary-permission-leak.md) negative 1 | — | `COVERED` | — |
 | Effect that scales with how many are owned | the bonus grows with the number of buildings | `OPTIONAL` | `OPTIONAL` | [scripted-factionwide-effect-bundle-reconcile](../records/scripted-factionwide-effect-bundle-reconcile.md) A | [same record](../records/scripted-factionwide-effect-bundle-reconcile.md) negatives 1–4 | — | `PARTIAL` — increasing counts only | demolition, region loss, save and load |
 | **Campaign context** | | | | | | | | |
@@ -119,13 +118,11 @@ template.
 
 ## Important UNKNOWNs
 
-- Coverage `UNKNOWN`: campaign-map appearance; pooled-resource cost or effect.
-- Central `PARTIAL` gaps: recruitment from a mod building has no owner (donor-only); effects are
-  covered for one stat at one scope and one scripted bundle; special, port, resource and landmark
-  slots are not covered.
-- Requirement unknown: whether AI construction values are needed for the AI to build the chain at all
-  (guide G3 says so; not tested).
-- Open relations and dimensions: other cultures and other start positions for every row.
+Only what could stop the feature working is listed.
+
+- A pooled-resource cost or effect on a building: copy a vanilla building that has one.
+- Port, resource and landmark slots: copy a vanilla chain of that slot kind. Landmark delivery was
+  checked at one settlement only.
 
 ## What this Blueprint does not claim
 

@@ -65,7 +65,7 @@ make a unit a valid campaign military identity.
 - Project-owned battle identities delivered into a settlement garrison through armed citizenry.
 - Verified for the three named unit tiers in one faction, including save/load and siege casting.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Normal recruitment, recruitment buildings, campaign agents, hero capacity, skill trees, mercenary
   pools or reinforcement pools — none of these are part of this route.

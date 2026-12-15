@@ -67,7 +67,7 @@ First read on 9.0.1, re-read on **9.0.4.0** (Steam build 25961564), 2026-10-31:
 - Every vanilla character's missions, dilemmas and conditions; a mod that adds entries to this vanilla
   script depends on its internals.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Claiming a new character works through either delivery call: the library verifies a mod hero's
   unique spawn, and no mod lord route.

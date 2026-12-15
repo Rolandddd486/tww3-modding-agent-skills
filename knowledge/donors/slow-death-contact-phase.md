@@ -59,7 +59,7 @@ the delivery route, not the state, is what an agent has to choose.
 
 - The spider and scorpion unit sets and the faction technology that carries the spider effect.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Treating these vanilla deliveries as proof that a mod delivery of the same phase works. The mod
   route is proven for one other contact phase, and Slow Death through it is a new target.

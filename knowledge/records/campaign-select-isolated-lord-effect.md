@@ -56,7 +56,7 @@
 - One leader on the standard campaign-select screen, in the observed front-end context.
 - The accepted construction's field values are sufficient, not shown to be necessary.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Real campaign skills, arbitrary effect aggregation, faction intro, help or tours.
 - Changing global vanilla skills or campaign gameplay to fix this display.

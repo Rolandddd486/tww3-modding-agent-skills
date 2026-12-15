@@ -65,7 +65,7 @@
   discovery call after a safe callback. Persistence was proven across a turn transition, without
   save/load.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Permanent forced discovery in production gameplay.
 - Save/load persistence, other diplomacy write APIs, or every faction/campaign context.

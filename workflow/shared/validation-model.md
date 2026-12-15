@@ -40,8 +40,8 @@ No script is required for this; the review is the protection.
 ## Structural diagnostics
 
 Structural checks belong to the pack/DB tooling that reliably supports them — in current practice,
-RPFM Diagnostics or an equivalent. The workflow does not require any particular wrapper, adapter,
-installation path or vendor configuration; the host project supplies its own tooling.
+RPFM Diagnostics or an equivalent. The kit's `tools/build_pack.py` runs RPFM diagnostics after a
+build; a project may use its own tooling instead.
 
 - Use the smallest targeted inspection of current game data, schema and scripts that answers the
   question, before building ad-hoc bulk exports.

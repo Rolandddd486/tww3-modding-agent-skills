@@ -63,7 +63,7 @@
 - Single-player campaign, one faction owning the truth, a monotonic non-negative count, and a display
   resource whose scale the mapping controls.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Negative progress, a non-monotonic truth value, or several factions owning the same truth.
 - Treating the pooled resource itself as the authoritative gameplay value.

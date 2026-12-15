@@ -55,7 +55,7 @@ Anything else stays a real error.
 
 - RPFM CLI 4.7.109 only.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Short descriptions, other text fields, other tables, or any other invalid reference.
 - Ignoring a whole diagnostic family, or editing runtime-proven data to reach zero findings.

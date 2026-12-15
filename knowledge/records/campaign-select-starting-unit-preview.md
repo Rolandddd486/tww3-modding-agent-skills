@@ -49,7 +49,7 @@
 
 - One faction, with the third-party faction unlocker installed and its campaign-select layout active.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Starting-army construction, lord-specific extra units, faction description or effects, intro, help,
   recruitment or saves.

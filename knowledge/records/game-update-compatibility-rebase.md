@@ -89,7 +89,7 @@
 - The table change classes listed are the ones this update produced; another update can differ.
 - Third-party dependencies are covered only as far as the smoke test observed them.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Fixing a database crash by deleting the reported row.
 - Treating a pre-update pack, or a pre-update diagnostic count, as evidence for the updated game.

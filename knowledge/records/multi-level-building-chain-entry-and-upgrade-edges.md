@@ -84,7 +84,7 @@ negative knowledge.
 - Landmark effective entry is verified by exactly one positive runtime sentinel plus static routing
   for the rest.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Rootless or exception chain shapes, alternate branches, or downgrades.
 - Cloning a vanilla landmark, adding a landmark chain to a generic template, or inventing a landmark

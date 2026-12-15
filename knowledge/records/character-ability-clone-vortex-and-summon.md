@@ -65,7 +65,7 @@ Summon
 - A character whose abilities come only from skill effects. A character whose base ability sits on
   its land unit needs the vanilla base disabled or superseded first.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Visual scaling: the shared visual effect is not scaled, so a larger radius looks smaller than its
   damage area.

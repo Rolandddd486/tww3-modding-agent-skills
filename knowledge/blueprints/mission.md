@@ -59,7 +59,6 @@ None.
 | A choice step | the player chooses between options in the chain | `CONDITIONAL — if a choice is part of the chain` | [forced-vassal-with-narrative-confirmation](../records/forced-vassal-with-narrative-confirmation.md) A; [faction-mercenary-pool…](../records/faction-mercenary-pool-entry-registration-and-stock.md) (harmless payload, script handler) | [forced-vassal owner](../records/forced-vassal-with-narrative-confirmation.md) negatives 1, 2; [pool owner](../records/faction-mercenary-pool-entry-registration-and-stock.md) negatives 3, 6 | — | `PARTIAL` — two dilemma shapes | other choice payloads |
 | A message card | a narrative message opens or closes a step | `OPTIONAL` | [scripted-intro-event-card](../records/scripted-intro-event-card.md) A | [same record](../records/scripted-intro-event-card.md) negatives 1–3 | — | `COVERED` — one faction's introduction | — |
 | Issuer | the mission shows who issues it | `OPTIONAL` | none | — | [mission-data-and-mission-manager](../donors/mission-data-and-mission-manager.md) — `VERIFIED_REFERENCE` | `DONOR_ONLY` | this capability is chosen |
-| Multiplayer | the mission works in a multiplayer campaign | `CONDITIONAL — if multiplayer is in scope` | none | — | — | `UNKNOWN` | this condition holds |
 
 **Community guidance, for composition only.** CA's WH3 mission-manager documentation (C1 in
 Sources) names three sources for an objective:
@@ -115,13 +114,12 @@ Not completion on its own: a mission row, a popup, or a `true` return from the t
 
 ## Important UNKNOWNs
 
-- Coverage `UNKNOWN`: multiplayer.
-- Central `PARTIAL` gaps: only two native objective types and one script-owned condition are covered;
-  failure, expiry and cancellation are donor-only; building objectives and payloads in script is
-  donor-only.
-- Requirement unknown: none found.
-- Open relations and dimensions: how a database objective and a script-built mission combine — C1
-  says scripted objectives cannot be combined with database ones; no owner tested either way.
+Only what could stop the feature working is listed.
+
+- Objective types other than the two covered: copy a vanilla mission of that type
+  ([mission donor](../donors/mission-data-and-mission-manager.md) lists them). The objective's options
+  decide what counts, and the wrong one completes at once
+  ([recruitment mission](../records/true-recruitment-mission-objective.md) negative 1).
 
 ## What this Blueprint does not claim
 

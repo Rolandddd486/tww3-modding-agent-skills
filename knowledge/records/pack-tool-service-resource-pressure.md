@@ -55,7 +55,7 @@ controlled change**, not an isolated cause.
 
 - One machine, one session, one tool version, one failing pack held byte-identical.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Claiming a leak, a memory threshold, or a general cause for load failures.
 - Treating "retained backend sessions" as evidence of active human clients.

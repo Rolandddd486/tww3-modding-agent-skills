@@ -54,7 +54,7 @@
 - One character tree, single-player. A new line may be added to only one of two node sets that share
   the parent node; vanilla does the same.
 
-## Explicitly not authorized
+## Not shown by this evidence (does not block reuse)
 
 - Any other link type or topology.
 - Claims about AI purchasing behaviour.

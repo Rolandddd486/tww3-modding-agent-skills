@@ -48,7 +48,7 @@ all three games and a later DLC.
 
 - Each lord's start position, faction, skill tree and unlock scripting.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Treating this profile as a complete lord.
 

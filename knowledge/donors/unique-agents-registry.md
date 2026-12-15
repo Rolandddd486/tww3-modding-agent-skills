@@ -58,7 +58,7 @@ First read on 9.0.1, re-read on **9.0.4.0** (Steam build 25961564), 2026-10-31:
 
 - Each registered character's own acquisition script and campaign groups.
 
-## Explicitly not authorized
+## Not shown by this donor
 
 - Presenting this registry as the legendary-lord route.
 - Reading `spawn_behaviour` or base charges as understood: neither was examined.
