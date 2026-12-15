@@ -46,6 +46,10 @@ recruitment from a mod building") rather than guessing an implementation.
 
 - "Add this unit to a settlement garrison."
 - "Give the army of this hero frenzy through a hidden skill."
+- "Give my hero's army Slow Death (渐亡毒) attacks instead." This is the same route with a different
+  payload: the agent should follow the
+  [unit payload delivery pattern](../knowledge/patterns/unit-payload-delivery.md), not start from
+  scratch.
 - "My custom technology nodes flash and disappear — why?"
 
 **Diagnosing** a failure: describe exactly what happened in game. After the first unexplained

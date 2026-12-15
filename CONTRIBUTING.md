@@ -10,6 +10,7 @@ failed route or marks something `UNKNOWN` is as valuable as one that adds covera
 | A new mechanism | `knowledge/records/<id>.md`, plus a row in [`knowledge/INDEX.md`](knowledge/INDEX.md) | [record format](schemas/knowledge-record.md) |
 | A new verified target, failed route or tighter boundary for an existing mechanism | the existing record | [knowledge closure](workflow/shared/knowledge-closure.md): one owner per mechanism |
 | A vanilla structure worth inspecting | `knowledge/donors/<name>.md`, plus a row in the [donor README](knowledge/donors/README.md) | per-use status; never restate a mechanism |
+| A generalized pattern | `knowledge/patterns/<name>.md`, plus a row in the [pattern README](knowledge/patterns/README.md) and the index | only when ARCHITECTURE_DIRECTION §10 is met; otherwise mark it a candidate |
 | A new Composition Blueprint | `knowledge/blueprints/<feature>.md`, from [TEMPLATE.md](knowledge/blueprints/TEMPLATE.md), plus a row in the [Blueprint README](knowledge/blueprints/README.md) and the index | composition only; link owners, never copy them |
 | Coverage after any of the above | [COVERAGE_MAP.md](knowledge/COVERAGE_MAP.md) and [GAPS.md](knowledge/GAPS.md) | update the rows the change affects |
 | A workflow improvement | `workflow/` | methodology only; a project's runtime finding belongs in a record |

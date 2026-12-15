@@ -16,7 +16,8 @@ Capability 1: <name>
 - Mechanism match: Exact / Related / Partial / Working workaround / No applicable path
 - Material delta, if any:
 - Mandatory companions being reused:
-- Parameters being changed (must be owner-declared):
+- Pattern applied, if any:
+- Parameters being changed (owner-declared, or declared variable by the established pattern named above):
 - Owner's explicitly-not-authorized items that touch this request:
 - Known failed routes that apply:
 - Target acceptance: runtime_pending / runtime_verified (with producer and observation)

@@ -29,13 +29,19 @@ decomposes the goal by variant and routes each capability here or marks it unkno
 - [blueprints/playable-faction-start.md](blueprints/playable-faction-start.md) — a faction the
   player can choose, and its campaign start
 
-What the 65 records below can help build, feature by feature, is in
+What the 66 records below can help build, feature by feature, is in
 [`COVERAGE_MAP.md`](COVERAGE_MAP.md); the gaps that matter most are in
 [`GAPS.md`](GAPS.md).
 
 Where no Blueprint exists, a capability map would route the goal. Both current maps,
 [hero](../capability-maps/hero.md) and [campaign panel](../capability-maps/campaign-panel.md), are
 precursors of their Blueprints and are not maintained.
+
+**Giving units an ability, an attribute, an on-hit state or a stat through an effect** — whatever the
+payload — starts at the [unit payload delivery pattern](patterns/unit-payload-delivery.md). It says which
+records prove which route, and which parts of a proven route you may change: the payload, the unit set,
+the carrier. [Patterns](patterns/README.md) generalize across records; they hold no mechanism facts of
+their own.
 
 **A narrow request whose capability is already explicit goes straight to its record below**, without
 opening a Blueprint. A goal about one concern of a Blueprint feature that itself spans several
@@ -109,6 +115,7 @@ one army, then the whole faction.
 | Parent-army ability or attribute delivery | A hero (or other embedded agent) allocates a skill and units in its parent army gain a named unit ability or attribute in battle | `runtime_verified` (two branches, one target each); `static_only` (9.0.1 source check); `active` | [agent-skill-to-parent-army-ability-or-attribute](records/agent-skill-to-parent-army-ability-or-attribute.md) |
 | Technology-granted conditional army attribute | After a technology is researched, a character's army has an attribute only while a health condition holds | `runtime_verified` (one army, one attribute); `runtime_pending` (leave/wound, stacking); `active` | [technology-carrier-skill-conditional-army-attribute](records/technology-carrier-skill-conditional-army-attribute.md) |
 | Contact effect for an army's lords and heroes | Every lord and hero in one character's army applies a vanilla contact effect; ordinary units do not | `runtime_verified` (one phase, vanilla `characters` set); `static_only` (mod unit set); `active` | [army-characters-contact-phase-via-unit-set-wrapper](records/army-characters-contact-phase-via-unit-set-wrapper.md) |
+| Swapping a land unit's built-in passive for a copy | One effect disables a vanilla passive and enables a modified copy for a unit set, delivered to an army by a bundle | `runtime_verified` (two passives, enemy set-piece armies); `static_only` (vanilla precedent); `active` | [unit-set-ability-swap-by-effect](records/unit-set-ability-swap-by-effect.md) |
 | Building level gives every army a stat | Owning a building level gives every unit in every army of the faction more armour; higher tiers replace lower ones | `runtime_verified` (one building line); `static_only` (stage source); `active` | [building-level-factionwide-force-stat](records/building-level-factionwide-force-stat.md) |
 | Count-driven faction-wide effect reconcile | A faction-wide effect value tracks how many qualifying buildings are owned, without accumulating | `runtime_verified` (0/1/2); `runtime_pending` (removal, save/load); `runtime_rejected` (direct data route, context-bound); `active` | [scripted-factionwide-effect-bundle-reconcile](records/scripted-factionwide-effect-bundle-reconcile.md) |
 | Skill raises seduction budget and capacity | Allocating a skill raises the faction's unit-seduction budget and capacity | `runtime_verified` (one skill); `active` | [skill-seduction-budget-and-capacity](records/skill-seduction-budget-and-capacity.md) |

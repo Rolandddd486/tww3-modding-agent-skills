@@ -77,4 +77,5 @@ Only donors used by the Blueprints exist here. There is no donor taxonomy.
 | [mission-data-and-mission-manager](mission-data-and-mission-manager.md) | definition, objective, script construction, scripted condition, reward, failure, wording, issuer (verified); save and load (candidate) |
 | [azazel-skill-node-set](azazel-skill-node-set.md) | node set, cells, links, rank gate, character and own-army effects, hidden skills (verified) |
 | [mercenary-pool-structure](mercenary-pool-structure.md) | pool data, registration, stock, rank restrictions, replenishment, unit acquisition (verified); panel text (candidate) |
+| [slow-death-contact-phase](slow-death-contact-phase.md) | contact state for a unit set, on the bearer's attacks, on ammunition; ability payload (verified) |
 | [playable-faction-footprint](playable-faction-footprint.md) | faction identity, leader card, description and effects, paid content (verified); selectable (candidate) |

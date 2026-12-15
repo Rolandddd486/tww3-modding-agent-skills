@@ -66,6 +66,11 @@ None.
 | **AI** | | | | | | | | |
 | AI skill choices | AI characters spend points in the tree sensibly | `CONDITIONAL — if AI characters use the tree` | `CONDITIONAL — same` | none | — | — | `UNKNOWN` | this condition holds |
 
+**Other payloads.** The rows above are proven for particular abilities, attributes and states. To
+give units a different one through the same routes, follow the
+[unit payload delivery pattern](../patterns/unit-payload-delivery.md). It says which route is
+proven with mod-authored rows at which scope, and which parts are parameters.
+
 **Community guidance, for composition only.** A WH2-era skills guide (G4 in Sources) says the
 following:
 

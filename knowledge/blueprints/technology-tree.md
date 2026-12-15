@@ -61,6 +61,11 @@ None.
 | AI research | AI factions research it | `CONDITIONAL — if AI factions research it` | none | — | — | `UNKNOWN` | this condition holds |
 | Changing a released technology | existing saves keep working | `CONDITIONAL — if players may already have researched it` | [technology-research-to-visible-character-trait](../records/technology-research-to-visible-character-trait.md) — its migration rule | [same record](../records/technology-research-to-visible-character-trait.md) negative 2 | — | `PARTIAL` — moving a payload from carrier skills to a trait | other changes to a released technology |
 
+**Other payloads.** The rows above are proven for particular abilities, attributes and states. To
+give units a different one through the same routes, follow the
+[unit payload delivery pattern](../patterns/unit-payload-delivery.md). It says which route is
+proven with mod-authored rows at which scope, and which parts are parameters.
+
 **Community guidance, for composition only.** CA's WH3 campaign script documentation (C3 in
 Sources) describes script calls that lock a technology and its children, persisting in the save, and
 that unlock it again. It also describes a call that updates the progress text of a script lock

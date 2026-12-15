@@ -27,7 +27,9 @@ player-visible result elsewhere is not architectural authority.
    causal dimensions that matter: source, target, scope and context, registration and identity,
    ownership, activation and gating, delivery, lifecycle and persistence, UI entry and interaction,
    synchronization, load and override behaviour. Name neighbouring capabilities that are explicitly
-   not required.
+   not required. If the request builds on something already in the user's project that no record
+   describes — an existing skill, unit or effect — inspect it in the project before routing; if its
+   files are not available to you, ask for them rather than assume how it was built.
 2. **Read [`../../../knowledge/INDEX.md`](../../../knowledge/INDEX.md)**, the kit's library. When the
    host project keeps its own knowledge — by default `tww3-knowledge/` at the project root — also read
    its `INDEX.md`, and its `PROJECT.md` for the project's paths, tools, naming rules and who tests in
@@ -38,13 +40,21 @@ player-visible result elsewhere is not architectural authority.
    owner: choose the goal variant, then route each capability the Blueprint marks required for that
    variant, plus each composition group's chosen members. Where no Blueprint exists, use the
    applicable capability map. **For a narrow request whose capability is explicit**, go straight to
-   the owner record and do not open a Blueprint. Blueprints and capability maps route; they carry no
-   mechanism authority. A Blueprint's coverage value is not a match class; it tells you where to
-   look. `COVERED` and `PARTIAL` name an owner whose boundary you still compare with your target
-   (step 4). `DONOR_ONLY` and `UNKNOWN` mean no owner, so the capability is **No applicable path**
-   and Discovery starts at the donor the Blueprint names, if any.
+   the owner record. Open a Blueprint only for the rows of a carrier or part that is itself new — a
+   new technology, a new skill. Blueprints and capability maps route; they carry no mechanism
+   authority. A Blueprint's coverage value is not a match class; it tells you where to look.
+   `COVERED` and `PARTIAL` name an owner whose boundary you still compare with your target (step 4).
+   `DONOR_ONLY` and `UNKNOWN` mean no owner covers the capability as a whole, so it starts as **No
+   applicable path**, with Discovery at the donor the Blueprint names. When a pattern classifies the
+   specific edge more precisely — for example as Related, because its family is proven at another
+   scope — the pattern's classification of that edge wins.
 4. **For each capability**, find its match class (below). Open the owner and its mandatory related
-   reading only — do not scan the whole library.
+   reading only — do not scan the whole library. When an owner proves the route for a different
+   payload, target set, carrier or context than yours, read the
+   [pattern](../../../knowledge/patterns/README.md) that abstracts it before classifying the change.
+   A dimension the pattern lists as variable, with its evidence, is a target parameter, not a material
+   delta. Delivering any ability, attribute, on-hit state or stat to units through an effect is
+   covered by [`unit-payload-delivery`](../../../knowledge/patterns/unit-payload-delivery.md).
 5. **From each owner, extract**: observable behaviour; causal edges actually proven and which of them
    are runtime-supported versus static-supported; mandatory companions; applicability boundary;
    explicitly not-authorized conclusions; negative knowledge; parameterizable dimensions; the
@@ -60,8 +70,11 @@ player-visible result elsewhere is not architectural authority.
 A record owns the complete requested causal contract inside its applicability boundary.
 
 - Reuse the complete route and every mandatory companion.
-- Parameterize only the dimensions the owner declares parameterizable. Changing one of them does not
-  downgrade the mechanism.
+- Parameterize only the dimensions the owner declares parameterizable, or that an **established
+  pattern** abstracting that owner lists as variable, with evidence. For those dimensions only, the
+  pattern overrides the owner's general wording ("other phases, unit sets … not authorized"); every
+  other limit of the owner still applies. Changing one of these dimensions does not downgrade the
+  mechanism, and the new value is a runtime-pending target.
 - The new target is `runtime_pending` until the owner's acceptance test passes. Do not add it to the
   owner's verified targets early.
 - Do not reopen Discovery merely because the target is new.

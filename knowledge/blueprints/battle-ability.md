@@ -63,9 +63,14 @@ No combination of members is claimed to have been tested together.
 | Icon | the ability is recognisable on the bar | `REQUIRED` | [skill-and-technology-presentation-candidate](../records/skill-and-technology-presentation-candidate.md) B (icon sizes, static only) | — | — | `PARTIAL` — static findings | how the icon actually renders |
 | Name and description | the player reads what the ability is | `REQUIRED` | [mod-loc-precedence…](../records/mod-loc-precedence-and-language-neutral-text.md) | — | — | `PARTIAL` — text resolution only | which text keys an ability needs |
 | **Context** | | | | | | | |
-| Removing the ability it replaces | the old ability is gone | `CONDITIONAL — if the ability replaces one` | [replacing-a-visible-skills-ability…](../records/replacing-a-visible-skills-ability-save-safely.md) B — a disable effect | — | — | `COVERED` — abilities delivered through an effect | abilities not delivered through an effect |
+| Removing the ability it replaces | the old ability is gone | `CONDITIONAL — if the ability replaces one` | [replacing-a-visible-skills-ability…](../records/replacing-a-visible-skills-ability-save-safely.md) B — a disable effect; [unit-set-ability-swap-by-effect](../records/unit-set-ability-swap-by-effect.md) A — a unit's built-in passive, from a bundle on an army | — | — | `COVERED` — abilities delivered through an effect, and a built-in passive replaced for a set-piece army | a built-in ability replaced in another context, such as a campaign army or a skill |
 | AI use and autoresolve | AI armies use it, and autoresolve counts it | `CONDITIONAL — if AI should use it` | none | — | — | `UNKNOWN` | this condition holds |
 | Visual effect scale | what the player sees matches the area | `OPTIONAL` | none — [character-ability-clone…](../records/character-ability-clone-vortex-and-summon.md) excludes visual scaling | — | — | `UNKNOWN` | this capability is chosen |
+
+**Other payloads.** The rows above are proven for particular abilities, attributes and states. To
+give units a different one through the same routes, follow the
+[unit payload delivery pattern](../patterns/unit-payload-delivery.md). It says which route is
+proven with mod-authored rows at which scope, and which parts are parameters.
 
 **Community guidance, for composition only.** A WH2-era abilities guide (G5 in Sources) says the
 following:

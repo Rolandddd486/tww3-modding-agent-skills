@@ -434,3 +434,12 @@ commit:
 | `faction-mercenary-pool-entry-registration-and-stock` | `static_only` (removal) | present in Batch 2, **dropped** by the Batch 2 refinement's INDEX rewrite |
 | `skill-to-ancillary-direct-equip` | `runtime_rejected` (two scripted-grant configurations) | this phase's reconciliation |
 | `ability-tooltip-additional-effect-lines` | `static_only` (vanilla pattern) | this phase's Wave 2 |
+
+## Addition after packaging (2026-12-15)
+
+One owner was added from the originating project's later validated knowledge, to close a gap the
+unit payload delivery pattern depends on.
+
+| Public owner | Source | Source evidence status | Project shell removed | Baseline carried | Unresolved provenance risk |
+|---|---|---|---|---|---|
+| `unit-set-ability-swap-by-effect` | `effects/character_ability_upgrade_clone.md`, section on land-unit passives swapped through unit sets (runtime pass 2026-11-07) | `runtime_verified` (enemy set-piece armies) | campaign, army, unit-set and effect keys, cooldown values, test-pack ids | unknown | the edges were not isolated; delivery to a campaign army not observed |

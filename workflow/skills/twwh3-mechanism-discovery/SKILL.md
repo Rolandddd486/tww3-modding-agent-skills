@@ -46,8 +46,9 @@ not permission to redesign a settled foundation.
 
 Define the requested observable behaviour and recover the complete causal structure that produces it.
 
-1. Inspect relevant existing knowledge — the kit's library and, when the host project keeps one, its
-   own knowledge folder (by default `tww3-knowledge/`) — and the matched record, if any.
+1. Inspect relevant existing knowledge — the kit's library, including its
+   [patterns](../../../knowledge/patterns/README.md), and, when the host project keeps one, its own
+   knowledge folder (by default `tww3-knowledge/`) — and the matched record, if any.
 2. Freeze any validated foundation and name the exact unknown delta.
 3. Consume focused external guidance for what it actually supplies (see the shared external-evidence
    document).

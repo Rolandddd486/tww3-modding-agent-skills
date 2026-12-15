@@ -92,6 +92,9 @@ not isolated one by one.
 
 ## Dependencies and compatibility
 
+- **Other payloads**: to give units a different ability, attribute or on-hit state, see the
+  [unit payload delivery pattern](../patterns/unit-payload-delivery.md). It does not widen this
+  record's evidence.
 - Three vanilla passives combine the same health flag with the same attribute, which shows the phase
   shape exists in the current data; they do not prove the technology delivery chain.
 

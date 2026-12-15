@@ -1,6 +1,6 @@
 # Knowledge Coverage Map (prototype)
 
-> Inventory of what each of the 65 mechanism records lets an agent build. It is navigation, not
+> Inventory of what each of the 66 mechanism records lets an agent build. It is navigation, not
 > authority: evidence, boundaries and negative knowledge stay in each
 > [record](records/). Built 2026-10-31. The "Existing Blueprint(s)" column was read from
 > the Blueprints' own links on that date, not written by hand.
@@ -20,8 +20,10 @@
 
 ## Summary
 
-- 65 of 65 records inventoried. 63 are cited by at least one Blueprint, 56 by at least one
+- 66 of 66 records inventoried. 64 are cited by at least one Blueprint, 57 by at least one
   of the eight Blueprints added on 2026-10-31.
+- The [unit payload delivery pattern](patterns/unit-payload-delivery.md) generalizes ten of these
+  records: it tells an agent how to give units any ability, attribute, on-hit state or stat.
 - Two records are cited by no Blueprint: `teleportation-movement-preservation`, a narrow standalone
   mechanism, and `pack-tool-service-resource-pressure`, a retired environment workaround. Both stay
   reachable through the [knowledge index](INDEX.md).
@@ -36,8 +38,8 @@ A record counts once for each family it serves.
 | Faction Start | 20 |
 | Lord | 20 |
 | Skill Tree | 16 |
-| Ability | 14 |
-| Unit | 13 |
+| Ability | 15 |
+| Unit | 14 |
 | Building | 9 |
 | Mission | 6 |
 | Technology | 6 |
@@ -80,7 +82,7 @@ A record counts once for each family it serves.
 | Technology | 6 |
 | Mission | 7 |
 | Skill Tree | 15 |
-| Ability | 16 |
+| Ability | 17 |
 | Recruitment Pool | 3 |
 | Faction Start | 20 |
 
@@ -153,3 +155,4 @@ A record counts once for each family it serves.
 | [true-recruitment-mission-objective](records/true-recruitment-mission-objective.md) | a mission that counts only new recruitment and pays once | Mission · Unit · Lord · Hero | Lord · Hero · Unit · Mission | — |
 | [two-node-teleportation-route](records/two-node-teleportation-route.md) | a fixed two-node teleportation route, also under another campaign key | travel network · Faction Start | Faction Start | travel network (low priority) |
 | [unique-hero-foundation-and-map-actions](records/unique-hero-foundation-and-map-actions.md) | a unique hero with a fixed identity and working map actions | Hero · Lord (contrast) · Skill Tree | Lord · Hero · Skill Tree | — |
+| [unit-set-ability-swap-by-effect](records/unit-set-ability-swap-by-effect.md) | one effect swaps a land unit's built-in passive for a modified copy, for a unit set of an army | Ability · Unit | Ability | — |

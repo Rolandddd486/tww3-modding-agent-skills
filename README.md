@@ -15,8 +15,11 @@ into Claude Code, Codex or another coding agent. When you ask for a feature, the
 - **Two workflow Skills.** [`twwh3-validated-path-reuse`](workflow/skills/twwh3-validated-path-reuse/SKILL.md)
   is the normal route for mechanic work. [`twwh3-mechanism-discovery`](workflow/skills/twwh3-mechanism-discovery/SKILL.md)
   closes a real unknown before anything is built.
-- **65 mechanism records**, each bounded to what was actually observed, with its failed routes. See
+- **66 mechanism records**, each bounded to what was actually observed, with its failed routes. See
   the [index](knowledge/INDEX.md).
+- **A generalized pattern** for giving units any ability, attribute, on-hit state or stat through an
+  effect, whatever the payload. It says which route is proven, at which scope, and what you may
+  change. See [unit payload delivery](knowledge/patterns/unit-payload-delivery.md).
 - **12 Composition Blueprints.** A Blueprint breaks a whole feature into the parts it needs and
   routes each part to a record, a vanilla example or "unknown". Blueprints exist for:
   - custom unit, building chain, technology tree, mission;
@@ -25,7 +28,7 @@ into Claude Code, Codex or another coding agent. When you ask for a feature, the
   - campaign UI panel, pooled resource.
 
   See [the Blueprint list](knowledge/blueprints/README.md).
-- **18 vanilla donor entries**: real game structures worth inspecting, with what is safe to
+- **19 vanilla donor entries**: real game structures worth inspecting, with what is safe to
   generalise from them. See [donors](knowledge/donors/README.md).
 - **Shared rules** for evidence, validation and recording what was learned:
   [`workflow/shared/`](workflow/shared/).
@@ -98,8 +101,9 @@ whether the mechanism is reusable, and whether your target has passed in game.
 ```text
 workflow/skills/     the two Skills (canonical text)
 workflow/shared/     rules both Skills follow: evidence, validation, knowledge closure, sources
-knowledge/           INDEX.md, records/ (65), blueprints/ (12 + TEMPLATE.md), donors/ (18),
-                     COVERAGE_MAP.md (what each record helps build), GAPS.md (what is missing)
+knowledge/           INDEX.md, records/ (66), blueprints/ (12 + TEMPLATE.md), donors/ (19),
+                     patterns/ (1), COVERAGE_MAP.md (what each record helps build),
+                     GAPS.md (what is missing)
 schemas/             the knowledge-record format and the reuse-decision record
 capability-maps/     two early routing maps, kept for history
 provenance/          where each record came from, and how it was rechecked

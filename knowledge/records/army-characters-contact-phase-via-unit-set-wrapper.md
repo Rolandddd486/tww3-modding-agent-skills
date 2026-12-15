@@ -69,6 +69,9 @@
 
 ## Dependencies and compatibility
 
+- **Other payloads**: to give units a different ability, attribute or on-hit state, see the
+  [unit payload delivery pattern](../patterns/unit-payload-delivery.md). It does not widen this
+  record's evidence.
 - Depends on the vanilla contact phase and the vanilla `characters` unit set as shipped.
 
 ## Provenance

@@ -101,6 +101,9 @@ the mod.
    **Bounded conclusion**: treat a mod-authored wrapper pair as unproven — neither disproven as a
    mechanism nor validated. The game's own wrapper rows are what the verified ability branch uses.
    **Does not prove**: that unit-set routes fail; the passing route is itself a unit-set wrapper.
+   A mod-authored unit-set pair later passed in another context — a bundle on a set-piece army
+   ([unit-set-ability-swap-by-effect](unit-set-ability-swap-by-effect.md)). This failure stays
+   unexplained for its own context.
 2. **Attempt**: accept tooltip or row presence as confirmation.
    **Observed**: neither shows whether battle units received the ability or attribute.
    **Bounded conclusion**: acceptance requires battle observation.
@@ -115,6 +118,9 @@ the mod.
 
 ## Dependencies and compatibility
 
+- **Other payloads**: to give units a different ability, attribute or on-hit state, see the
+  [unit payload delivery pattern](../patterns/unit-payload-delivery.md). It does not widen this
+  record's evidence.
 - The named effects belong to specific DLC content in the original evidence; verify the effect and
   its consumer exist in the target installation.
 
