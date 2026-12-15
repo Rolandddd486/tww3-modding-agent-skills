@@ -1,0 +1,12 @@
+{
+  "name": "tww3-modding",
+  "owner": { "name": "Slaanesh Expedition" },
+  "description": "Total War: WARHAMMER III modding workflow skills and knowledge base.",
+  "plugins": [
+    {
+      "name": "tww3-modding-kit",
+      "source": "./",
+      "description": "Workflow skills and a mechanism knowledge base for Total War: WARHAMMER III modding."
+    }
+  ]
+}

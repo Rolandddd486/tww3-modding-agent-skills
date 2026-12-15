@@ -1,7 +1,7 @@
 # Vanilla donor / reference entries (prototype)
 
 Navigation knowledge: **where vanilla demonstrates a capability, and what to inspect there**. See
-[`../../ARCHITECTURE_DIRECTION.md`](../../ARCHITECTURE_DIRECTION.md) §9.
+[`ARCHITECTURE_DIRECTION.md`](../../docs/design-history/ARCHITECTURE_DIRECTION.md) §9.
 
 A donor entry is not a mechanism owner, not permission to copy, not a universal architecture, and
 not proof that a custom implementation will work.

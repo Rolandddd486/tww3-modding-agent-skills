@@ -657,7 +657,7 @@ reuse value, starting with a reconciliation gate. Architecture was not redesigne
 
 ## Current-version revalidation pilot 1
 
-Full plan, method and results: [`provenance/CURRENT_VERSION_REVALIDATION.md`](provenance/CURRENT_VERSION_REVALIDATION.md).
+Full plan, method and results: [`provenance/CURRENT_VERSION_REVALIDATION.md`](../../provenance/CURRENT_VERSION_REVALIDATION.md).
 
 ### Selection
 

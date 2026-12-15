@@ -32,7 +32,7 @@ Blueprints. It is analysis, not a Blueprint.
 Blueprint and never a routing target, and it is a Markdown shape, not a machine schema. The value
 meanings it uses are defined here, once.
 
-See [`../../ARCHITECTURE_DIRECTION.md`](../../ARCHITECTURE_DIRECTION.md) §8.
+See [`ARCHITECTURE_DIRECTION.md`](../../docs/design-history/ARCHITECTURE_DIRECTION.md) §8.
 
 ## What a Blueprint owns
 

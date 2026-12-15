@@ -1,8 +1,8 @@
 # Knowledge Coverage Expansion — findings (prototype)
 
 > 2026-10-31. Question: what can the existing 65 mechanism records let an agent build, and which
-> Composition Blueprints were missing? Inventory: [KNOWLEDGE_COVERAGE_MAP.md](KNOWLEDGE_COVERAGE_MAP.md).
-> Gaps: [KNOWLEDGE_GAPS.md](KNOWLEDGE_GAPS.md).
+> Composition Blueprints were missing? Inventory: [COVERAGE_MAP.md](../../knowledge/COVERAGE_MAP.md).
+> Gaps: [GAPS.md](../../knowledge/GAPS.md).
 
 ## Evidence used this round
 
@@ -118,17 +118,17 @@ The walkthrough below passed 11 of 12 goals.
 
 | User goal | Route | Reused knowledge | Discovery gap | Result |
 |---|---|---|---|---|
-| Create a custom unit for my faction (broad) | index → [custom-unit](knowledge/blueprints/custom-unit.md) | garrison owner (identity, Custom Battle), text, paid-content, pool and grant owners; Daemonettes donor | recruitment from a building, card, stats: donor-only | PASS |
-| Create a new technology tree (broad) | index → [technology-tree](knowledge/blueprints/technology-tree.md) | visibility, layout and tab owner; trait and carrier payload owners | effects, prerequisites, cost: donor-only | PASS |
-| Create a building chain (broad) | index → [building-chain](knowledge/blueprints/building-chain.md), Secondary column | chain shape, edges, browser, availability owners | recruitment (donor-only), most effects | PASS |
-| Make this faction playable (broad) | index → [playable-faction-start](knowledge/blueprints/playable-faction-start.md), Unlock column | 20 owners: intro, campaign-select presentation, text, start leader | being selectable and the start position: `UNKNOWN` / `PARTIAL` | PASS — the gap is stated, not hidden |
-| Create a mission chain (broad) | index → [mission](knowledge/blueprints/mission.md) | recruitment and exact-force objectives, scripted condition, dilemma chain owners | other objective types; failure paths | PASS |
+| Create a custom unit for my faction (broad) | index → [custom-unit](../../knowledge/blueprints/custom-unit.md) | garrison owner (identity, Custom Battle), text, paid-content, pool and grant owners; Daemonettes donor | recruitment from a building, card, stats: donor-only | PASS |
+| Create a new technology tree (broad) | index → [technology-tree](../../knowledge/blueprints/technology-tree.md) | visibility, layout and tab owner; trait and carrier payload owners | effects, prerequisites, cost: donor-only | PASS |
+| Create a building chain (broad) | index → [building-chain](../../knowledge/blueprints/building-chain.md), Secondary column | chain shape, edges, browser, availability owners | recruitment (donor-only), most effects | PASS |
+| Make this faction playable (broad) | index → [playable-faction-start](../../knowledge/blueprints/playable-faction-start.md), Unlock column | 20 owners: intro, campaign-select presentation, text, start leader | being selectable and the start position: `UNKNOWN` / `PARTIAL` | PASS — the gap is stated, not hidden |
+| Create a mission chain (broad) | index → [mission](../../knowledge/blueprints/mission.md) | recruitment and exact-force objectives, scripted condition, dilemma chain owners | other objective types; failure paths | PASS |
 | Add this unit to a settlement garrison (narrow) | index → `custom-unit-to-settlement-garrison-delivery` directly | that owner, which links the permission-leak owner | other factions' garrisons | PASS — no Blueprint opened |
 | Attach a trait to a character (narrow) | index → `character-native-trait-grant`, or `technology-research-to-visible-character-trait` when research grants it | the owner | traits from gameplay events | PASS |
 | Give a hero's army an ability through a skill (narrow) | index → `agent-skill-to-parent-army-ability-or-attribute` directly | the owner's two branches | other unit sets or scopes | PASS |
-| A custom unit recruitable from a new building (mixed) | [custom-unit](knowledge/blueprints/custom-unit.md) `campaign_entry` → [building-chain](knowledge/blueprints/building-chain.md) *Unit recruitment*; each links the other | identity, chain, browser owners; both donors | one gap, the same in both Blueprints (H1) | PASS |
-| A pooled resource consumed by recruitment (mixed) | [pooled-resource](knowledge/blueprints/pooled-resource.md) consumers column; [custom-unit](knowledge/blueprints/custom-unit.md) cost row points there | truth and view owner; Ogre upkeep donor as contrast | recruitment cost: `UNKNOWN` | PASS |
-| A legendary lord with a faction-only skill branch (mixed) | [unique-lord](knowledge/blueprints/unique-lord.md) skill row → [character-skill-tree](knowledge/blueprints/character-skill-tree.md), Edit column | faction-scoped substitution, load closure | the lord's own-army effects (H4) | PASS |
+| A custom unit recruitable from a new building (mixed) | [custom-unit](../../knowledge/blueprints/custom-unit.md) `campaign_entry` → [building-chain](../../knowledge/blueprints/building-chain.md) *Unit recruitment*; each links the other | identity, chain, browser owners; both donors | one gap, the same in both Blueprints (H1) | PASS |
+| A pooled resource consumed by recruitment (mixed) | [pooled-resource](../../knowledge/blueprints/pooled-resource.md) consumers column; [custom-unit](../../knowledge/blueprints/custom-unit.md) cost row points there | truth and view owner; Ogre upkeep donor as contrast | recruitment cost: `UNKNOWN` | PASS |
+| A legendary lord with a faction-only skill branch (mixed) | [unique-lord](../../knowledge/blueprints/unique-lord.md) skill row → [character-skill-tree](../../knowledge/blueprints/character-skill-tree.md), Edit column | faction-scoped substitution, load closure | the lord's own-army effects (H4) | PASS |
 | Create a magic item (broad) | no Blueprint; the index's two item owners | skill-granted personal items only | equip closure, items from missions, drops or research — and no composition view | **ISSUE** |
 
 The ISSUE is a missing Blueprint, not a routing fault. The index routes only the skill-delivery

@@ -5,6 +5,8 @@ description: "Establish material causal closure for a declared Total War: Warham
 
 # Discover unknown TWW3 mechanisms
 
+Links in this Skill are relative to the folder that contains this file.
+
 Read first, and follow them as part of this Skill:
 
 - [`../../shared/evidence-and-status.md`](../../shared/evidence-and-status.md)
@@ -44,7 +46,8 @@ not permission to redesign a settled foundation.
 
 Define the requested observable behaviour and recover the complete causal structure that produces it.
 
-1. Inspect relevant existing knowledge and the matched record, if any.
+1. Inspect relevant existing knowledge — the kit's library and, when the host project keeps one, its
+   own knowledge folder (by default `tww3-knowledge/`) — and the matched record, if any.
 2. Freeze any validated foundation and name the exact unknown delta.
 3. Consume focused external guidance for what it actually supplies (see the shared external-evidence
    document).

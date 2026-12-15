@@ -5,6 +5,8 @@ description: "Route non-trivial Total War: Warhammer III mechanic work through c
 
 # Reuse validated TWW3 paths
 
+Links in this Skill are relative to the folder that contains this file.
+
 Read first, and follow them as part of this Skill:
 
 - [`../../shared/evidence-and-status.md`](../../shared/evidence-and-status.md) — evidence discipline and status vocabulary
@@ -26,14 +28,21 @@ player-visible result elsewhere is not architectural authority.
    ownership, activation and gating, delivery, lifecycle and persistence, UI entry and interaction,
    synchronization, load and override behaviour. Name neighbouring capabilities that are explicitly
    not required.
-2. **Read [`../../../knowledge/INDEX.md`](../../../knowledge/INDEX.md).**
+2. **Read [`../../../knowledge/INDEX.md`](../../../knowledge/INDEX.md)**, the kit's library. When the
+   host project keeps its own knowledge — by default `tww3-knowledge/` at the project root — also read
+   its `INDEX.md`, and its `PROJECT.md` for the project's paths, tools, naming rules and who tests in
+   game. Project records own the mechanisms they record exactly as kit records do; when the two
+   disagree, treat it as an evidence conflict.
 3. **For a composite feature goal**, open its Composition Blueprint
    ([`../../../knowledge/blueprints/README.md`](../../../knowledge/blueprints/README.md)) before any
    owner: choose the goal variant, then route each capability the Blueprint marks required for that
    variant, plus each composition group's chosen members. Where no Blueprint exists, use the
    applicable capability map. **For a narrow request whose capability is explicit**, go straight to
    the owner record and do not open a Blueprint. Blueprints and capability maps route; they carry no
-   mechanism authority.
+   mechanism authority. A Blueprint's coverage value is not a match class; it tells you where to
+   look. `COVERED` and `PARTIAL` name an owner whose boundary you still compare with your target
+   (step 4). `DONOR_ONLY` and `UNKNOWN` mean no owner, so the capability is **No applicable path**
+   and Discovery starts at the donor the Blueprint names, if any.
 4. **For each capability**, find its match class (below). Open the owner and its mandatory related
    reading only — do not scan the whole library.
 5. **From each owner, extract**: observable behaviour; causal edges actually proven and which of them
@@ -99,9 +108,14 @@ components and every material unknown, then use Discovery before implementing.
 ## Record the decision
 
 Before editing for a non-trivial implementation, complete
-[`../../../schemas/reuse-decision-record.md`](../../../schemas/reuse-decision-record.md). Downgrade
+[`../../../schemas/reuse-decision-record.md`](../../../schemas/reuse-decision-record.md) and give it to
+the user with your plan. Downgrade
 Exact to Related or Partial when any required component cannot be reused; never claim reuse while
 omitting a mandatory component.
+
+When required capabilities still need Discovery, present the routing result first: what is reusable,
+what only a donor shows, what is unknown, the Discovery you propose and the questions only the user
+can answer. Then complete the decision record once Discovery has closed the route.
 
 ## Implement and stop
 

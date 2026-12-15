@@ -28,7 +28,9 @@ Custom checks never prove gameplay. A passing check proves only that the check p
 ## Scope protection
 
 1. At task entry, record the working-tree state (`git status`) so pre-existing work is not mistaken
-   for, or overwritten by, this task.
+   for, or overwritten by, this task. If the project is not under version control, list the files
+   you are about to change and their current state before editing, and suggest that the user start
+   version control.
 2. Before reporting completion, review the changed-file list and the diff against that entry state.
 3. Every change must be attributable to the requested scope. Revert your own unrequested edits, and
    report anything else unexpected rather than silently keeping it.

@@ -1,8 +1,8 @@
 # Composition Blueprint prototype — findings
 
-First Blueprints ([Campaign UI Panel](knowledge/blueprints/campaign-ui-panel.md),
-[Unique Lord](knowledge/blueprints/unique-lord.md), [Pooled Resource](knowledge/blueprints/pooled-resource.md))
-and the vanilla donor entries they use ([`knowledge/donors/`](knowledge/donors/README.md)), built
+First Blueprints ([Campaign UI Panel](../../knowledge/blueprints/campaign-ui-panel.md),
+[Unique Lord](../../knowledge/blueprints/unique-lord.md), [Pooled Resource](../../knowledge/blueprints/pooled-resource.md))
+and the vanilla donor entries they use ([`knowledge/donors/`](../../knowledge/donors/README.md)), built
 under [`ARCHITECTURE_DIRECTION.md`](ARCHITECTURE_DIRECTION.md). No mechanism record, workflow Skill,
 schema, INDEX or capability map was changed.
 
@@ -165,7 +165,7 @@ donor classification.
 
 ### Requiredness
 
-The matrix semantics now live once, in [`knowledge/blueprints/README.md`](knowledge/blueprints/README.md),
+The matrix semantics now live once, in [`knowledge/blueprints/README.md`](../../knowledge/blueprints/README.md),
 and all three Blueprints follow them.
 
 - **Requirement** is judged per goal variant: `REQUIRED`, `CONDITIONAL — <written condition>`,
@@ -255,7 +255,7 @@ owner changes.
 | A. "Make a new campaign panel" | **PASS** | README model → INDEX header → Blueprint README → Campaign UI Panel, Standalone → required rows route to the panel owner (entry, placement, shell, lifecycle — all `PARTIAL`) and the text owner; state ownership `UNKNOWN` → Discovery; conditional rows asked of the design. The legacy panel map is not opened. |
 | B. "Make a new legendary lord" | **PASS** | INDEX header → Unique Lord (the hero map's header redirects a lord goal) → choose one `acquisition` member → identity is `DONOR_ONLY` with a verified profile and a **contrast** registry, so the hero route is not reused → battle representation and faction availability `UNKNOWN` → Discovery; skills, card, text, traits, items reuse owners. |
 | C. "A resource the player sees and armies pay upkeep in" | **PASS** | INDEX header → Pooled Resource, with consumers → presentation required through its written condition → core `DONOR_ONLY` (emp_progress) → script change `COVERED` → HUD value `UNKNOWN` (harmony only a candidate) → Discovery → `consumers` group: upkeep `DONOR_ONLY` (Ogre meat verified); a recruitment cost would hit the contrast and go to Discovery. |
-| D. "Make this Hero skill give its army an ability" | **PASS** | Narrow: the reuse Skill says go to the owner and not open a Blueprint → INDEX row → [agent-skill-to-parent-army-ability-or-attribute](knowledge/records/agent-skill-to-parent-army-ability-or-attribute.md). No Blueprint, no map. |
+| D. "Make this Hero skill give its army an ability" | **PASS** | Narrow: the reuse Skill says go to the owner and not open a Blueprint → INDEX row → [agent-skill-to-parent-army-ability-or-attribute](../../knowledge/records/agent-skill-to-parent-army-ability-or-attribute.md). No Blueprint, no map. |
 
 The routing issue common to all three earlier walkthroughs is closed: an agent following the
 workflow now reaches the Blueprint without being told to.
@@ -325,7 +325,7 @@ The three candidates from the last round were re-worded to their inspected scope
 
 ### Unique Hero Blueprint
 
-[`knowledge/blueprints/unique-hero.md`](knowledge/blueprints/unique-hero.md) — 25 capabilities.
+[`knowledge/blueprints/unique-hero.md`](../../knowledge/blueprints/unique-hero.md) — 25 capabilities.
 Its rows came from the hero capability map, the hero owners, the 9.0.4 vanilla reads and the donors.
 The Lord Blueprint was read with the other authorities at the start, but no row was taken from it:
 the Hero Blueprint has rows the Lord lacks (unique creation, duplicate prevention, embed, map
@@ -373,7 +373,7 @@ entry member whose only evidence is one flagged registry row, so it stays `UNKNO
 
 ### Lord/Hero comparison
 
-[`knowledge/blueprints/LORD_HERO_COMPOSITION_COMPARISON.md`](knowledge/blueprints/LORD_HERO_COMPOSITION_COMPARISON.md)
+[`knowledge/blueprints/LORD_HERO_COMPOSITION_COMPARISON.md`](../../knowledge/blueprints/LORD_HERO_COMPOSITION_COMPARISON.md)
 — 32 concerns. Analysis, not authority.
 
 | Category | Count |
@@ -423,7 +423,7 @@ are now precursors.
 |---|---|---|
 | 1. "Create a unique Hero." | **PASS** | INDEX header → Unique Hero → conditions and `player_entry` → owners, two donors, two `UNKNOWN`s to Discovery. The hero map's header redirects as well. |
 | 2. "Create a unique Legendary Lord." | **PASS** | INDEX header → Unique Lord; the hero map's header also redirects a lord goal. |
-| 3. "Give a Hero skill an army-wide ability." | **PASS** | Narrow: INDEX Effects row → [agent-skill-to-parent-army-ability-or-attribute](knowledge/records/agent-skill-to-parent-army-ability-or-attribute.md); no Blueprint. The owner's boundary then separates a unit ability on every unit (covered) from a single army ability (a material delta). |
+| 3. "Give a Hero skill an army-wide ability." | **PASS** | Narrow: INDEX Effects row → [agent-skill-to-parent-army-ability-or-attribute](../../knowledge/records/agent-skill-to-parent-army-ability-or-attribute.md); no Blueprint. The owner's boundary then separates a unit ability on every unit (covered) from a single army ability (a material delta). |
 | 4. "Make this unique Hero obtainable through a dilemma after a battle." | **ISSUE → fixed** | The request read as narrow, which would have skipped creation, duplicate prevention and saved state. One INDEX sentence now sends a goal about one Blueprint concern that spans several capabilities to that Blueprint's group. Route: Unique Hero → `player_entry` → the unlock-chain member (`DONOR_ONLY`, with the dilemma, post-battle and mission building blocks) plus the creation, duplicate and save-state rows. No acquisition architecture is chosen for the user. |
 
 ### Blueprint maturity
@@ -467,7 +467,7 @@ are now precursors.
 
 Round of 2026-10-31, starting from `c52a9b7`. It turned the structure the four Blueprints had
 converged on into an authoring template,
-[`knowledge/blueprints/TEMPLATE.md`](knowledge/blueprints/TEMPLATE.md). It is a Markdown document
+[`knowledge/blueprints/TEMPLATE.md`](../../knowledge/blueprints/TEMPLATE.md). It is a Markdown document
 shape, not a machine schema: no schema, validator, parser, linter or generator exists. No WH3
 research was done, and no mechanism record, donor evidence or provenance changed.
 

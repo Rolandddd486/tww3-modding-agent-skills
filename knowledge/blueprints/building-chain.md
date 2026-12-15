@@ -15,7 +15,8 @@ garrison — without disturbing vanilla buildings or other factions.
 ## Not this Blueprint
 
 - One building's single effect or one recruitment row on an existing building: a narrow goal goes to
-  its owner through the [knowledge index](../INDEX.md).
+  its owner through the [knowledge index](../INDEX.md). Recruitment from a building has no owner
+  yet ([gap H1](../GAPS.md)), so that goal starts at Discovery.
 - The units it recruits: [Custom Unit](custom-unit.md). A pooled resource it costs or produces:
   [Pooled Resource](pooled-resource.md).
 

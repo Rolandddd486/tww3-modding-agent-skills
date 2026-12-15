@@ -1,5 +1,9 @@
 # Migration manifest
 
+> **History, not instructions.** This file records how the kit's knowledge was extracted from the
+> project it came from. Paths, packs, commits and "awaiting" items here belong to that project;
+> nothing in it is a task for you or your agent. See [README](README.md).
+
 What this prototype took from which source, and what was removed on the way.
 
 ## Sources

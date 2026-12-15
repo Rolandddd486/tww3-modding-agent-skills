@@ -2,6 +2,9 @@
 
 Routing only: no mechanism content. Authority lives in the record.
 
+A mod project that uses this kit may keep its own records in the same format, with their own index —
+by default `tww3-knowledge/INDEX.md` at the project root. Read that index as well as this one.
+
 **A composite feature goal starts at a [Composition Blueprint](blueprints/README.md)**, which
 decomposes the goal by variant and routes each capability here or marks it unknown:
 
@@ -27,8 +30,8 @@ decomposes the goal by variant and routes each capability here or marks it unkno
   player can choose, and its campaign start
 
 What the 65 records below can help build, feature by feature, is in
-[`../KNOWLEDGE_COVERAGE_MAP.md`](../KNOWLEDGE_COVERAGE_MAP.md); the gaps that matter most are in
-[`../KNOWLEDGE_GAPS.md`](../KNOWLEDGE_GAPS.md).
+[`COVERAGE_MAP.md`](COVERAGE_MAP.md); the gaps that matter most are in
+[`GAPS.md`](GAPS.md).
 
 Where no Blueprint exists, a capability map would route the goal. Both current maps,
 [hero](../capability-maps/hero.md) and [campaign panel](../capability-maps/campaign-panel.md), are

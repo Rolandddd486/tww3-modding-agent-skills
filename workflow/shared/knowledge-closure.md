@@ -27,6 +27,18 @@ just to log a test.
 A pass validates only the causal edges actually demonstrated, never every implementation detail that
 happened to be present.
 
+## Where knowledge is written
+
+- **In a mod project that uses this kit**, write new and updated records into the project's own
+  knowledge folder — by default `tww3-knowledge/` at the project root — using
+  [`../../schemas/knowledge-record.md`](../../schemas/knowledge-record.md), and add a row to that
+  folder's `INDEX.md`. Never edit the installed copy of the kit: an update replaces it.
+- When a project result extends a kit record — a new verified target, a new negative route, a wider
+  boundary earned by runtime evidence — write it as a project record that links the kit owner it
+  extends, and tell the user it may be worth contributing to the kit.
+- **When the working repository is the kit itself**, its own records are the owners; follow the kit's
+  contribution guide.
+
 ## Update the smallest canonical owner
 
 - Find the existing owner of the mechanism and extend it when the result extends the same causal

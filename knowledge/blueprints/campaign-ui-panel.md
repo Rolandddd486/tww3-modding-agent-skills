@@ -2,7 +2,7 @@
 
 > Composition knowledge, not an implementation recipe. Mechanism facts live in the linked records;
 > vanilla structure lives in the linked donor entries. How to read the matrix:
-> [README](README.md). Architecture: [`../../ARCHITECTURE_DIRECTION.md`](../../ARCHITECTURE_DIRECTION.md) §8.
+> [README](README.md). Architecture: [`ARCHITECTURE_DIRECTION.md`](../../docs/design-history/ARCHITECTURE_DIRECTION.md) §8.
 > This Blueprint is the composition authority for campaign panels; the
 > [campaign-panel capability map](../../capability-maps/campaign-panel.md) is its precursor.
 

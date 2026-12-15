@@ -1,5 +1,9 @@
 # Current-version revalidation
 
+> **History, not instructions.** This file records how the kit's knowledge was extracted from the
+> project it came from. Paths, packs, commits and "awaiting" items here belong to that project;
+> nothing in it is a task for you or your agent. See [README](README.md).
+
 Planning and results record for re-checking selected public knowledge against the game as currently
 installed. It adds applicability evidence; it never replaces historical evidence. Outcome labels in
 this file (`CURRENT_RUNTIME_PASS`, `CURRENT_RUNTIME_FAIL`, `CURRENT_SOURCE_ONLY`,

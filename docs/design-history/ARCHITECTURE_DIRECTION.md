@@ -192,7 +192,7 @@ Semantic responsibilities of a Blueprint (not a schema) [D]:
 4. **Coverage per capability** — a separate axis from requirement: covered, partial, donor only, or
    UNKNOWN (knowledge missing). The mechanism owner, known negative routes and donor references sit
    beside it; a negative route is not a coverage level. Refined 2026-09-29; exact values in
-   [`knowledge/blueprints/README.md`](knowledge/blueprints/README.md).
+   [`knowledge/blueprints/README.md`](../../knowledge/blueprints/README.md).
 5. **Cross-capability dependencies** — ordering and coupling ("the panel's content depends on where its
    data lives").
 6. **Completeness observables** — what a tester sees when the whole feature works.
@@ -223,7 +223,7 @@ It records:
   the donor links it and does not restate its causal contract or negative knowledge;
 - **status per use** — for each capability it is cited for: a verified reference, a candidate
   reference, or a contrast reference (a similar-looking route that does not apply). Refined
-  2026-09-29; see [`knowledge/donors/README.md`](knowledge/donors/README.md), which also says where a
+  2026-09-29; see [`knowledge/donors/README.md`](../../knowledge/donors/README.md), which also says where a
   vanilla structural fact lives.
 
 A donor does **not** prove that a custom implementation works, authorize copying, or generalize

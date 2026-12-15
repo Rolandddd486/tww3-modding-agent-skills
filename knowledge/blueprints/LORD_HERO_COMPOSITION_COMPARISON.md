@@ -117,7 +117,7 @@ No shared core, character Blueprint, inheritance or schema fragment is created.
 - **`PATTERN CANDIDATE` — several entry points over one guarded creation function.** Hero owner plus
   vanilla framework. Variable: which entries, where the guard lives, how eligibility is computed. Not
   generalisable: the lord delivery differs. Overlaps existing candidates 3 and 5 in the
-  [findings](../../BLUEPRINT_PROTOTYPE_FINDINGS.md).
+  [findings](../../docs/design-history/BLUEPRINT_PROTOTYPE_FINDINGS.md).
 - **`PATTERN CANDIDATE` — identity fixed at creation, not patched.** Hero owner (runtime, negative 2)
   and one vanilla lord handler (static). Variable: where the fixed fields live. Not generalisable:
   the registry route is hero-only.

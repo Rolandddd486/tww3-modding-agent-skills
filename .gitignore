@@ -1,0 +1,4 @@
+# install stamp written when the kit is used in place inside a mod project
+.tww3-kit-install.json
+__pycache__/
+*.pyc

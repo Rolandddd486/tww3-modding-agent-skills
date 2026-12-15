@@ -1,0 +1,7 @@
+{
+  "name": "tww3-modding-kit",
+  "displayName": "TWW3 Modding Kit",
+  "description": "Evidence-driven workflow skills and a bounded mechanism knowledge base for Total War: WARHAMMER III modding. Routes a modding goal through Composition Blueprints, reuses proven mechanisms, points at vanilla exemplars, and sends only real unknowns to discovery.",
+  "keywords": ["total-war", "warhammer-3", "tww3", "modding", "rpfm", "knowledge-base", "workflow"],
+  "skills": "./workflow/skills/"
+}
