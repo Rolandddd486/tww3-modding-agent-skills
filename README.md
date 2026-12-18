@@ -104,4 +104,5 @@ Where only a vanilla example exists, the kit says so and the agent copies it.
 
 ## Status
 
-A prototype, not yet released. **No license has been chosen yet**, so no license file is included.
+A prototype, not yet released. Licensed under the [MIT License](LICENSE). The license covers this
+kit only, not the game's own content, and not the mods you make with it.
