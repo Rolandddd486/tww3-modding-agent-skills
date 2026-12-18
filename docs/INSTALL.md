@@ -17,14 +17,14 @@ A and C you can add that folder yourself: [your project's own knowledge](#your-p
 The repository is both a plugin and a marketplace that lists it. Inside a Claude Code session:
 
 ```text
-/plugin marketplace add OWNER/REPO
+/plugin marketplace add Rolandddd486/tww3-modding-agent-skills
 /plugin install tww3-modding-kit@tww3-modding
 ```
 
-`OWNER/REPO` is wherever this repository is published on GitHub. Instead, you can give a git URL
+`Rolandddd486/tww3-modding-agent-skills` is this repository on GitHub; for a fork, use its own `OWNER/REPO`. Instead, you can give a git URL
 (`https://host/path.git`) or a local folder (`./path/to/kit`; on Windows `C:\path\to\kit` also works).
 
-From a shell, the same commands are `claude plugin marketplace add OWNER/REPO` and
+From a shell, the same commands are `claude plugin marketplace add Rolandddd486/tww3-modding-agent-skills` and
 `claude plugin install tww3-modding-kit@tww3-modding`.
 
 - **Using it**: the Skills are namespaced, as `/tww3-modding-kit:twwh3-validated-path-reuse` and
@@ -43,7 +43,7 @@ Claude Code's own documentation covers plugins in full: https://code.claude.com/
 ## B. Installer into your mod project
 
 ```bash
-git clone <this repository> tww3-kit-source
+git clone https://github.com/Rolandddd486/tww3-modding-agent-skills.git tww3-kit-source
 python tww3-kit-source/install.py --project "C:/path/to/your/mod"
 ```
 
@@ -100,7 +100,7 @@ collaborators the same kit version.
 ## C. Personal Claude Code skills
 
 ```bash
-git clone <this repository> tww3-kit
+git clone https://github.com/Rolandddd486/tww3-modding-agent-skills.git tww3-kit
 python tww3-kit/install.py --user
 ```
 

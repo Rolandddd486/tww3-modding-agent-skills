@@ -38,10 +38,10 @@ Agent 会用已知可行的路线把功能做出来，打包成 `.pack`，并告
 
 1. **装进你的 Mod 文件夹**（需要 Python 3.8+）。空文件夹也可以，用来做新 Mod。
    ```bash
-   git clone <本仓库地址> tww3-kit-source
+   git clone https://github.com/Rolandddd486/tww3-modding-agent-skills.git tww3-kit-source
    python tww3-kit-source/install.py --project "D:/mods/my_mod"
    ```
-   用 Claude Code 也可以装成插件：先 `/plugin marketplace add OWNER/REPO`，再
+   用 Claude Code 也可以装成插件：先 `/plugin marketplace add Rolandddd486/tww3-modding-agent-skills`，再
    `/plugin install tww3-modding-kit@tww3-modding`。
 2. **用 Agent 打开这个文件夹，直接许愿。**
    - 第一次 Agent 会把项目准备好，并自动找到游戏目录。

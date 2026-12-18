@@ -42,11 +42,11 @@ barracks"*. The agent:
 
 1. **Install the kit into your mod folder** (Python 3.8+). An empty folder is fine for a new mod.
    ```bash
-   git clone <this repository> tww3-kit-source
+   git clone https://github.com/Rolandddd486/tww3-modding-agent-skills.git tww3-kit-source
    python tww3-kit-source/install.py --project "D:/mods/my_mod"
    ```
    In Claude Code you can install it as a plugin instead:
-   `/plugin marketplace add OWNER/REPO`, then `/plugin install tww3-modding-kit@tww3-modding`.
+   `/plugin marketplace add Rolandddd486/tww3-modding-agent-skills`, then `/plugin install tww3-modding-kit@tww3-modding`.
    Every option is in [docs/INSTALL.md](docs/INSTALL.md).
 2. **Open the folder in your agent and make a wish.** On the first request the agent sets the
    project up. It finds the game folder itself and asks where RPFM is, if it cannot find it. See
